@@ -2,9 +2,9 @@
 
 ## Status
 
-- Project: ERP customization.
-- Active phase: Phase 4 ([EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5)), authorized by the owner on 2026-12-03.
-- Last completed phase: Phase 3 ([EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4)), synthetic workflows accepted by the owner on 2026-12-03.
+- Project: API integration.
+- Active phase: Phase 5 ([EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6)), authorized by the owner on 2026-12-03.
+- Last completed phase: Phase 4 ([EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5)), purchase justification accepted by the owner on 2026-12-03.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Review the [purchase-justification addon evidence](docs/validation/phase-4.md) from [EFLOW-20](https://angel231995.atlassian.net/browse/EFLOW-20) and [EFLOW-21](https://angel231995.atlassian.net/browse/EFLOW-21). Phase 4 awaits owner acceptance before API integration starts.
+Verify the read-only API contract in [EFLOW-22](https://angel231995.atlassian.net/browse/EFLOW-22). Implement and test incremental extraction and recovery in [EFLOW-23](https://angel231995.atlassian.net/browse/EFLOW-23).
 
 ## Implementation and evidence
 

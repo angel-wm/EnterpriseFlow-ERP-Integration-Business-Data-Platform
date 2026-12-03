@@ -1,5 +1,7 @@
 # Phase 4 purchase justification
 
+The owner accepted the addon and verification on 2026-12-03 and authorized Phase 5. See [EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5) and [D-013](../../DECISIONS.md).
+
 ## Business control and native behavior
 
 Nexus Distribution's pilot uses an internal purchase justification so a reviewer can see why a purchase was made, including orders below the native approval threshold. This is the selected control for the fictional company. In the unmodified local Odoo instance, a synthetic order with empty terms and no dedicated justification reached the purchase state under one-step approval. The test transaction was rolled back.

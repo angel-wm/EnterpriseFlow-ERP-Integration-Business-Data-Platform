@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Review the [purchase justification addon](docs/validation/phase-4.md) and obtain owner acceptance in [EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5). Phase 5 starts with the API extraction contract after authorization.
+Complete the API extraction contract in [EFLOW-22](https://angel231995.atlassian.net/browse/EFLOW-22) and the incremental ingestion and recovery checks in [EFLOW-23](https://angel231995.atlassian.net/browse/EFLOW-23).
