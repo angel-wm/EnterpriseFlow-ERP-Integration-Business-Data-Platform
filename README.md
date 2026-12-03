@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: Phase 2 complete.** The owner accepted the synthetic pilot master data. Odoo is available through the local Docker Compose stack. Phase 3 awaits authorization.
+**Status: Phase 3, business workflows.** The local Odoo pilot covers purchasing, inventory, sales and posted financial documents. See the [Phase 3 workflow evidence](docs/validation/phase-3.md).
 
 ## Intended scope
 

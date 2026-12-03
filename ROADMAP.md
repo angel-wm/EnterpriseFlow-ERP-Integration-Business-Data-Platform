@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-The owner accepted the [Phase 2 master-data evidence](docs/validation/phase-2.md). After owner authorization, [Phase 3](https://angel231995.atlassian.net/browse/EFLOW-4) starts with manual business transactions against this pilot data.
+Review the [Phase 3 workflow evidence](docs/validation/phase-3.md) and obtain owner acceptance in [EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4). Phase 4 begins by reviewing the need for an Odoo addon.

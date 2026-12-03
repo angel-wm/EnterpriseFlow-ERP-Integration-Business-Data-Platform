@@ -1,0 +1,12 @@
+{
+  "receipt_batches": [6, 4],
+  "transfer_units": 4,
+  "delivery_batches": [2, 1],
+  "customer_return_units": 1,
+  "vendor_return_test_units": 1,
+  "sale_unit_price_cents": 12000,
+  "replenishment_minimum": 3,
+  "replenishment_target": 5,
+  "expected_end_primary": 6,
+  "expected_end_secondary": 2
+}
