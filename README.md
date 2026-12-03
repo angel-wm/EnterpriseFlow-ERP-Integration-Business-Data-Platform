@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: PRE-PROJECT.** Planning backlog exists; the formal design and implementation have not been approved. No ERP environment, transactions, addon, pipeline, warehouse or report is implemented.
+**Status: PRE-PROJECT.** Planning backlog, environment audit and Phase 0 design drafts exist; the formal design and implementation have not been approved. No ERP environment, transactions, addon, pipeline, warehouse or report is implemented.
 
 ## Intended scope
 
@@ -20,10 +20,16 @@ For project context and task-specific reading guidance, see [REPO_CONTEXT.md](RE
 - [Working rules](AGENTS.md) — documentation and development governance.
 - [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) — planned epics, tasks and subtasks (workspace access required).
 
-There is no executable quick start yet.
+- [Draft project specification](PROJECT_SPEC.md) — proposed business scenario and requirements.
+- [Draft architecture](ARCHITECTURE.md) — proposed components and data flow.
+- [Roadmap](ROADMAP.md) — phase sequence, gates and next work.
+- [Decisions](DECISIONS.md) — confirmed owner choices versus proposals.
+- [Development environment](docs/environment.md) — global tools and deferred setup.
+
+There is no executable quick start yet. To resume in Codex Desktop, start with the context map and current state.
 
 ## Documentation conventions
 
 This project adopts [AI Repository Context](https://github.com/angel-wm/ai-repository-context) v0.1 for progressive context loading and [Repository Documentation Readability](https://github.com/angel-wm/repository-documentation-readability) for presentation. Both are maintained by angel-wm. The readability skill is installed locally under `.agents/skills/repository-documentation-readability/`.
 
-The Codex Harness is not installed; adoption is pending an owner decision.
+The owner explicitly declined Codex Harness; it is not installed. See [decisions](DECISIONS.md).
