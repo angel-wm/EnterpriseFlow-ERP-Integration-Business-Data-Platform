@@ -96,14 +96,17 @@ class Pilot:
         order = self.saved("purchase_order")
         if not order:
             require(self.stocks() == [0, 0], "Opening stock must be zero in both pilot warehouses.")
-            order = self.save("purchase_order", self.env["purchase.order"].create({
+            values = {
                 "partner_id": self.supplier.id, "partner_ref": "EFLOW-4-PILOT-PO",
                 "company_id": self.company.id, "picking_type_id": self.primary.in_type_id.id,
                 "order_line": [Command.create({
                     "product_id": self.product.id, "product_qty": sum(self.fixture["receipt_batches"]),
                     "product_uom_id": self.product.uom_id.id, "price_unit": self.offer.price,
                 })],
-            }))
+            }
+            if getattr(self.company, "enterpriseflow_require_purchase_justification", False):
+                values["enterpriseflow_purchase_justification"] = self.fixture["purchase_justification"]
+            order = self.save("purchase_order", self.env["purchase.order"].create(values))
         return document(order) | {"state": order.state}
 
     def purchase(self):

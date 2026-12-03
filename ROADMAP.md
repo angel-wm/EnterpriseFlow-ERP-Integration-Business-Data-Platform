@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-The owner accepted [Phase 3](https://angel231995.atlassian.net/browse/EFLOW-4). Phase 4 begins by reviewing the need for an Odoo addon in [EFLOW-20](https://angel231995.atlassian.net/browse/EFLOW-20), followed by validation in [EFLOW-21](https://angel231995.atlassian.net/browse/EFLOW-21).
+Review the [purchase justification addon](docs/validation/phase-4.md) and obtain owner acceptance in [EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5). Phase 5 starts with the API extraction contract after authorization.

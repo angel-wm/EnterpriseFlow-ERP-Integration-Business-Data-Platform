@@ -1,5 +1,6 @@
 {
   "receipt_batches": [6, 4],
+  "purchase_justification": "Replenish synthetic networking stock for the staged Nexus distribution pilot.",
   "transfer_units": 4,
   "delivery_batches": [2, 1],
   "customer_return_units": 1,

@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: Phase 4, ERP customization.** The owner accepted the local Odoo workflows for purchasing, inventory, sales and posted financial documents. See the [Phase 3 workflow evidence](docs/validation/phase-3.md).
+**Status: Phase 4, ERP customization.** Nexus Distribution uses a purchase justification addon in the local Odoo stack. See the [Phase 4 control and verification](docs/validation/phase-4.md).
 
 ## Intended scope
 

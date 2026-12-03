@@ -46,6 +46,7 @@ services:
       - ./odoo.conf:/bootstrap/odoo.conf:ro
       - ./odoo-entrypoint.sh:/bootstrap/odoo-entrypoint.sh:ro
       - ./init-odoo.sh:/bootstrap/init-odoo.sh:ro
+      - ../odoo/addons:/mnt/extra-addons:ro
 
   odoo:
     <<: *odoo
@@ -59,6 +60,7 @@ services:
       - odoo_data:/var/lib/odoo
       - ./odoo.conf:/bootstrap/odoo.conf:ro
       - ./odoo-entrypoint.sh:/bootstrap/odoo-entrypoint.sh:ro
+      - ../odoo/addons:/mnt/extra-addons:ro
     networks:
       - erp
       - web

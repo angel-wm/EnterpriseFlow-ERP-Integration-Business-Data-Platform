@@ -24,7 +24,7 @@ D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-3
 - Trial Odoo Community 19 with PostgreSQL 18.7 in Phase 1. Use a separate PostgreSQL instance for the warehouse. The [source evidence and runtime checks](ARCHITECTURE.md#eflow-31-feasibility-evidence) determine whether to pin the pair.
 - Use seeded Faker and NumPy for the simulation. Evaluate the proposed 24-month history and record volume after measuring the pilot.
 - API extraction using supported endpoints, incremental write_date/ID checkpoint if supported, separate analytical warehouse, dbt dimensional models and Power BI.
-- Procurement-control addon candidate only after validating native capability gap.
+- Phase 4 selected a company policy that requires a tracked purchase justification, including below Odoo's native approval threshold. The [addon evidence](docs/validation/phase-4.md) records the verified gap and preserves the native buyer and manager workflow.
 - Zero additional cost target; no Kafka/Spark/Airflow/cloud in initial scope.
 - Keep installed dbt Core v1.12.8 as baseline candidate; CLI reports v2 available. Evaluate compatibility and any upgrade during design; no automatic migration.
 

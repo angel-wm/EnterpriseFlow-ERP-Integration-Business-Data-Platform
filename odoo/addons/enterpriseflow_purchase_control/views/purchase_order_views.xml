@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="purchase_order_form_purchase_justification" model="ir.ui.view">
+        <field name="name">purchase.order.form.enterpriseflow.purchase.justification</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_ref" position="after">
+                <field name="enterpriseflow_purchase_justification_required" invisible="True"/>
+                <field name="enterpriseflow_purchase_justification"
+                    invisible="not enterpriseflow_purchase_justification_required and not enterpriseflow_purchase_justification"
+                    readonly="state not in ('draft', 'sent')"/>
+            </field>
+        </field>
+    </record>
+</odoo>

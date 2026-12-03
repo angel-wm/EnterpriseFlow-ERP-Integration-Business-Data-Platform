@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Review the native purchase controls in [EFLOW-20](https://angel231995.atlassian.net/browse/EFLOW-20) before selecting one addon. Validate the selected change in [EFLOW-21](https://angel231995.atlassian.net/browse/EFLOW-21).
+Review the [purchase-justification addon evidence](docs/validation/phase-4.md) from [EFLOW-20](https://angel231995.atlassian.net/browse/EFLOW-20) and [EFLOW-21](https://angel231995.atlassian.net/browse/EFLOW-21). Phase 4 awaits owner acceptance before API integration starts.
 
 ## Implementation and evidence
 
@@ -21,5 +21,7 @@ Review the native purchase controls in [EFLOW-20](https://angel231995.atlassian.
 Odoo and its operational PostgreSQL are running locally. The [phase validation](docs/validation/phase-1.md) records startup, persistence, permissions, recovery and inspection checks. The [approved design](DECISIONS.md) defines the synthetic-only pilot.
 
 The [Phase 2 checks](docs/validation/phase-2.md) document the pilot data in Odoo. The Phase 3 pilot records purchase, transfer, sales and credit workflows. The [reconciliation](docs/validation/phase-3.md) reports eight ending units and two net delivered units.
+
+The purchase justification addon is installed locally and enabled for Nexus Distribution. The existing Phase 3 pilot still reconciles after installation.
 
 This file records project status. Publication can be established only from the repository/ref actually retrieved; this file does not certify local work or deployment.
