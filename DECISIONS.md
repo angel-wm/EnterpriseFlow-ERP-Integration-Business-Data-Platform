@@ -15,6 +15,7 @@
 | D-009 | Approve the complete Phase 0 design and authorize Phase 1 | Owner accepted the scope, architecture, exclusions and [phase acceptance criteria](ROADMAP.md#phase-acceptance-criteria) on 2026-12-03. Pinning the infrastructure versions follows runtime verification |
 | D-010 | Accept the Phase 1 infrastructure and authorize Phase 2 | Owner accepted the [local ERP evidence](docs/validation/phase-1.md) on 2026-12-03. Phase 2 prepares and validates synthetic master data in the existing stack |
 | D-011 | Accept Phase 2 synthetic master data | Owner accepted the [master-data evidence](docs/validation/phase-2.md) on 2026-12-03. The pilot data is available for Phase 3 when authorized |
+| D-012 | Accept Phase 3 business workflows and authorize Phase 4 | Owner accepted the [workflow evidence](docs/validation/phase-3.md) on 2026-12-03 once all tasks and subtasks were verified as complete |
 
 D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-34). D-002–D-006 are reflected in [environment](docs/environment.md). D-008 records acceptance of the [EFLOW-10](https://angel231995.atlassian.net/browse/EFLOW-10) scope. D-009 records [EFLOW-35](https://angel231995.atlassian.net/browse/EFLOW-35).
 

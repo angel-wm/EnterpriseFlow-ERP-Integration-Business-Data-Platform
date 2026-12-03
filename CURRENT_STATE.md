@@ -2,9 +2,9 @@
 
 ## Status
 
-- Project: Business process implementation.
-- Active phase: Phase 3 ([EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4)), authorized by the owner on 2026-12-03.
-- Last completed phase: Phase 2 ([EFLOW-3](https://angel231995.atlassian.net/browse/EFLOW-3)), synthetic master data accepted by the owner on 2026-12-03.
+- Project: ERP customization.
+- Active phase: Phase 4 ([EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5)), authorized by the owner on 2026-12-03.
+- Last completed phase: Phase 3 ([EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4)), synthetic workflows accepted by the owner on 2026-12-03.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Review the [Phase 3 evidence](docs/validation/phase-3.md) for purchasing, inventory, sales and financial reconciliation. Phase 3 requires owner acceptance before ERP customization may start.
+Review the native purchase controls in [EFLOW-20](https://angel231995.atlassian.net/browse/EFLOW-20) before selecting one addon. Validate the selected change in [EFLOW-21](https://angel231995.atlassian.net/browse/EFLOW-21).
 
 ## Implementation and evidence
 

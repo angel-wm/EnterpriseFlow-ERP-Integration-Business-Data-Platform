@@ -1,5 +1,7 @@
 # Phase 3 business-process validation
 
+The owner accepted Phase 3 on 2026-12-03 and authorized Phase 4. See [EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4) and [D-012](../../DECISIONS.md).
+
 The Nexus Distribution pilot uses the synthetic [Phase 2 master data](phase-2.md), one stocked switch and the two pilot warehouses. The [transaction fixture](../../simulation/business-pilot.json) fixes quantities and selling price. Purchase cost comes from the existing pilot supplier offer.
 
 ## Run and reconcile
