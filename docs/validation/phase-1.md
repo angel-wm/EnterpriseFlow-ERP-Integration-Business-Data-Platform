@@ -1,5 +1,7 @@
 # Phase 1 infrastructure validation
 
+The owner accepted Phase 1 on 2026-12-03 in [EFLOW-2](https://angel231995.atlassian.net/browse/EFLOW-2) and authorized Phase 2. See [D-010](../../DECISIONS.md).
+
 ## Reproducible startup
 
 Verified on 2026-12-03 from the EnterpriseFlow workspace with Docker Engine 29.10.1, Compose 5.8.1 and WSL 2. See the [local ERP setup](../../infrastructure/README.md) for the pinned images, setup commands and local secret paths.

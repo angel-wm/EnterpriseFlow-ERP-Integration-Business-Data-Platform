@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Work through [EFLOW-13](https://angel231995.atlassian.net/browse/EFLOW-13) and [EFLOW-14](https://angel231995.atlassian.net/browse/EFLOW-14) in Phase 1. Use the approved [MVP](PROJECT_SPEC.md#mvp-to-validate), [feasibility evidence](ARCHITECTURE.md#eflow-31-feasibility-evidence) and [environment plan](docs/environment.md).
+Start [EFLOW-15](https://angel231995.atlassian.net/browse/EFLOW-15) with the Python environment and deterministic master-data fixtures. Then use [EFLOW-16](https://angel231995.atlassian.net/browse/EFLOW-16) to verify imports and reconcile counts against the local ERP.
