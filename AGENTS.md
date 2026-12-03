@@ -16,4 +16,4 @@ Apply the locally installed [Repository Documentation Readability skill](.agents
 
 The context map adopts [angel-wm/ai-repository-context](https://github.com/angel-wm/ai-repository-context) convention v0.1 (CC0-1.0). Update the map when source locations, authority or reading rules change, not for routine status changes.
 
-Codex Harness is optional and must not be installed until the owner decides.
+The owner explicitly declined Codex Harness. Do not install it or create its scaffolding. Use Codex Desktop without a separate CLI, PNPM rather than npm/npx, and uv for Python. Reuse global dbt Core; keep Odoo and dbt MCP configuration specific to this repository. Read [decisions](DECISIONS.md) for confirmed choices and [environment](docs/environment.md) for setup scope. Do not treat design drafts as approved implementation instructions.
