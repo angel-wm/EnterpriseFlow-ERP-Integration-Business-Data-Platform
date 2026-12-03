@@ -1,0 +1,5 @@
+[mcp_servers.enterpriseflow-odoo]
+command = "pwsh"
+args = ["-NoLogo", "-NoProfile", "-File", "infrastructure/start-odoo-mcp.ps1"]
+enabled_tools = ["search_records", "get_record"]
+startup_timeout_sec = 30

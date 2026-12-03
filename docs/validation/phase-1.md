@@ -13,6 +13,14 @@ Verified on 2026-12-03 from the EnterpriseFlow workspace with Docker Engine 29.1
 
 The first topology put Odoo only on the internal network, which prevented the host port from working in Docker Desktop. The Compose baseline gives Odoo a web network for its loopback port and keeps PostgreSQL on the internal network.
 
-## Remaining validation
+## Company, recovery and inspection
 
-Configure the Nexus Distribution company and applicable Community modules. Demonstrate restricted JSON-2 access, backup and restore, and project-specific MCP inspection before Phase 1 acceptance.
+| Check | Observed result on 2026-12-03 |
+| --- | --- |
+| Company and modules | Configured Nexus Distribution in Panama. Installed CRM, Sales, Inventory, Purchase, Invoicing and the Panama localization. The localization selected PAB during installation. Reapplied USD while the company had zero posted entries and verified the same company and currency in the restored copy. |
+| Database privileges | PostgreSQL reported that the Odoo role had none of superuser, create database, create role and replication privileges. |
+| JSON-2 | The restricted integration user received HTTP 200 for reading Panama in `res.country` and HTTP 403 for reading `res.users`. A request without an API key returned HTTP 401. The temporary key was revoked. |
+| Backup and restore | Captured a PostgreSQL dump and filestore archive while the web server was stopped. Restored both into fresh volumes in a separate Compose project and matched the contents of a synthetic attachment. The source resumed on its original volumes. |
+| Playwright | A fresh isolated Edge session through Playwright MCP loaded the Odoo login page and located both login inputs. |
+| Odoo MCP | Version 0.9.0 over stdio and JSON-2 read the Panama record with a restricted key. The server still advertised mutation tools in read mode and refused a create request. The project configuration allows only the two explicit read tools. Loading that configuration in a new Codex Desktop session remains to be verified. |
+| PostgreSQL MCP | The global tool is discoverable from bootstrap. The ERP database is on a private Docker network and has no host port. PostgreSQL verification used read-only inspection inside the database container. |

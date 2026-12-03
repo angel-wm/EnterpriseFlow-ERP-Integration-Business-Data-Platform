@@ -29,7 +29,7 @@ PNPM executable directory: `$env:LOCALAPPDATA\pnpm\bin`. PNPM_HOME: `$env:LOCALA
 | Playwright | User-global | [Microsoft](https://github.com/microsoft/playwright-mcp) | Edge channel read a local test page |
 | PostgreSQL | User-global | [Microsoft](https://github.com/microsoft/postgres-mcp) | Listed profiles. Database connection deferred |
 | Context7 | User-global | [Upstash](https://github.com/upstash/context7) | Resolved a library and returned documentation |
-| Odoo | EnterpriseFlow | [Community candidate](https://github.com/ivnvxd/mcp-server-odoo) | Not configured; Phase 1 |
+| Odoo | EnterpriseFlow | [mcp-server-odoo](https://github.com/ivnvxd/mcp-server-odoo) 0.9.0 | Project launcher read through JSON-2. Codex Desktop discovery needs a new session |
 | dbt | EnterpriseFlow | [dbt Labs](https://github.com/dbt-labs/dbt-mcp) | Not configured; Phase 6 |
 
 Global configuration lives in `$HOME\.codex\config.toml` (or CODEX_HOME). Existing Excel, Tableau, Penpot and node_repl entries should be preserved. Playwright and PostgreSQL were added using cmd.exe and PNPM dlx; Context7 used setup assistant. A registration is not proof of working service. Restart Codex Desktop and check actual tool discovery and non-mutating calls. Do not print or commit global config, API keys, connection strings or tokens.
