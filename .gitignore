@@ -1,2 +1,4 @@
 /infrastructure/secrets/
 /infrastructure/backups/
+/simulation/.venv/
+/simulation/__pycache__/
