@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-The [EFLOW-13](https://angel231995.atlassian.net/browse/EFLOW-13) Compose baseline passed startup and persistence checks. [EFLOW-14](https://angel231995.atlassian.net/browse/EFLOW-14) has company configuration, permissions, recovery and MCP evidence. Verify project-local MCP discovery from a new Codex Desktop session and obtain Phase 1 owner acceptance before starting Phase 2.
+The [EFLOW-13](https://angel231995.atlassian.net/browse/EFLOW-13) Compose baseline passed startup and persistence checks. [EFLOW-14](https://angel231995.atlassian.net/browse/EFLOW-14) has company configuration, permissions, recovery and MCP evidence, including both project-local read tools in Codex Desktop. Phase 1 awaits owner acceptance before Phase 2 can start.
 
 ## Implementation and evidence
 
