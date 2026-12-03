@@ -1,0 +1,18 @@
+{
+  "res.currency": {"scope": "global", "fields": ["name", "active", "rounding"]},
+  "uom.uom": {"scope": "global", "fields": ["name", "active"]},
+  "product.category": {"scope": "global", "fields": ["name", "parent_id"]},
+  "res.partner": {"scope": "company", "fields": ["name", "ref", "active", "company_id", "country_id", "customer_rank", "supplier_rank"]},
+  "product.template": {"scope": "company", "fields": ["name", "active", "company_id", "categ_id", "uom_id", "is_storable"]},
+  "product.product": {"scope": "company", "fields": ["default_code", "active", "product_tmpl_id"]},
+  "stock.location": {"scope": "shared", "fields": ["name", "active", "location_id", "usage", "company_id"]},
+  "stock.warehouse": {"scope": "company", "fields": ["name", "code", "active", "lot_stock_id", "company_id"]},
+  "purchase.order": {"scope": "company", "fields": ["name", "state", "date_order", "partner_id", "company_id", "currency_id", "amount_total"]},
+  "purchase.order.line": {"scope": "company", "fields": ["order_id", "product_id", "company_id", "product_qty", "qty_received", "price_unit", "price_subtotal"]},
+  "sale.order": {"scope": "company", "fields": ["name", "state", "date_order", "partner_id", "company_id", "currency_id", "warehouse_id", "amount_total"]},
+  "sale.order.line": {"scope": "company", "fields": ["order_id", "product_id", "company_id", "product_uom_qty", "qty_delivered", "price_unit", "price_subtotal"]},
+  "stock.picking": {"scope": "company", "fields": ["name", "state", "date_done", "origin", "company_id", "location_id", "location_dest_id", "backorder_id", "return_id"]},
+  "stock.move": {"scope": "company", "fields": ["picking_id", "product_id", "company_id", "location_id", "location_dest_id", "origin_returned_move_id", "state", "date", "quantity"]},
+  "account.move": {"scope": "company", "fields": ["name", "state", "date", "move_type", "partner_id", "company_id", "currency_id", "reversed_entry_id", "invoice_origin", "amount_untaxed", "amount_tax", "amount_total"]},
+  "account.move.line": {"scope": "company", "fields": ["move_id", "product_id", "company_id", "currency_id", "display_type", "quantity", "price_subtotal", "amount_currency", "balance"]}
+}

@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: Phase 5, API integration.** The owner accepted the purchase justification addon running in the local Odoo stack. See the [Phase 4 control and verification](docs/validation/phase-4.md).
+**Status: Phase 5, API integration.** Local Odoo data lands in a separate PostgreSQL database. See the [integration guide](integration/README.md) and [recovery evidence](docs/validation/phase-5.md).
 
 ## Intended scope
 

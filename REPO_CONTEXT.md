@@ -26,7 +26,7 @@ Remote readers describe only the published snapshot retrieved; unseen local work
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | Approved design and runtime candidates | Architecture or affected changes |
 | Decisions | [DECISIONS.md](DECISIONS.md) | Confirmed owner choices and explicitly unapproved proposals | Rationale or governance |
 | Environment | [docs/environment.md](docs/environment.md) | Tool scope and deferred setup plan | Setup, dependencies or MCPs |
-| Validation / Evidence | [Bootstrap](docs/validation/bootstrap.md), [Phase 1](docs/validation/phase-1.md), [Phase 2](docs/validation/phase-2.md), [Phase 3](docs/validation/phase-3.md), [Phase 4](docs/validation/phase-4.md) | Workstation, ERP, master-data, workflow and addon evidence by phase | Review and audit |
+| Validation / Evidence | [Bootstrap](docs/validation/bootstrap.md), [Phase 1](docs/validation/phase-1.md), [Phase 2](docs/validation/phase-2.md), [Phase 3](docs/validation/phase-3.md), [Phase 4](docs/validation/phase-4.md), [Phase 5](docs/validation/phase-5.md) | Workstation, ERP and integration evidence by phase | Review and audit |
 
 ## Loading rules
 

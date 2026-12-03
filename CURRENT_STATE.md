@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Verify the read-only API contract in [EFLOW-22](https://angel231995.atlassian.net/browse/EFLOW-22). Implement and test incremental extraction and recovery in [EFLOW-23](https://angel231995.atlassian.net/browse/EFLOW-23).
+Review the [Phase 5 extraction and recovery evidence](docs/validation/phase-5.md) for [EFLOW-22](https://angel231995.atlassian.net/browse/EFLOW-22) and [EFLOW-23](https://angel231995.atlassian.net/browse/EFLOW-23). Phase 5 awaits owner acceptance before warehouse modeling starts.
 
 ## Implementation and evidence
 
@@ -23,5 +23,7 @@ Odoo and its operational PostgreSQL are running locally. The [phase validation](
 The [Phase 2 checks](docs/validation/phase-2.md) document the pilot data in Odoo. The Phase 3 pilot records purchase, transfer, sales and credit workflows. The [reconciliation](docs/validation/phase-3.md) reports eight ending units and two net delivered units.
 
 The purchase justification addon is installed locally and enabled for Nexus Distribution. The existing Phase 3 pilot still reconciles after installation.
+
+The local JSON-2 integration reads the synthetic ERP through a restricted identity and loads a separate PostgreSQL landing database. The full comparison, incremental restart and deletion handling are recorded in [Phase 5 validation](docs/validation/phase-5.md).
 
 This file records project status. Publication can be established only from the repository/ref actually retrieved; this file does not certify local work or deployment.

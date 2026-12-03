@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Complete the API extraction contract in [EFLOW-22](https://angel231995.atlassian.net/browse/EFLOW-22) and the incremental ingestion and recovery checks in [EFLOW-23](https://angel231995.atlassian.net/browse/EFLOW-23).
+Review the [API integration evidence](docs/validation/phase-5.md) and obtain owner acceptance in [EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6). Phase 6 starts with the analytical warehouse and dbt models after authorization.

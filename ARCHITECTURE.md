@@ -28,7 +28,9 @@ If JSON-2 fails on the selected Community image, verify its module and deploymen
 
 ## Integration and analytics
 
-Prefer version-supported API (JSON-2 candidate; validate Community access and alternatives). Use least privilege, timeouts, pagination, explicit fields, incremental watermark based on write_date plus stable ID if supported, overlap/replay, idempotent load, retry/checkpoint, audit logging and archive/deletion handling. Test failures and reconciliation. Establish raw, staging, intermediate and marts; define grain and dimensions/facts for purchases, sales, inventory movements and supported financial events. Reconcile quantities, invoices, credit notes, currencies and tax. Four candidate report areas: procurement, inventory, sales/fulfillment and finance.
+The [Phase 5 integration](integration/README.md) uses Odoo JSON-2 with explicit fields, a restricted identity and a `write_date` plus ID cursor. It writes to a separate PostgreSQL raw landing area with per-page checkpoints and overlap replay. The [validation](docs/validation/phase-5.md) records restart and archive/deletion behavior.
+
+Phase 6 establishes analytical staging, intermediate and mart models. Define grain and dimensions/facts for purchases, sales, inventory movements and supported financial events. Reconcile quantities, invoices, credit notes, currencies and tax. Four candidate report areas are procurement, inventory, sales/fulfillment and finance.
 
 ## Tooling and security
 

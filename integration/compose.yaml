@@ -1,0 +1,30 @@
+name: enterpriseflow-landing
+
+services:
+  landing:
+    image: postgres:18.7-bookworm@sha256:194e55feb2597b1465dbee81cc9fd8d204566cd2eb42c8d22fd6c931a38781b1
+    environment:
+      POSTGRES_DB: enterpriseflow_landing
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+    ports:
+      - "127.0.0.1:${ENTERPRISEFLOW_LANDING_PORT:-55432}:5432"
+    secrets:
+      - admin_password
+      - loader_password
+    volumes:
+      - landing_data:/var/lib/postgresql
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/10-landing.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "enterpriseflow_landing"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+volumes:
+  landing_data:
+
+secrets:
+  admin_password:
+    file: ../infrastructure/secrets/landing-admin-password.txt
+  loader_password:
+    file: ../infrastructure/secrets/landing-loader-password.txt

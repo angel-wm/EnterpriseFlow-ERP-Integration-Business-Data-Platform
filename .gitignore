@@ -2,3 +2,6 @@
 /infrastructure/backups/
 /simulation/.venv/
 /simulation/__pycache__/
+/integration/.venv/
+/integration/.pytest_cache/
+/integration/**/__pycache__/
