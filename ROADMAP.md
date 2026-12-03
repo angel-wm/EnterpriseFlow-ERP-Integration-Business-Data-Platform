@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Review the [Phase 2 master-data evidence](docs/validation/phase-2.md) and obtain owner acceptance for [EFLOW-3](https://angel231995.atlassian.net/browse/EFLOW-3). Phase 3 starts with manual business transactions against this pilot data after owner approval.
+The owner accepted the [Phase 2 master-data evidence](docs/validation/phase-2.md). After owner authorization, [Phase 3](https://angel231995.atlassian.net/browse/EFLOW-4) starts with manual business transactions against this pilot data.

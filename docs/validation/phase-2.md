@@ -1,5 +1,7 @@
 # Phase 2 master-data validation
 
+The owner accepted Phase 2 on 2026-12-03. See [EFLOW-3](https://angel231995.atlassian.net/browse/EFLOW-3) and [D-011](../../DECISIONS.md).
+
 The Nexus Distribution pilot uses seed `20261203`. The current dataset covers the approved manual pilot. Larger catalog and warehouse counts remain later scale targets.
 
 ## Generate, import and reconcile
