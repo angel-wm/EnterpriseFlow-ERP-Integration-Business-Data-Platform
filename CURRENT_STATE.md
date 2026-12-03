@@ -2,22 +2,22 @@
 
 ## Status
 
-- Project: PRE-PROJECT.
-- Active phase: None. Phase 0 formal design is next; Phase 1 implementation is not approved.
-- Last completed phase: None.
-- Bootstrap: remote documentation conventions adopted; owner cloned the repository and prepared the Windows workstation. Environment inventory is recorded. Remaining bootstrap checks and acceptance are pending.
+- Project: ERP infrastructure.
+- Active phase: Phase 1 ([EFLOW-2](https://angel231995.atlassian.net/browse/EFLOW-2)), authorized by the owner on 2026-12-03.
+- Last completed phase: Phase 0 ([EFLOW-1](https://angel231995.atlassian.net/browse/EFLOW-1)), design accepted by the owner on 2026-12-03.
+- Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
 ## Planned work
 
-The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. [Roadmap](ROADMAP.md) describes the proposed sequence and gates; tickets do not authorize implementation.
+The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Next: pull the published documentation; verify local origin/branch/status and global MCP discovery/operation; review bootstrap evidence. Review Phase 0 drafts [specification](PROJECT_SPEC.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md) and [decisions](DECISIONS.md). Obtain owner authorization to start Phase 0, verify Community/API/financial feasibility, then obtain explicit design acceptance before Phase 1.
+Start Phase 1 with [EFLOW-13](https://angel231995.atlassian.net/browse/EFLOW-13), which verifies prerequisites, tests the candidate images and establishes reproducible Compose startup. Then complete [EFLOW-14](https://angel231995.atlassian.net/browse/EFLOW-14) with configuration, permissions, recovery and MCP evidence.
 
 ## Implementation and evidence
 
-[Environment](docs/environment.md) and [bootstrap validation](docs/validation/bootstrap.md) record the owner-reported inventory and deferred dependencies. Global dbt Core and PostgreSQL CLI work. Global Power BI, Playwright, PostgreSQL and Context7 MCPs are registered but live operation is not established. No local .codex/config.toml existed at the latest owner check. Odoo and local Odoo/dbt MCP are deferred to Phases 1 and 6 respectively.
+[Environment](docs/environment.md) and [bootstrap validation](docs/validation/bootstrap.md) record the workstation inventory and deferred dependencies. [EFLOW-58](https://angel231995.atlassian.net/browse/EFLOW-58) records read-only checks for the global Power BI, Playwright, PostgreSQL and Context7 MCPs.
 
-No Odoo deployment, business transactions, addon, API pipeline, warehouse, dbt models or report is implemented. Synthetic data only. Design drafts are not approved.
+This checkpoint precedes the first Odoo deployment. The [approved design](DECISIONS.md) defines a synthetic-only pilot and the evidence required before later phases.
 
 This file records project status. Publication can be established only from the repository/ref actually retrieved; this file does not certify local work or deployment.

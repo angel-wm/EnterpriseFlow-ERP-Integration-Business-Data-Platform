@@ -1,6 +1,6 @@
 # Project specification
 
-**Draft for Phase 0 review — not approved for implementation.** Owner-confirmed tooling decisions are recorded separately in [DECISIONS.md](DECISIONS.md).
+**Phase 0 design approved on 2026-12-03.** Work proceeds under the [phase acceptance criteria](ROADMAP.md#phase-acceptance-criteria). See [DECISIONS.md](DECISIONS.md) for owner approvals.
 
 ## Purpose
 
@@ -16,6 +16,21 @@ The distributor buys from suppliers, holds inventory in multiple warehouses and 
 - ERP customization: one justified addon (candidate: procurement control), only if a real gap remains after reviewing native functionality.
 - Integration: authenticated, incremental, recoverable extraction and loading.
 - Analytics: procurement, inventory, sales/fulfillment and finance reporting in Power BI.
+
+### MVP to validate
+
+The owner accepted this scope on 2026-12-03. See [D-008](DECISIONS.md).
+
+Use one company, one currency (USD), two warehouses, one supplier, one business customer and one stocked product for the first manual run. The draft master-data counts above are later scale targets. The purchasing operator places and receives orders, the warehouse operator handles movements, the sales operator owns quotations and orders, and the finance operator posts invoices and credits. The extraction account reads approved records only.
+
+| Workflow | Acceptance example |
+| --- | --- |
+| Purchase to receipt | Order 10 units, receive 6 and then 4, and post a vendor bill. Reconcile 10 received units and trace the bill to the purchase. |
+| Inventory | Transfer 4 units to the second warehouse. Verify both location balances and that the transfer leaves total stock unchanged. |
+| Sale and return | Convert an opportunity into a quotation and order. Deliver and invoice 3 units from the second warehouse, then return and credit 1. Reconcile ending stock of 8 units across both warehouses and a net sale of 2 units. |
+| Finance and analytics | Match posted invoice and credit-note lines to document totals in USD, including tax. Evaluate manual payment registration separately. Keep live payments, bank feeds and statutory filings outside the MVP. |
+
+Use synthetic identifiers for companies, products and documents. Keep an auditable link from order lines to movements and financial records. Repeat the core checks before adding a broader seed or extra process variants.
 
 ## Synthetic data strategy
 
@@ -33,6 +48,15 @@ Use Faker for synthetic identities and addresses, NumPy and deterministic seeded
 
 ## Acceptance design
 
-Phase 0 must establish measurable definitions of done, official version-specific feasibility evidence, test scenarios, data-grain/KPI contracts and exclusions. Proposed end-state evidence includes reproducible setup, deterministic source-to-target reconciliation, incremental/recovery tests, addon access controls, validated reporting and release documentation. Exact numerical thresholds and feature scope remain to be approved.
+Use the [phase acceptance criteria](ROADMAP.md#phase-acceptance-criteria) to review deliverables. The following contracts apply to the pilot and provide the starting point for warehouse and BI validation.
+
+| Metric | Grain and calculation |
+| --- | --- |
+| Received units | One completed vendor receipt movement line per product and destination. Sum quantities in the product's base unit. Report supplier returns separately. |
+| On-hand units | Product and internal location at the end of the reporting date. Start from the opening balance and add inbound units and subtract outbound units. Internal transfers move units between locations and contribute zero across the company. |
+| Net delivered units | One completed customer shipment or return movement line per product. Sum shipments minus customer returns in the product's base unit. |
+| Net invoiced sales | One posted customer invoice or credit-note product line. Sum untaxed USD amounts, with credits carrying the opposite sign. Reconcile tax and the tax-inclusive total separately at document grain. |
+
+Use the completed movement date for stock and fulfillment and the accounting date for financial reporting. For the pilot, require zero quantity variance against Odoo in base units and USD totals that match the posted documents to the cent.
 
 See [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md) and [decisions](DECISIONS.md). Jira: [EFLOW-10](https://angel231995.atlassian.net/browse/EFLOW-10), [EFLOW-12](https://angel231995.atlassian.net/browse/EFLOW-12).

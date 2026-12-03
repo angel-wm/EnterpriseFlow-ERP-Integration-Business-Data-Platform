@@ -25,10 +25,10 @@ PNPM executable directory: `$env:LOCALAPPDATA\pnpm\bin`. PNPM_HOME: `$env:LOCALA
 
 | Server | Scope | Candidate/source | Readiness |
 | --- | --- | --- | --- |
-| Power BI Modeling | User-global | [Microsoft](https://github.com/microsoft/powerbi-modeling-mcp) | Registered read-only; smoke test pending |
-| Playwright | User-global | [Microsoft](https://github.com/microsoft/playwright-mcp) | Registered; smoke test pending |
-| PostgreSQL | User-global | [Microsoft](https://github.com/microsoft/postgres-mcp) | Registered; restricted profiles/service test pending |
-| Context7 | User-global | [Upstash](https://github.com/upstash/context7) | Registered; authentication/operation to verify |
+| Power BI Modeling | User-global | [Microsoft](https://github.com/microsoft/powerbi-modeling-mcp) | Listed local instances. Model connection deferred |
+| Playwright | User-global | [Microsoft](https://github.com/microsoft/playwright-mcp) | Edge channel read a local test page |
+| PostgreSQL | User-global | [Microsoft](https://github.com/microsoft/postgres-mcp) | Listed profiles. Database connection deferred |
+| Context7 | User-global | [Upstash](https://github.com/upstash/context7) | Resolved a library and returned documentation |
 | Odoo | EnterpriseFlow | [Community candidate](https://github.com/ivnvxd/mcp-server-odoo) | Not configured; Phase 1 |
 | dbt | EnterpriseFlow | [dbt Labs](https://github.com/dbt-labs/dbt-mcp) | Not configured; Phase 6 |
 

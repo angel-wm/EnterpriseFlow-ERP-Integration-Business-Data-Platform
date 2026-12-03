@@ -22,8 +22,8 @@ Remote readers describe only the published snapshot retrieved; unseen local work
 | State / Current Work | [CURRENT_STATE.md](CURRENT_STATE.md); use the active-phase declaration | Technical state and approval boundaries | State or work selection |
 | Last Completed Work | [CURRENT_STATE.md](CURRENT_STATE.md); use the last-completed-phase declaration | Recorded phase completion; no completed phase | Latest completion matters |
 | Planned Work | [ROADMAP.md](ROADMAP.md); Jira backlog linked there | Recorded planned work, not authorization | Planning |
-| Scope / requirements | [PROJECT_SPEC.md](PROJECT_SPEC.md) | Draft requirements, not approved | Scope or feasibility |
-| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | Draft architecture, not approved | Architecture or affected changes |
+| Scope / requirements | [PROJECT_SPEC.md](PROJECT_SPEC.md) | Approved Phase 0 design | Scope or feasibility |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) | Approved design and runtime candidates | Architecture or affected changes |
 | Decisions | [DECISIONS.md](DECISIONS.md) | Confirmed owner choices and explicitly unapproved proposals | Rationale or governance |
 | Environment | [docs/environment.md](docs/environment.md) | Tool scope and deferred setup plan | Setup, dependencies or MCPs |
 | Validation / Evidence | [docs/validation/bootstrap.md](docs/validation/bootstrap.md); later phase evidence not documented | Owner-reported workstation evidence and remaining checks | Review and audit |
@@ -34,7 +34,7 @@ Remote readers describe only the published snapshot retrieved; unseen local work
 - State: read current state and relevant work records; expand to completion only if useful.
 - Review: select the phase from current state; read its scope and evidence, expanding to architecture, decisions or code when available.
 - Plan: read state, planned work and work-model rules; add predecessor closeout and dependencies when available.
-- Architecture: read draft specification and architecture; distinguish proposed from implemented.
+- Architecture: read the specification and architecture. Check runtime evidence before treating a candidate as deployed.
 - History: use recorded decision sources; if none is maintained for the topic, report **Not documented**.
 - Evidence: select phase and baseline; follow only relevant evidence references.
 - Resolve links relative to this map; a directory never means read every file.

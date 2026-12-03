@@ -1,23 +1,27 @@
 # Roadmap
 
-**Draft plan, not phase approval.** Jira tracks the existing nine epics, 21 tasks and 34 subtasks. The repository is authoritative for technical state and evidence. See [current state](CURRENT_STATE.md).
+**Phase acceptance criteria approved on 2026-12-03.** Jira tracks the existing nine epics, 21 tasks and 34 subtasks. The repository is authoritative for technical state and evidence. See [current state](CURRENT_STATE.md).
+
+## Phase acceptance criteria
 
 | Phase | Jira epic | Deliverable / gate |
 | --- | --- | --- |
-| 0 — Formal design | [EFLOW-1](https://angel231995.atlassian.net/browse/EFLOW-1) | Environment audit, feasibility, approved specification, architecture, decisions and measurable gates |
-| 1 — ERP infrastructure | [EFLOW-2](https://angel231995.atlassian.net/browse/EFLOW-2) | Versioned Compose, Odoo, operational PostgreSQL, access controls, backup/restore, ERP MCP smoke tests |
-| 2 — Master data | [EFLOW-3](https://angel231995.atlassian.net/browse/EFLOW-3) | uv-locked simulation environment, deterministic seed/import, integrity and count checks |
-| 3 — Business processes | [EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4) | Manual workflows then reproducible synthetic transactions, exceptions and reconciled balances |
-| 4 — ERP customization | [EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5) | One justified addon with install/upgrade/access and regression tests |
-| 5 — API integration | [EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6) | Authenticated incremental pipeline, idempotence, retry/checkpoint and recovery evidence |
-| 6 — Warehouse/modeling | [EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7) | Separate analytical PostgreSQL, compatible global dbt, local dbt MCP, dimensional models and reconciliation |
-| 7 — BI | [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) | KPI contracts, Power BI report and source-to-report validation |
-| 8 — Validation/release | [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) | Clean setup, failure recovery, CI, documentation audit, release owner sign-off |
+| 0 — Formal design | [EFLOW-1](https://angel231995.atlassian.net/browse/EFLOW-1) | Publish the setup evidence, scope, feasibility, architecture, decisions and phase acceptance checks. Record explicit owner acceptance of the design. |
+| 1 — ERP infrastructure | [EFLOW-2](https://angel231995.atlassian.net/browse/EFLOW-2) | Start from versioned Compose, persist a test record across restart and restore it from backup. Verify ERP MCP discovery and show a restricted API identity can read an allowed model and is denied a forbidden operation. Record exact image versions and any blocking limitations. |
+| 2 — Master data | [EFLOW-3](https://angel231995.atlassian.net/browse/EFLOW-3) | Reproduce fixture counts and stable keys from the same seed using the uv lockfile. Import twice with zero duplicate keys and zero orphaned references. |
+| 3 — Business processes | [EFLOW-4](https://angel231995.atlassian.net/browse/EFLOW-4) | Execute the manual pilot, then replay synthetic transactions. Reconcile 8 ending units, 2 net delivered units and invoices and credits to the cent. Record partial receipts and returns. |
+| 4 — ERP customization | [EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5) | Record the business gap before implementing one addon. Verify install, upgrade, authorized and denied actions and the affected standard workflow. If the gap is absent, obtain an explicit scope decision. |
+| 5 — API integration | [EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6) | Compare a full load with incremental extraction. Replay a window and recover from an injected failure with zero missing or duplicate source keys. Verify changes recorded at an identical timestamp and document archive/deletion behavior. |
+| 6 — Warehouse/modeling | [EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7) | Build dimensional models on separate analytical PostgreSQL with compatible dbt. Pass grain, relationship and required-field tests and match the pilot quantities and posted USD totals. Verify the project-local dbt MCP. |
+| 7 — BI | [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) | Refresh the Power BI model and match the approved pilot KPI results to the dbt outputs before and after filters. Record refresh and source-to-report checks. |
+| 8 — Validation/release | [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) | Reproduce the pilot from a clean clone, repeat a recovery scenario, pass the agreed CI checks and publish documentation and release evidence after owner sign-off. |
 
 ## Phase rules
+
+Codex records the inputs, expected result, observed result and limitations for each applicable check in the repository and links the evidence from Jira. The owner accepts each completed phase and resolves any proposed scope change before the next phase starts.
 
 Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefer one active task at a time; actual board WIP configuration is not changed. Start Phase 0 only with owner authorization; no Phase 1 implementation before Phase 0 approval. Before each subsequent phase, record predecessor evidence, limitations and owner acceptance. Jira status alone never authorizes implementation.
 
 ## Next work
 
-Finish bootstrap evidence and verify global MCP operation (EFLOW-55/56/57/58). Confirm documentation adoption (EFLOW-32/33) and owner decision not to use Harness (EFLOW-34). Review scenario and official feasibility (EFLOW-10/30/31), refine these drafts, then request owner approval of specification and gates (EFLOW-12/35). No phase is complete yet. Deferred installations are listed in [environment](docs/environment.md).
+Work through [EFLOW-13](https://angel231995.atlassian.net/browse/EFLOW-13) and [EFLOW-14](https://angel231995.atlassian.net/browse/EFLOW-14) in Phase 1. Use the approved [MVP](PROJECT_SPEC.md#mvp-to-validate), [feasibility evidence](ARCHITECTURE.md#eflow-31-feasibility-evidence) and [environment plan](docs/environment.md).

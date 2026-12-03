@@ -1,6 +1,6 @@
 # Bootstrap validation
 
-**Date:** 2026-12-03. Evidence source: owner-provided PowerShell transcripts and confirmations in planning conversation; these are recorded summaries, not independent workstation access or full runtime validation.
+**Date:** 2026-12-03. The workstation inventory comes from owner-provided PowerShell transcripts. The repository and MCP checks below were run from the EnterpriseFlow workspace.
 
 ## Observed workstation inventory
 
@@ -27,18 +27,13 @@ Owner reported successful Docker commands, 15 images (1 active), 1 stopped conta
 
 ## Repository and MCP evidence
 
-Owner showed local repository with .git, .agents, README, AGENTS, CURRENT_STATE and REPO_CONTEXT. No .codex/config.toml existed; no Odoo image/container was listed. Local git origin/branch/clean state still needs a direct verification (git remote -v, git branch --show-current, git status). The remote RDR skill and AI context were published in bootstrap commit 083f3dd34fc6cf2851aaa6202a2022be9c7bcad1.
+The clone had the expected HTTPS origin, context files and a clean `main` matching GitHub at `6eb0ce0` when checked in EFLOW-56. The RDR skill and AI context were published in [bootstrap commit 083f3dd](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/commit/083f3dd34fc6cf2851aaa6202a2022be9c7bcad1).
 
-Global Codex config lists node_repl, powerbi-modeling, penpot, excel-mcp, tableau-desktop, playwright, postgres and context7. wm-portfolio has local Playwright/Penpot entries; leave untouched. No global dbt MCP registered; no EnterpriseFlow local Odoo/dbt MCP registered. No live MCP smoke-test result yet; registration is confirmed only. Context7 authentication result not independently established.
+In [EFLOW-58](https://angel231995.atlassian.net/browse/EFLOW-58), Context7 returned documentation, PostgreSQL listed profiles and Power BI Modeling listed local instances. Playwright initially looked for Chrome. After adding the Edge channel to its global launcher, a fresh isolated MCP process read a local synthetic page. The PostgreSQL check did not connect to a database and the Power BI check returned zero open instances. EnterpriseFlow had no project-local MCP configuration at the checkpoint.
 
-## Remaining checks
+## Closeout and deferred checks
 
-- EFLOW-56: verify origin, branch and local state after pull.
-- EFLOW-57: environment inventory recorded; no unrelated upgrades.
-- EFLOW-58: verify global MCP launch/discovery with safe read-only operations where available; database/ERP and BI connection tests deferred to relevant phases.
-- EFLOW-59: Docker/WSL prerequisites evidenced; recheck compatible deployment versions in Phase 1.
-- EFLOW-32/33: remote bootstrap evidence available; owner acceptance pending unless recorded in Jira.
-- EFLOW-34: owner explicitly rejected Harness; see [decisions](../../DECISIONS.md).
-- EFLOW-55: close bootstrap only when residual checks are recorded and owner accepts.
+- [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed with EFLOW-56, EFLOW-57 and EFLOW-58 in Done.
+- EFLOW-59 rechecks Docker/WSL and deployment compatibility in Phase 1. Database, ERP and BI model connection tests belong to their corresponding phases.
 
 No runtime Odoo, simulator, addon, API pipeline, warehouse, dbt models or Power BI report has been implemented.

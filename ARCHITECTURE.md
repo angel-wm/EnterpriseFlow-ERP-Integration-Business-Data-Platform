@@ -1,6 +1,6 @@
 # Architecture
 
-**Proposed baseline — Phase 0 review required.** No infrastructure is deployed.
+**Phase 0 design approved on 2026-12-03.** The evidence below supports the proposed versions. Phase 1 validates the exact runtime baseline.
 
 ## System boundaries
 
@@ -14,7 +14,17 @@ Python synthetic business simulator
     -> Power BI Desktop semantic model and reports
 ```
 
-Use Docker Compose for Odoo and two independent PostgreSQL containers with separate databases, volumes, roles and credentials. Reuse one compatible PostgreSQL image where practical. Odoo 19 Community and the already downloaded PostgreSQL 18.7 Bookworm image are candidates; confirm official requirements, API access and supported workflows in EFLOW-31 before pinning versions. No direct writes into ERP tables from integration/simulation.
+Use Docker Compose for Odoo and two independent PostgreSQL containers with separate databases, volumes, roles and credentials. Reuse one compatible PostgreSQL image where practical. Odoo 19 Community and PostgreSQL 18.7 Bookworm remain candidates. The simulation and integration use supported interfaces for ERP writes.
+
+### EFLOW-31 feasibility evidence
+
+| Area | Source evidence and remaining verification |
+| --- | --- |
+| Edition and database | Odoo 19 Community uses LGPLv3. The Odoo 19 installation guide specifies PostgreSQL 13 or later. PostgreSQL 18.7 meets the documented version floor. Test startup, persistence and restore with the exact image pair before pinning it. [Odoo 19 licensing](https://www.odoo.com/documentation/19.0/legal/licenses.html) · [Odoo 19 source install](https://www.odoo.com/documentation/19.0/administration/on_premise/source.html) |
+| JSON-2 | Odoo's pricing note limits API access to the Custom plan among its commercial plans. The public 19.0 code contains a bearer-authenticated JSON-2 controller in an auto-installed LGPL module. This supports testing self-hosted Community as the primary candidate. Verify the endpoint in the selected image with a dedicated read-only account, one allowed read and one denied operation. [JSON-2 docs](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html) · [RPC manifest](https://github.com/odoo/odoo/blob/19.0/addons/rpc/__manifest__.py) · [JSON-2 controller](https://github.com/odoo/odoo/blob/19.0/addons/rpc/controllers/json2.py) |
+| Finance | The public `account` module includes invoices, credit-note reversal and payment registration. The Community `l10n_pa` module supplies a Panama chart of accounts and tax configuration. Test posted customer invoices, vendor bills, credit notes and any optional manual payment on synthetic data. The portfolio scope excludes electronic filing, bank integrations and statutory reporting. [Invoicing module](https://github.com/odoo/odoo/blob/19.0/addons/account/__manifest__.py) · [Panama module](https://github.com/odoo/odoo/blob/19.0/addons/l10n_pa/__manifest__.py) |
+
+If JSON-2 fails on the selected Community image, verify its module and deployment configuration first. If it remains unavailable, bring a narrowly scoped, authenticated read endpoint backed by the Odoo ORM to design review. That fallback changes the addon scope and requires an owner decision. Keep deprecated RPC endpoints out of the proposed baseline. [Odoo RPC deprecation](https://www.odoo.com/documentation/19.0/developer/reference/external_rpc_api.html)
 
 ## Integration and analytics
 

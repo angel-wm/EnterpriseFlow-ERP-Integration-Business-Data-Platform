@@ -11,16 +11,18 @@
 | D-005 | Odoo MCP project-local; Power BI, Playwright, PostgreSQL and Context7 MCPs user-global | Shared inspection tools, project-specific service configuration |
 | D-006 | Keep existing Docker Desktop and PostgreSQL installation | Reuse working tools; selective image cleanup completed, preserve existing volumes |
 | D-007 | Adopt AI Repository Context v0.1 and full Repository Documentation Readability skill | Durable cross-tool context and readable documentation |
+| D-008 | Accept the Nexus Distribution pilot in USD with synthetic invoicing and credit notes | Gives purchasing, inventory, sales and finance a shared scenario with traceable results. Manual payments are optional. See [MVP](PROJECT_SPEC.md#mvp-to-validate) |
+| D-009 | Approve the complete Phase 0 design and authorize Phase 1 | Owner accepted the scope, architecture, exclusions and [phase acceptance criteria](ROADMAP.md#phase-acceptance-criteria) on 2026-12-03. Pinning the infrastructure versions follows runtime verification |
 
-D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-34). D-002–D-006 are reflected in [environment](docs/environment.md). These are owner tooling/governance decisions, not Phase 0 approval.
+D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-34). D-002–D-006 are reflected in [environment](docs/environment.md). D-008 records acceptance of the [EFLOW-10](https://angel231995.atlassian.net/browse/EFLOW-10) scope. D-009 records [EFLOW-35](https://angel231995.atlassian.net/browse/EFLOW-35).
 
-## Proposed technical decisions — not approved
+## Technical candidates and constraints
 
-- Local Odoo Community 19 candidate; PostgreSQL 18.7 candidate for independent ERP and warehouse containers sharing the image if compatible. Confirm version-specific API, licensing and accounting functionality.
-- Python workflow simulation using seeded Faker and NumPy, 24 months and flexible several-hundred-thousand-record target; confirm scenario and performance before adopting.
+- Trial Odoo Community 19 with PostgreSQL 18.7 in Phase 1. Use a separate PostgreSQL instance for the warehouse. The [source evidence and runtime checks](ARCHITECTURE.md#eflow-31-feasibility-evidence) determine whether to pin the pair.
+- Use seeded Faker and NumPy for the simulation. Evaluate the proposed 24-month history and record volume after measuring the pilot.
 - API extraction using supported endpoints, incremental write_date/ID checkpoint if supported, separate analytical warehouse, dbt dimensional models and Power BI.
 - Procurement-control addon candidate only after validating native capability gap.
 - Zero additional cost target; no Kafka/Spark/Airflow/cloud in initial scope.
 - Keep installed dbt Core v1.12.8 as baseline candidate; CLI reports v2 available. Evaluate compatibility and any upgrade during design; no automatic migration.
 
-See [specification](PROJECT_SPEC.md) and [architecture](ARCHITECTURE.md). Record official evidence and owner acceptance in Phase 0; preserve proposals as proposals until then.
+See [specification](PROJECT_SPEC.md) and [architecture](ARCHITECTURE.md). Record runtime evidence and the selected versions as each implementation phase validates its candidates.
