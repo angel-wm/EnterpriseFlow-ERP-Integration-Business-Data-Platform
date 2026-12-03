@@ -38,6 +38,8 @@ Project-specific configuration will live in `.codex/config.toml` in the trusted 
 
 ## Deferred setup
 
+Phase 1 local stack instructions are in [local ERP setup](../infrastructure/README.md). Results are in [Phase 1 validation](validation/phase-1.md).
+
 | Phase | Ticket | Work |
 | --- | --- | --- |
 | 1 | [EFLOW-36](https://angel231995.atlassian.net/browse/EFLOW-36), [EFLOW-60](https://angel231995.atlassian.net/browse/EFLOW-60) | Pin compatible Odoo/PostgreSQL, Compose, local Odoo MCP, test global ERP inspection MCPs |

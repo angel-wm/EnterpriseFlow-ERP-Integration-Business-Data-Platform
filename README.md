@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: PRE-PROJECT.** Planning backlog, environment audit and Phase 0 design drafts exist; the formal design and implementation have not been approved. No ERP environment, transactions, addon, pipeline, warehouse or report is implemented.
+**Status: Phase 1, ERP infrastructure.** The owner approved the Phase 0 design. The local Odoo and PostgreSQL stack has passed startup and persistence checks.
 
 ## Intended scope
 
@@ -10,7 +10,7 @@ EnterpriseFlow is a planned portfolio project for ERP implementation, business p
 - Build a justified Odoo addon and API-based integration.
 - Load a separate analytical PostgreSQL warehouse, model data with dbt and validate reporting with Power BI.
 
-These are proposed directions, not implementation claims. Version-specific Community capabilities, API access, financial features and cost assumptions must be verified in Phase 0.
+See the [Phase 1 evidence](docs/validation/phase-1.md) for verified capabilities and pending checks.
 
 ## Start here
 
@@ -20,13 +20,13 @@ For project context and task-specific reading guidance, see [REPO_CONTEXT.md](RE
 - [Working rules](AGENTS.md) — documentation and development governance.
 - [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) — planned epics, tasks and subtasks (workspace access required).
 
-- [Draft project specification](PROJECT_SPEC.md) — proposed business scenario and requirements.
-- [Draft architecture](ARCHITECTURE.md) — proposed components and data flow.
+- [Project specification](PROJECT_SPEC.md) — approved pilot and requirements.
+- [Architecture](ARCHITECTURE.md) — design, feasibility evidence and runtime candidates.
 - [Roadmap](ROADMAP.md) — phase sequence, gates and next work.
 - [Decisions](DECISIONS.md) — confirmed owner choices versus proposals.
 - [Development environment](docs/environment.md) — global tools and deferred setup.
 
-There is no executable quick start yet. To resume in Codex Desktop, start with the context map and current state.
+To run Odoo, follow the [local ERP setup](infrastructure/README.md). To resume work in Codex Desktop, start with the context map and current state.
 
 ## Documentation conventions
 

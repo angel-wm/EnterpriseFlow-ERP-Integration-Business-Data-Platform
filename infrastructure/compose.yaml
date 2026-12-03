@@ -1,0 +1,88 @@
+name: enterpriseflow
+
+x-odoo: &odoo
+  image: odoo:19.0-20261123@sha256:3183c50b5b093d91920bc92bb5213f3cf2292ba3d7d37a53c591bc0f2ec2f260
+  environment:
+    HOST: db
+    USER: odoo
+    PASSWORD_FILE: /run/secrets/odoo_db_password
+  entrypoint: ["/bin/bash", "/bootstrap/odoo-entrypoint.sh"]
+  depends_on:
+    db:
+      condition: service_healthy
+  networks:
+    - erp
+
+services:
+  db:
+    image: postgres:18.7-bookworm@sha256:194e55feb2597b1465dbee81cc9fd8d204566cd2eb42c8d22fd6c931a38781b1
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+    secrets:
+      - postgres_admin_password
+      - odoo_db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./init-postgres.sh:/docker-entrypoint-initdb.d/10-enterpriseflow.sh:ro
+    networks:
+      - erp
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "enterpriseflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  odoo-init:
+    <<: *odoo
+    profiles:
+      - setup
+    command: ["initialize"]
+    secrets:
+      - odoo_db_password
+      - odoo_admin_password
+      - odoo_master_password
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./odoo.conf:/bootstrap/odoo.conf:ro
+      - ./odoo-entrypoint.sh:/bootstrap/odoo-entrypoint.sh:ro
+      - ./init-odoo.sh:/bootstrap/init-odoo.sh:ro
+
+  odoo:
+    <<: *odoo
+    command: ["odoo"]
+    ports:
+      - "127.0.0.1:${ENTERPRISEFLOW_ODOO_PORT:-8069}:8069"
+    secrets:
+      - odoo_db_password
+      - odoo_master_password
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./odoo.conf:/bootstrap/odoo.conf:ro
+      - ./odoo-entrypoint.sh:/bootstrap/odoo-entrypoint.sh:ro
+    networks:
+      - erp
+      - web
+    healthcheck:
+      test: ["CMD", "python3", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8069/web/login', timeout=5).close()"]
+      interval: 5s
+      timeout: 7s
+      retries: 24
+
+networks:
+  erp:
+    internal: true
+  web:
+
+volumes:
+  postgres_data:
+  odoo_data:
+
+secrets:
+  postgres_admin_password:
+    file: ./secrets/postgres-admin-password.txt
+  odoo_db_password:
+    file: ./secrets/odoo-db-password.txt
+  odoo_admin_password:
+    file: ./secrets/odoo-admin-password.txt
+  odoo_master_password:
+    file: ./secrets/odoo-master-password.txt
