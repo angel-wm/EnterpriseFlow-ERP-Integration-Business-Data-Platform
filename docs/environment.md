@@ -30,11 +30,11 @@ PNPM executable directory: `$env:LOCALAPPDATA\pnpm\bin`. PNPM_HOME: `$env:LOCALA
 | PostgreSQL | User-global | [Microsoft](https://github.com/microsoft/postgres-mcp) | Listed profiles. Database connection deferred |
 | Context7 | User-global | [Upstash](https://github.com/upstash/context7) | Resolved a library and returned documentation |
 | Odoo | EnterpriseFlow | [mcp-server-odoo](https://github.com/ivnvxd/mcp-server-odoo) 0.9.0 | Codex Desktop loaded both allowed read tools and used them to read through JSON-2 |
-| dbt | EnterpriseFlow | [dbt Labs](https://github.com/dbt-labs/dbt-mcp) | Not configured; Phase 6 |
+| dbt | EnterpriseFlow | [dbt Labs](https://github.com/dbt-labs/dbt-mcp) | Project-local configuration with dbt MCP 2.10.3 and a read-only profile. See the [warehouse runbook](../warehouse/README.md). |
 
 Global configuration lives in `$HOME\.codex\config.toml` (or CODEX_HOME). Existing Excel, Tableau, Penpot and node_repl entries should be preserved. Playwright and PostgreSQL were added using cmd.exe and PNPM dlx; Context7 used setup assistant. A registration is not proof of working service. Restart Codex Desktop and check actual tool discovery and non-mutating calls. Do not print or commit global config, API keys, connection strings or tokens.
 
-Project-specific configuration will live in `.codex/config.toml` in the trusted repository. Use uvx as a candidate launcher for Odoo/dbt MCP to avoid permanent global installation; cache still consumes space. Validate exact server commands, supported versions, project paths, environment variables and permissions at the phase; dbt MCP should point to EnterpriseFlow's dbt project and the global dbt executable, never GridPulse. Use env/secret handling outside Git. No write access by default.
+Project-specific configuration lives in `.codex/config.toml` in the trusted repository. The dbt MCP launcher uses uvx, resolves the existing global dbt executable and points it to the local `analytics/dbt` project and profiles. The warehouse builder and reader use credentials stored outside Git.
 
 ## Deferred setup
 

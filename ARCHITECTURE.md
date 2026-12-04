@@ -30,7 +30,7 @@ If JSON-2 fails on the selected Community image, verify its module and deploymen
 
 The [Phase 5 integration](integration/README.md) uses Odoo JSON-2 with explicit fields, a restricted identity and a `write_date` plus ID cursor. It writes to a separate PostgreSQL raw landing area with per-page checkpoints and overlap replay. The [validation](docs/validation/phase-5.md) records restart and archive/deletion behavior.
 
-Phase 6 establishes analytical staging, intermediate and mart models. Define grain and dimensions/facts for purchases, sales, inventory movements and supported financial events. Reconcile quantities, invoices, credit notes, currencies and tax. Four candidate report areas are procurement, inventory, sales/fulfillment and finance.
+The [analytical warehouse](warehouse/README.md) builds typed staging views, intermediate views for warehouse locations and posted documents, and dimensional marts in `analytics`. Purchase and sales facts retain order line grain, inventory uses completed stock moves, and finance preserves posted invoice and credit note amounts by source currency. The [Phase 6 evidence](docs/validation/phase-6.md) records the model grain and pilot reconciliation.
 
 ## Tooling and security
 

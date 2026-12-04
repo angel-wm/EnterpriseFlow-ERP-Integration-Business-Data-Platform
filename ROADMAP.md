@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Build the analytical warehouse and dbt models in [EFLOW-24](https://angel231995.atlassian.net/browse/EFLOW-24). Verify source-to-target totals and data quality in [EFLOW-25](https://angel231995.atlassian.net/browse/EFLOW-25).
+Finish the desktop MCP check and review the [Phase 6 evidence](docs/validation/phase-6.md) for owner acceptance. Start Power BI work in [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) after authorization.

@@ -5,3 +5,7 @@
 /integration/.venv/
 /integration/.pytest_cache/
 /integration/**/__pycache__/
+/analytics/dbt/target/
+/analytics/dbt/logs/
+/analytics/dbt/dbt_packages/
+/analytics/dbt/.user.yml

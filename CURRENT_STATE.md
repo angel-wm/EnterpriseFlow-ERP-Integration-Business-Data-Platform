@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Build the analytical models in [EFLOW-24](https://angel231995.atlassian.net/browse/EFLOW-24) using the [accepted raw landing data](docs/validation/phase-5.md). Reconcile keys, quantities and posted financial totals in [EFLOW-25](https://angel231995.atlassian.net/browse/EFLOW-25).
+Verify the project-local dbt MCP from a reopened Codex Desktop session, then review Phase 6 for owner acceptance. Power BI starts after the owner authorizes Phase 7.
 
 ## Implementation and evidence
 
@@ -25,5 +25,7 @@ The [Phase 2 checks](docs/validation/phase-2.md) document the pilot data in Odoo
 The purchase justification addon is installed locally and enabled for Nexus Distribution. The existing Phase 3 pilot still reconciles after installation.
 
 The local JSON-2 integration reads the synthetic ERP through a restricted identity and loads a separate PostgreSQL landing database. The full comparison, incremental restart and deletion handling are recorded in [Phase 5 validation](docs/validation/phase-5.md).
+
+The [analytical warehouse](warehouse/README.md) builds 25 dbt models from the Odoo landing database. [Phase 6 validation](docs/validation/phase-6.md) records the 90 passing data tests, stable rebuild and pilot reconciliation.
 
 This file records project status. Publication can be established only from the repository/ref actually retrieved; this file does not certify local work or deployment.

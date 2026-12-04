@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: Phase 6, analytical warehouse.** The owner accepted the local Odoo JSON-2 integration and PostgreSQL landing data. See the [integration guide](integration/README.md).
+**Status: Phase 6, analytical warehouse.** The dbt models reconcile the synthetic Odoo pilot. See the [warehouse runbook](warehouse/README.md) and [validation evidence](docs/validation/phase-6.md).
 
 ## Intended scope
 

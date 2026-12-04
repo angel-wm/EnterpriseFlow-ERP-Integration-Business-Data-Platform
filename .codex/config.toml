@@ -3,3 +3,10 @@ command = "pwsh"
 args = ["-NoLogo", "-NoProfile", "-File", "infrastructure/start-odoo-mcp.ps1"]
 enabled_tools = ["search_records", "get_record"]
 startup_timeout_sec = 30
+
+[mcp_servers.enterpriseflow-dbt]
+command = "pwsh"
+args = ["-NoLogo", "-NoProfile", "-File", "warehouse/start-dbt-mcp.ps1"]
+enabled_tools = ["list", "get_node_details_dev", "get_lineage_dev"]
+startup_timeout_sec = 45
+tool_timeout_sec = 60

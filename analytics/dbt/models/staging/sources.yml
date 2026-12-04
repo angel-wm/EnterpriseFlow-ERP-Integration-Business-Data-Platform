@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: odoo
+    schema: raw
+    tables:
+      - name: odoo_record
+        description: Current contract projection for each Odoo model and source ID, including missing flags.

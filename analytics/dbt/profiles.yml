@@ -1,0 +1,16 @@
+enterpriseflow:
+  target: "{{ env_var('ENTERPRISEFLOW_DBT_TARGET', 'build') }}"
+  outputs:
+    build: &connection
+      type: postgres
+      host: 127.0.0.1
+      port: "{{ env_var('ENTERPRISEFLOW_LANDING_PORT', '55432') | int }}"
+      dbname: enterpriseflow_landing
+      user: enterpriseflow_dbt
+      password: "{{ env_var('DBT_ENV_SECRET_ENTERPRISEFLOW_PASSWORD') }}"
+      schema: analytics
+      threads: 2
+      connect_timeout: 5
+    reader:
+      <<: *connection
+      user: enterpriseflow_analytics_reader

@@ -1,0 +1,328 @@
+version: 2
+models:
+  - name: dim_product
+    description: One row per Odoo product variant.
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: sku
+        data_tests:
+          - not_null
+      - name: product_name
+        data_tests:
+          - not_null
+      - name: unit_name
+        data_tests:
+          - not_null
+  - name: dim_partner
+    description: One row per visible Odoo partner, including archived records.
+    columns:
+      - name: partner_id
+        data_tests:
+          - unique
+          - not_null
+      - name: partner_name
+        data_tests:
+          - not_null
+  - name: dim_currency
+    description: One row per Odoo currency.
+    columns:
+      - name: currency_id
+        data_tests:
+          - unique
+          - not_null
+      - name: currency_code
+        data_tests:
+          - not_null
+      - name: rounding_increment
+        data_tests:
+          - not_null
+  - name: dim_warehouse
+    description: One row per warehouse.
+    columns:
+      - name: warehouse_id
+        data_tests:
+          - unique
+          - not_null
+      - name: warehouse_code
+        data_tests:
+          - not_null
+      - name: stock_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+  - name: dim_location
+    description: One row per stock location with its warehouse stock root when applicable.
+    columns:
+      - name: location_id
+        data_tests:
+          - unique
+          - not_null
+      - name: location_name
+        data_tests:
+          - not_null
+      - name: usage
+        data_tests:
+          - not_null
+      - name: parent_location_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: warehouse_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_warehouse')
+                field: warehouse_id
+  - name: dim_date
+    description: One calendar date per day in the observed business period.
+    columns:
+      - name: calendar_date
+        data_tests:
+          - unique
+          - not_null
+  - name: fct_purchase_line
+    description: One row per purchase order line, independent of receipt count.
+    columns:
+      - name: purchase_line_id
+        data_tests:
+          - unique
+          - not_null
+      - name: purchase_order_id
+        data_tests:
+          - not_null
+      - name: purchase_order_number
+        data_tests:
+          - not_null
+      - name: order_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: ordered_units
+        data_tests:
+          - not_null
+      - name: received_units
+        data_tests:
+          - not_null
+      - name: supplier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_partner')
+                field: partner_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: currency_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_id
+  - name: fct_sales_line
+    description: One row per sale order line, retaining canceled quotations.
+    columns:
+      - name: sale_line_id
+        data_tests:
+          - unique
+          - not_null
+      - name: sale_order_id
+        data_tests:
+          - not_null
+      - name: sale_order_number
+        data_tests:
+          - not_null
+      - name: order_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: ordered_units
+        data_tests:
+          - not_null
+      - name: delivered_units
+        data_tests:
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_partner')
+                field: partner_id
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: currency_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_id
+      - name: warehouse_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_warehouse')
+                field: warehouse_id
+  - name: fct_stock_movement
+    description: One row per completed Odoo stock move with source and destination.
+    columns:
+      - name: stock_move_id
+        data_tests:
+          - unique
+          - not_null
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: movement_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: units
+        data_tests:
+          - not_null
+      - name: source_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: destination_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: returned_move_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_stock_movement')
+                field: stock_move_id
+  - name: fct_financial_document
+    description: One row per posted vendor or customer invoice or credit note.
+    columns:
+      - name: document_id
+        data_tests:
+          - unique
+          - not_null
+      - name: document_number
+        data_tests:
+          - not_null
+      - name: accounting_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: currency_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_id
+      - name: counterparty_role
+        data_tests:
+          - not_null
+      - name: signed_untaxed
+        data_tests:
+          - not_null
+      - name: signed_tax
+        data_tests:
+          - not_null
+      - name: signed_gross
+        data_tests:
+          - not_null
+      - name: partner_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_partner')
+                field: partner_id
+      - name: reversed_document_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_financial_document')
+                field: document_id
+  - name: fct_financial_line
+    description: One row per accounting line belonging to a supported posted document.
+    columns:
+      - name: account_line_id
+        data_tests:
+          - unique
+          - not_null
+      - name: document_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_financial_document')
+                field: document_id
+      - name: accounting_date
+        data_tests:
+          - not_null
+      - name: company_currency_balance
+        data_tests:
+          - not_null
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: currency_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_id
+  - name: mart_inventory_balance
+    description: One row per warehouse and product, net completed moves into warehouse stock locations.
+    columns:
+      - name: warehouse_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_warehouse')
+                field: warehouse_id
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: on_hand_units
+        data_tests:
+          - not_null
