@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Review the [Phase 7 Power BI evidence](docs/validation/phase-7.md) for owner acceptance. Start reproducibility and release validation in [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) after authorization.
+Validate the pilot from a clean checkout in [EFLOW-28](https://angel231995.atlassian.net/browse/EFLOW-28), then prepare release evidence in [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29).

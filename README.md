@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: Phase 7, business intelligence.** The Power BI report refreshes from the local analytical warehouse and reconciles the synthetic pilot. See the [Power BI project](bi/README.md) and [validation evidence](docs/validation/phase-7.md).
+**Status: Phase 8, release validation.** The owner accepted the Power BI pilot and authorized clean-checkout validation and portfolio preparation. See the [Power BI evidence](docs/validation/phase-7.md).
 
 ## Intended scope
 

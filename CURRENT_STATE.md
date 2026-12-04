@@ -2,9 +2,9 @@
 
 ## Status
 
-- Project: Business intelligence.
-- Active phase: Phase 7 ([EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8)), authorized by the owner on 2026-12-03.
-- Last completed phase: Phase 6 ([EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7)), analytical warehouse accepted by the owner on 2026-12-03.
+- Project: Release validation and portfolio preparation.
+- Active phase: Phase 8 ([EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9)), authorized by the owner on 2026-12-03.
+- Last completed phase: Phase 7 ([EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8)), Power BI accepted by the owner on 2026-12-03.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Phase 7 technical checks are complete. Review the [Power BI evidence](docs/validation/phase-7.md) for owner acceptance. Phase 8 starts after authorization.
+Reproduce the pilot and recovery from a clean checkout, then audit and prepare the portfolio release for owner sign-off.
 
 ## Implementation and evidence
 

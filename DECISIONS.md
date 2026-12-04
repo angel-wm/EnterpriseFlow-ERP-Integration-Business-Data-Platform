@@ -19,6 +19,7 @@
 | D-013 | Accept Phase 4 purchase justification and authorize Phase 5 | Owner accepted the [addon and regression evidence](docs/validation/phase-4.md) on 2026-12-03 |
 | D-014 | Accept Phase 5 API integration and authorize Phase 6 | Owner accepted the [extraction and recovery evidence](docs/validation/phase-5.md) on 2026-12-03 |
 | D-015 | Accept Phase 6 analytical warehouse and authorize Phase 7 | Owner accepted the [dbt and warehouse evidence](docs/validation/phase-6.md) on 2026-12-03 |
+| D-016 | Accept Phase 7 Power BI and authorize Phase 8 | Owner accepted the [report refresh and reconciliation evidence](docs/validation/phase-7.md) on 2026-12-03 |
 
 D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-34). D-002–D-006 are reflected in [environment](docs/environment.md). D-008 records acceptance of the [EFLOW-10](https://angel231995.atlassian.net/browse/EFLOW-10) scope. D-009 records [EFLOW-35](https://angel231995.atlassian.net/browse/EFLOW-35).
 

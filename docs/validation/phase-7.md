@@ -1,6 +1,6 @@
 # Phase 7 Power BI validation
 
-[EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) covers the semantic model, report and reconciliation of the synthetic Odoo pilot. The owner authorized Phase 7 on 2026-12-03. Phase acceptance is pending.
+[EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) covers the semantic model, report and reconciliation of the synthetic Odoo pilot. The owner accepted Phase 7 and authorized Phase 8 on 2026-12-03. See [D-016](../../DECISIONS.md).
 
 ## Reproduce the checks
 
