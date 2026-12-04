@@ -2,7 +2,7 @@
 
 EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
 
-**Status: Phase 6, analytical warehouse.** The dbt models reconcile the synthetic Odoo pilot. See the [warehouse runbook](warehouse/README.md) and [validation evidence](docs/validation/phase-6.md).
+**Status: Phase 7, business intelligence.** The owner accepted the dbt warehouse and authorized the Power BI work. See the [warehouse evidence](docs/validation/phase-6.md).
 
 ## Intended scope
 

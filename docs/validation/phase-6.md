@@ -1,6 +1,6 @@
 # Phase 6 analytical warehouse validation
 
-[EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7) covers the dbt warehouse and reconciliation of the synthetic Odoo pilot. The owner authorized implementation on 2026-12-03. Phase acceptance is pending.
+[EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7) covers the dbt warehouse and reconciliation of the synthetic Odoo pilot. The owner accepted Phase 6 and authorized Phase 7 on 2026-12-03. See [D-015](../../DECISIONS.md).
 
 ## Models and grain
 

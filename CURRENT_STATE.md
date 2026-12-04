@@ -2,9 +2,9 @@
 
 ## Status
 
-- Project: Analytical warehouse.
-- Active phase: Phase 6 ([EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7)), authorized by the owner on 2026-12-03.
-- Last completed phase: Phase 5 ([EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6)), API integration accepted by the owner on 2026-12-03.
+- Project: Business intelligence.
+- Active phase: Phase 7 ([EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8)), authorized by the owner on 2026-12-03.
+- Last completed phase: Phase 6 ([EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7)), analytical warehouse accepted by the owner on 2026-12-03.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Phase 6 technical checks are complete, including the project-local dbt MCP in Codex Desktop. Owner acceptance is pending. Power BI starts after the owner authorizes Phase 7.
+Define the KPI and semantic model contract, then build and validate the Power BI report against the analytical warehouse.
 
 ## Implementation and evidence
 
