@@ -1,0 +1,36 @@
+{
+  "name": "EnterpriseFlow",
+  "dataColors": [
+    "#1C7965",
+    "#316B88",
+    "#D28646",
+    "#4F7467",
+    "#8B6375",
+    "#598A8C"
+  ],
+  "background": "#F1F6F2",
+  "foreground": "#163B3B",
+  "tableAccent": "#1C7965",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 32,
+      "color": "#163B3B"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#163B3B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#163B3B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#526B68"
+    }
+  }
+}

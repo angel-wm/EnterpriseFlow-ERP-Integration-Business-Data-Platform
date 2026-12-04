@@ -1,0 +1,81 @@
+table 'Posted Documents'
+
+	/// Posted customer invoices less credits, before tax, in one document currency.
+	measure 'Net Customer Untaxed' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Untaxed]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "customer")))
+		formatString: #,0.00;(#,0.00);0.00
+
+	/// Posted customer tax less credit tax, in one document currency.
+	measure 'Net Customer Tax' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Tax]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "customer")))
+		formatString: #,0.00;(#,0.00);0.00
+
+	/// Posted customer invoices less credits including tax, in one document currency.
+	measure 'Net Customer Gross' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Gross]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "customer")))
+		formatString: #,0.00;(#,0.00);0.00
+
+	/// Posted vendor bills less credits including tax, in one document currency.
+	measure 'Net Vendor Gross' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Gross]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "vendor")))
+		formatString: #,0.00;(#,0.00);0.00
+
+	column 'Document ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: document_id
+
+	column Document
+		dataType: string
+		summarizeBy: none
+		sourceColumn: document_number
+
+	column 'Document Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: document_type
+
+	column 'Counterparty Role'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: counterparty_role
+
+	column 'Partner ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: partner_id
+
+	column 'Currency ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: currency_id
+
+	column 'Posting Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: accounting_date
+
+	column 'Signed Untaxed'
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: signed_untaxed
+
+	column 'Signed Tax'
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: signed_tax
+
+	column 'Signed Gross'
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: signed_gross
+
+	partition 'Posted Documents' = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="fct_financial_document"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"document_id", "document_number", "document_type", "counterparty_role", "partner_id", "currency_id", "accounting_date", "signed_untaxed", "signed_tax", "signed_gross"})
+				in
+				    Selected

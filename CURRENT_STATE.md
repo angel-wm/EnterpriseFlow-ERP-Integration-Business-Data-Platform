@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-The clean-clone and recovery checks passed and the portfolio package is ready for owner review. Review the [release candidate](docs/release.md) and confirm where it should be published.
+The clean-clone and recovery checks passed. The editable dashboard now uses PBIR and TMDL. Review the [updated report and release candidate](docs/release.md) before confirming publication.
 
 ## Implementation and evidence
 

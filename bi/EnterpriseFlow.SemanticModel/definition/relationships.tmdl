@@ -1,0 +1,55 @@
+relationship PurchaseLines_Products
+	fromColumn: 'Purchase Lines'.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship SalesLines_Products
+	fromColumn: 'Sales Lines'.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship StockMovements_Products
+	fromColumn: 'Stock Movements'.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship InventoryBalances_Products
+	fromColumn: 'Inventory Balances'.'Product ID'
+	toColumn: Products.'Product ID'
+
+relationship PurchaseLines_Calendar
+	fromColumn: 'Purchase Lines'.'Order Date'
+	toColumn: Calendar.Date
+
+relationship SalesLines_Calendar
+	fromColumn: 'Sales Lines'.'Order Date'
+	toColumn: Calendar.Date
+
+relationship StockMovements_Calendar
+	fromColumn: 'Stock Movements'.'Movement Date'
+	toColumn: Calendar.Date
+
+relationship PostedDocuments_Calendar
+	fromColumn: 'Posted Documents'.'Posting Date'
+	toColumn: Calendar.Date
+
+relationship PurchaseLines_Partners
+	fromColumn: 'Purchase Lines'.'Partner ID'
+	toColumn: Partners.'Partner ID'
+
+relationship SalesLines_Partners
+	fromColumn: 'Sales Lines'.'Partner ID'
+	toColumn: Partners.'Partner ID'
+
+relationship PostedDocuments_Partners
+	fromColumn: 'Posted Documents'.'Partner ID'
+	toColumn: Partners.'Partner ID'
+
+relationship InventoryBalances_Warehouses
+	fromColumn: 'Inventory Balances'.'Warehouse ID'
+	toColumn: Warehouses.'Warehouse ID'
+
+relationship SalesLines_Warehouses
+	fromColumn: 'Sales Lines'.'Warehouse ID'
+	toColumn: Warehouses.'Warehouse ID'
+
+relationship PostedDocuments_Currencies
+	fromColumn: 'Posted Documents'.'Currency ID'
+	toColumn: Currencies.'Currency ID'

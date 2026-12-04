@@ -1,0 +1,27 @@
+table Warehouses
+
+	column 'Warehouse ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column Warehouse
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse_code
+
+	column 'Warehouse Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+	partition Warehouses = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="dim_warehouse"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"warehouse_id", "warehouse_code", "warehouse_name"})
+				in
+				    Selected

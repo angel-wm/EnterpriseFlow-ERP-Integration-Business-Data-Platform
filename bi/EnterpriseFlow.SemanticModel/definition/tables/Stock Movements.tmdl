@@ -1,0 +1,64 @@
+table 'Stock Movements'
+
+	/// Completed supplier-to-internal units, by movement date and unit.
+	measure 'Supplier Receipt Units' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = "supplier"), KEEPFILTERS('Stock Movements'[Destination Usage] = "internal"))
+		formatString: #,0.##
+
+	/// Completed internal-to-customer units, by movement date and unit.
+	measure 'Shipped Units' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = "internal"), KEEPFILTERS('Stock Movements'[Destination Usage] = "customer"))
+		formatString: #,0.##
+
+	/// Completed customer-to-internal units, by movement date and unit.
+	measure 'Returned Units' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = "customer"), KEEPFILTERS('Stock Movements'[Destination Usage] = "internal"))
+		formatString: #,0.##
+
+	/// Shipped less returned units for completed customer movements.
+	measure 'Net Delivered Units' =
+			VAR Shipped = [Shipped Units]
+			VAR Returned = [Returned Units]
+			VAR DeliveryUnits = CALCULATE(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])), KEEPFILTERS(FILTER('Stock Movements', ('Stock Movements'[Source Usage] = "internal" && 'Stock Movements'[Destination Usage] = "customer") || ('Stock Movements'[Source Usage] = "customer" && 'Stock Movements'[Destination Usage] = "internal"))))
+			RETURN IF(DeliveryUnits = 1, COALESCE(Shipped, 0) - COALESCE(Returned, 0))
+		formatString: #,0.##
+
+	column 'Move ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: stock_move_id
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'Movement Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: movement_date
+
+	column 'Source Usage'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source_usage
+
+	column 'Destination Usage'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: destination_usage
+
+	column 'Move Qty'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: units
+
+	partition 'Stock Movements' = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="fct_stock_movement"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"stock_move_id", "product_id", "movement_date", "source_usage", "destination_usage", "units"})
+				in
+				    Selected

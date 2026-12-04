@@ -33,3 +33,9 @@ The first command should exit with code 1 and preserve the row count and checkpo
 ## Portfolio audit
 
 Reviewed the README entry points, context authority and phase gates, release instructions, screenshots and source links. The repository credits the upstream AI Repository Context and Repository Documentation Readability conventions. Both screenshots show the clean synthetic replay. The release candidate remains on a private repository. See the [release package](../release.md).
+
+The original clean replay is shown in the [fulfillment](../images/phase-8-fulfillment.jpg) and [finance](../images/phase-8-finance.jpg) screenshots.
+
+## Dashboard revision on 2026-12-04
+
+Converted the same model to TMDL with ten business tables, thirteen measures and fourteen relationships. Power BI Desktop opened and refreshed the revised project. All 19 pilot DAX checks matched. Selecting NX2 in the overview chart changed the stock card from eight to two. The fulfillment chart rendered a native date playback control. The historical pilot used to verify the revised layout had one visible movement date. The [overview screenshot](../images/power-bi-dashboard.jpg) shows that historical pilot.

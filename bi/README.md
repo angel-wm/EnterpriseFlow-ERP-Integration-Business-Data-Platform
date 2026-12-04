@@ -1,12 +1,19 @@
 # Power BI report
 
-Open [EnterpriseFlow.pbip](EnterpriseFlow.pbip) in Power BI Desktop. The report imports synthetic pilot data from the local analytical PostgreSQL database. The editable report and semantic model are versioned as PBIR and a tabular model definition.
+Open [EnterpriseFlow.pbip](EnterpriseFlow.pbip) in Power BI Desktop to edit the report and semantic model. The project imports synthetic pilot data from local analytical PostgreSQL. PBIR stores a separate definition for each visual. TMDL stores the model as text, including one file per table with its measures and Power Query partitions.
+
+## Edit and explore
+
+- On **Resumen**, compare the warehouse balance with physical receipts, shipments and returns. Select a warehouse bar to filter the stock card.
+- Use the sidebar to switch between pages. In Desktop edit mode use **Ctrl + click** on a button. Use **Limpiar filtros** to reset the page slicers.
+- On **Ventas y entregas**, use Play to step through movement dates in the scatter chart. The movement history in the pilot is short, so playback shows only dates represented in the chart.
+- Edit the report through the Desktop authoring panes. Edit model measures there or under [TMDL tables](EnterpriseFlow.SemanticModel/definition/tables). Reopen the project after editing its versioned files externally.
 
 ## Connect and refresh
 
 1. Start and populate the database as described in the [warehouse runbook](../warehouse/README.md).
 2. Open the project, select **Refresh**, and use database authentication for `127.0.0.1:55432`, database `enterpriseflow_landing`. Enter `enterpriseflow_analytics_reader` and the password in the local `infrastructure/secrets/dbt-reader-password.txt` file. On this workstation the database binds to loopback. Use a trusted TLS configuration for any networked environment. [PostgreSQL connector](https://learn.microsoft.com/en-us/power-query/connectors/postgresql)
-3. Check Procurement, Inventory, Sales and Fulfillment, and Finance. Run [validate-pilot.dax](validate-pilot.dax) in DAX Query View after refresh. Every Actual value should equal Expected, including blanks.
+3. Check **Resumen**, **Compras**, **Inventario**, **Ventas y entregas**, and **Finanzas**. Run [validate-pilot.dax](validate-pilot.dax) in DAX Query View after refresh. Every Actual value should equal Expected, including blanks.
 
 For an isolated run, set **Warehouse Server** in Power Query's **Manage Parameters** to the alternate loopback host and port. In the DAX query, set `IncludeAuditHistory` to `FALSE()` for a fresh ERP where the preliminary PAB sale was never created.
 

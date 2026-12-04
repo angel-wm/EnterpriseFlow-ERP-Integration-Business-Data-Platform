@@ -1,0 +1,37 @@
+table Products
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column SKU
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sku
+
+	column Product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category_name
+
+	column Unit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit_name
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="dim_product"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"product_id", "sku", "product_name", "category_name", "unit_name"})
+				in
+				    Selected

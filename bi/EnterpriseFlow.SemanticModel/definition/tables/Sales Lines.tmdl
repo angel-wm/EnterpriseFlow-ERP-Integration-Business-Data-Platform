@@ -1,0 +1,60 @@
+table 'Sales Lines'
+
+	/// Quantity from confirmed sales lines, by order date and unit.
+	measure 'Ordered for Sale' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Sales Lines', 'Products'[Unit])) = 1, SUM('Sales Lines'[Ordered Qty])), KEEPFILTERS('Sales Lines'[State] = "sale"))
+		formatString: #,0.##
+
+	column 'Line ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sale_line_id
+
+	column 'Sales Order'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sale_order_number
+
+	column 'Partner ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column 'Warehouse ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column 'Ordered Qty'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ordered_units
+
+	partition 'Sales Lines' = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="fct_sales_line"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"sale_line_id", "sale_order_number", "customer_id", "warehouse_id", "product_id", "order_date", "state", "ordered_units"})
+				in
+				    Selected

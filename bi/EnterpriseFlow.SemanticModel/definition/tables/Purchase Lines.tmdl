@@ -1,0 +1,67 @@
+table 'Purchase Lines'
+
+	/// Ordered quantity on confirmed purchase lines, by order date and unit.
+	measure 'Ordered for Purchase' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Purchase Lines', 'Products'[Unit])) = 1, SUM('Purchase Lines'[Ordered Qty])), KEEPFILTERS('Purchase Lines'[State] = "purchase"))
+		formatString: #,0.##
+
+	/// Received quantity recorded on confirmed purchase lines, by order date and unit.
+	measure 'Received on Purchase Lines' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Purchase Lines', 'Products'[Unit])) = 1, SUM('Purchase Lines'[Received Qty])), KEEPFILTERS('Purchase Lines'[State] = "purchase"))
+		formatString: #,0.##
+
+	/// Received quantity divided by ordered quantity for the same confirmed lines.
+	measure 'Purchase Receipt Rate' = DIVIDE([Received on Purchase Lines], [Ordered for Purchase])
+		formatString: 0.0%
+
+	column 'Line ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: purchase_line_id
+
+	column 'Purchase Order'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: purchase_order_number
+
+	column 'Partner ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column 'Ordered Qty'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ordered_units
+
+	column 'Received Qty'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: received_units
+
+	partition 'Purchase Lines' = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="fct_purchase_line"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"purchase_line_id", "purchase_order_number", "supplier_id", "product_id", "order_date", "state", "ordered_units", "received_units"})
+				in
+				    Selected

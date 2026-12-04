@@ -1,0 +1,27 @@
+table Partners
+
+	column 'Partner ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: partner_id
+
+	column Partner
+		dataType: string
+		summarizeBy: none
+		sourceColumn: partner_name
+
+	partition Partners = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="dim_partner"]}[Data],
+				    Suppliers = Table.RenameColumns(Table.SelectColumns(Database{[Schema="analytics", Item="fct_purchase_line"]}[Data], {"supplier_id"}), {{"supplier_id", "partner_id"}}),
+				    Customers = Table.RenameColumns(Table.SelectColumns(Database{[Schema="analytics", Item="fct_sales_line"]}[Data], {"customer_id"}), {{"customer_id", "partner_id"}}),
+				    DocumentPartners = Table.SelectColumns(Database{[Schema="analytics", Item="fct_financial_document"]}[Data], {"partner_id"}),
+				    Referenced = Table.Distinct(Table.Combine({Suppliers, Customers, DocumentPartners})),
+				    InScope = Table.NestedJoin(WarehouseTable, {"partner_id"}, Referenced, {"partner_id"}, "Referenced", JoinKind.Inner),
+				    Selected = Table.SelectColumns(InScope, {"partner_id", "partner_name"})
+				in
+				    Selected

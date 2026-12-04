@@ -1,0 +1,27 @@
+table Calendar
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+	column Month
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: calendar_month
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="dim_date"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"calendar_date", "calendar_year", "calendar_month"})
+				in
+				    Selected

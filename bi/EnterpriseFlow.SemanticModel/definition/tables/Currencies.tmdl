@@ -1,0 +1,24 @@
+table Currencies
+
+	column 'Currency ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: currency_id
+
+	column Currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency_code
+
+	partition Currencies = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="dim_currency"]}[Data],
+				    PostedCurrencies = Table.Distinct(Table.SelectColumns(Database{[Schema="analytics", Item="fct_financial_document"]}[Data], {"currency_id"})),
+				    InScope = Table.NestedJoin(WarehouseTable, {"currency_id"}, PostedCurrencies, {"currency_id"}, "Posted", JoinKind.Inner),
+				    Selected = Table.SelectColumns(InScope, {"currency_id", "currency_code"})
+				in
+				    Selected

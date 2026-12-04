@@ -1,0 +1,32 @@
+table 'Inventory Balances'
+
+	/// Latest warehouse balance by warehouse and product. Independent of reporting date.
+	measure 'On Hand Units' = IF(COUNTROWS(SUMMARIZE('Inventory Balances', 'Products'[Unit])) = 1, SUM('Inventory Balances'[On Hand Qty]))
+		formatString: #,0.##
+
+	column 'Warehouse ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column 'On Hand Qty'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: on_hand_units
+
+	partition 'Inventory Balances' = m
+		mode: import
+		source =
+				let
+				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+				    WarehouseTable = Database{[Schema="analytics", Item="mart_inventory_balance"]}[Data],
+				    Selected = Table.SelectColumns(WarehouseTable, {"warehouse_id", "product_id", "on_hand_units"})
+				in
+				    Selected

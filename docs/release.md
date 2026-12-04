@@ -38,7 +38,7 @@ The local pilot uses one stocked SKU and a small number of transactions. It cove
 
 ## Release notes for owner review
 
-[Sales and fulfillment screenshot](images/phase-8-fulfillment.jpg) · [Finance screenshot](images/phase-8-finance.jpg) · [Clean-clone validation](validation/phase-8.md)
+[Redesigned dashboard](images/power-bi-dashboard.jpg) · [Clean-clone validation](validation/phase-8.md)
 
 The first portfolio release packages the Odoo setup, synthetic data and process simulator, purchase justification addon, JSON-2 extraction, PostgreSQL and dbt warehouse, and Power BI report. The reproduction guide and validation evidence accompany the release. Local credentials, database volumes and data caches stay on the workstation.
 
