@@ -14,6 +14,8 @@ Follow the integration guide to start PostgreSQL and load the synthetic pilot. F
 
 The `validate_pilot` flag adds assertions for the approved pilot balances and amounts. Use `& ./warehouse/run-dbt.ps1 build` for subsequent synthetic scenarios with different expected totals.
 
+For a parallel local environment, set `ENTERPRISEFLOW_ODOO_URL` and `ENTERPRISEFLOW_LANDING_PORT` to the same values used by the integration before building. The raw source key includes the Odoo URL and database name.
+
 ## Schemas and access
 
 | Schema | Purpose |

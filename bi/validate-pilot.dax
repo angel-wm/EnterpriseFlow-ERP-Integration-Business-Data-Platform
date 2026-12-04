@@ -1,10 +1,13 @@
 EVALUATE
+// Set to FALSE() when running on a fresh ERP without the preliminary PAB sale.
+VAR IncludeAuditHistory = TRUE()
 VAR PilotSku = TREATAS({"NX-NET-001"}, 'Products'[SKU])
 VAR PrimaryWarehouse = TREATAS({"WH"}, 'Warehouses'[Warehouse])
 VAR SecondWarehouse = TREATAS({"NX2"}, 'Warehouses'[Warehouse])
 VAR Usd = TREATAS({"USD"}, 'Currencies'[Currency])
 VAR Pab = TREATAS({"PAB"}, 'Currencies'[Currency])
-VAR PilotPostingDate = TREATAS({DATE(2026, 12, 3)}, 'Calendar'[Date])
+VAR LastPostingDate = MAX('Posted Documents'[Posting Date])
+VAR PilotPostingDate = TREATAS({LastPostingDate}, 'Calendar'[Date])
 VAR OtherPostingDate = TREATAS({DATE(2000, 1, 1)}, 'Calendar'[Date])
 RETURN
     UNION(
@@ -13,8 +16,8 @@ RETURN
         ROW("Check", "Purchase receipt rate", "Actual", CALCULATE([Purchase Receipt Rate], PilotSku), "Expected", 1),
         ROW("Check", "Physical supplier receipts", "Actual", CALCULATE([Supplier Receipt Units], PilotSku), "Expected", 10),
         ROW("Check", "Confirmed sales quantity", "Actual", CALCULATE([Ordered for Sale], PilotSku), "Expected", 6),
-        ROW("Check", "Shipped units", "Actual", CALCULATE([Shipped Units], PilotSku), "Expected", 6),
-        ROW("Check", "Returned units", "Actual", CALCULATE([Returned Units], PilotSku), "Expected", 4),
+        ROW("Check", "Shipped units", "Actual", CALCULATE([Shipped Units], PilotSku), "Expected", IF(IncludeAuditHistory, 6, 3)),
+        ROW("Check", "Returned units", "Actual", CALCULATE([Returned Units], PilotSku), "Expected", IF(IncludeAuditHistory, 4, 1)),
         ROW("Check", "Net delivered units", "Actual", CALCULATE([Net Delivered Units], PilotSku), "Expected", 2),
         ROW("Check", "Unfiltered inventory", "Actual", [On Hand Units], "Expected", 8),
         ROW("Check", "WH inventory", "Actual", CALCULATE([On Hand Units], PilotSku, PrimaryWarehouse), "Expected", 6),
@@ -24,8 +27,8 @@ RETURN
         ROW("Check", "USD customer tax", "Actual", CALCULATE([Net Customer Tax], Usd), "Expected", 16.80),
         ROW("Check", "USD customer after tax", "Actual", CALCULATE([Net Customer Gross], Usd, PilotPostingDate), "Expected", 256.80),
         ROW("Check", "USD vendor after tax", "Actual", CALCULATE([Net Vendor Gross], Usd), "Expected", 955.62),
-        ROW("Check", "PAB audit nets to zero", "Actual", CALCULATE([Net Customer Gross], Pab), "Expected", 0),
-        ROW("Check", "Mixed currency is blank", "Actual", [Net Customer Gross], "Expected", BLANK()),
+        ROW("Check", "PAB audit nets to zero or is absent", "Actual", CALCULATE([Net Customer Gross], Pab), "Expected", IF(IncludeAuditHistory, 0)),
+        ROW("Check", "Unfiltered total respects currencies", "Actual", [Net Customer Gross], "Expected", IF(NOT IncludeAuditHistory, 256.80)),
         ROW("Check", "Other posting date is blank", "Actual", CALCULATE([Net Customer Gross], Usd, OtherPostingDate), "Expected", BLANK())
     )
 ORDER BY [Check]

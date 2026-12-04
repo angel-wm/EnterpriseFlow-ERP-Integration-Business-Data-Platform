@@ -1,0 +1,30 @@
+name: Validate EnterpriseFlow
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: '0.13.12'
+          enable-cache: false
+      - name: Test JSON-2 client
+        run: uv run --project integration --locked pytest integration/test_odoo_api.py -q
+      - name: Check source and report definitions
+        run: uv run --project simulation --locked python release/check_source.py
+      - name: Validate Compose definitions
+        run: |
+          docker compose -f infrastructure/compose.yaml --profile setup config --quiet
+          docker compose -f integration/compose.yaml config --quiet

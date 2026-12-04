@@ -8,6 +8,8 @@ Open [EnterpriseFlow.pbip](EnterpriseFlow.pbip) in Power BI Desktop. The report 
 2. Open the project, select **Refresh**, and use database authentication for `127.0.0.1:55432`, database `enterpriseflow_landing`. Enter `enterpriseflow_analytics_reader` and the password in the local `infrastructure/secrets/dbt-reader-password.txt` file. On this workstation the database binds to loopback. Use a trusted TLS configuration for any networked environment. [PostgreSQL connector](https://learn.microsoft.com/en-us/power-query/connectors/postgresql)
 3. Check Procurement, Inventory, Sales and Fulfillment, and Finance. Run [validate-pilot.dax](validate-pilot.dax) in DAX Query View after refresh. Every Actual value should equal Expected, including blanks.
 
+For an isolated run, set **Warehouse Server** in Power Query's **Manage Parameters** to the alternate loopback host and port. In the DAX query, set `IncludeAuditHistory` to `FALSE()` for a fresh ERP where the preliminary PAB sale was never created.
+
 ## KPI definitions
 
 | Area | Calculation and filter behavior |

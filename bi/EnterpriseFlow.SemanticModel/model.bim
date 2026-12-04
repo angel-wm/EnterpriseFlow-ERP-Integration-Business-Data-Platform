@@ -49,7 +49,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_product\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"product_id\", \"sku\", \"product_name\", \"category_name\", \"unit_name\"})",
                 "in",
@@ -84,7 +84,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_partner\"]}[Data],",
                 "    Suppliers = Table.RenameColumns(Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_purchase_line\"]}[Data], {\"supplier_id\"}), {{\"supplier_id\", \"partner_id\"}}),",
                 "    Customers = Table.RenameColumns(Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_sales_line\"]}[Data], {\"customer_id\"}), {{\"customer_id\", \"partner_id\"}}),",
@@ -130,7 +130,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_date\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"calendar_date\", \"calendar_year\", \"calendar_month\"})",
                 "in",
@@ -165,7 +165,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_currency\"]}[Data],",
                 "    PostedCurrencies = Table.Distinct(Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_financial_document\"]}[Data], {\"currency_id\"})),",
                 "    InScope = Table.NestedJoin(WarehouseTable, {\"currency_id\"}, PostedCurrencies, {\"currency_id\"}, \"Posted\", JoinKind.Inner),",
@@ -208,7 +208,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_warehouse\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"warehouse_id\", \"warehouse_code\", \"warehouse_name\"})",
                 "in",
@@ -302,7 +302,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_purchase_line\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"purchase_line_id\", \"purchase_order_number\", \"supplier_id\", \"product_id\", \"order_date\", \"state\", \"ordered_units\", \"received_units\"})",
                 "in",
@@ -385,7 +385,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_sales_line\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"sale_line_id\", \"sale_order_number\", \"customer_id\", \"warehouse_id\", \"product_id\", \"order_date\", \"state\", \"ordered_units\"})",
                 "in",
@@ -472,7 +472,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_stock_movement\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"stock_move_id\", \"product_id\", \"movement_date\", \"source_usage\", \"destination_usage\", \"units\"})",
                 "in",
@@ -522,7 +522,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"mart_inventory_balance\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"warehouse_id\", \"product_id\", \"on_hand_units\"})",
                 "in",
@@ -634,7 +634,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    Database = PostgreSQL.Database(#\"Warehouse Server\", \"enterpriseflow_landing\"),",
                 "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_financial_document\"]}[Data],",
                 "    Selected = Table.SelectColumns(WarehouseTable, {\"document_id\", \"document_number\", \"document_type\", \"counterparty_role\", \"partner_id\", \"currency_id\", \"accounting_date\", \"signed_untaxed\", \"signed_tax\", \"signed_gross\"})",
                 "in",
@@ -743,6 +743,13 @@
         "fromColumn": "Currency ID",
         "toTable": "Currencies",
         "toColumn": "Currency ID"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "Warehouse Server",
+        "kind": "m",
+        "expression": "\"127.0.0.1:55432\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
       }
     ],
     "annotations": [
