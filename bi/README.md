@@ -2,6 +2,8 @@
 
 Open [EnterpriseFlow.pbip](EnterpriseFlow.pbip) in Power BI Desktop to edit the report and semantic model. The project imports synthetic pilot data from local analytical PostgreSQL. PBIR stores a separate definition for each visual. TMDL stores the model as text, including one file per table with its measures and Power Query partitions.
 
+[Dashboard preview](../docs/images/power-bi-dashboard.jpg) · [Report definition](EnterpriseFlow.Report/definition) · [Dashboard theme](EnterpriseFlow.Report/StaticResources/RegisteredResources/EnterpriseFlow.json)
+
 ## Edit and explore
 
 - On **Resumen**, compare the warehouse balance with physical receipts, shipments and returns. Select a warehouse bar to filter the stock card.
@@ -16,6 +18,18 @@ Open [EnterpriseFlow.pbip](EnterpriseFlow.pbip) in Power BI Desktop to edit the 
 3. Check **Resumen**, **Compras**, **Inventario**, **Ventas y entregas**, and **Finanzas**. Run [validate-pilot.dax](validate-pilot.dax) in DAX Query View after refresh. Every Actual value should equal Expected, including blanks.
 
 For an isolated run, set **Warehouse Server** in Power Query's **Manage Parameters** to the alternate loopback host and port. In the DAX query, set `IncludeAuditHistory` to `FALSE()` for a fresh ERP where the preliminary PAB sale was never created.
+
+## Verify the redesigned dashboard
+
+The redesigned project refreshed in Power BI Desktop against the synthetic pilot with audit history. All 19 DAX checks matched the expected values.
+
+| View | Observed result |
+| --- | --- |
+| Resumen | The stock card showed 8 units. Selecting the NX2 bar filtered the card to 2 units. Clearing the selection restored 8. |
+| Finanzas | Selecting USD filtered the chart and document table. Net posted customer gross was USD 256.80 and net vendor gross was USD 955.62. |
+| Ventas y entregas | The scatter chart rendered the Play control. The verified pilot had one visible movement date, so playback showed one frame. |
+
+[Dashboard revision](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/commit/a88b1b26b1f00f468f2583ac718593005daae7ae) · [GitHub Actions validation](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/runs/47366323706)
 
 ## KPI definitions
 
