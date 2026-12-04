@@ -1,5 +1,7 @@
 # Phase 5 API integration validation
 
+The owner accepted Phase 5 on 2026-12-03 and authorized Phase 6. See [EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6) and [D-014](../../DECISIONS.md).
+
 ## Source and destination contract
 
 The [local API integration](../../integration/README.md) requests only the fields in the [model contract](../../integration/contracts.json). It covers reference data, contacts and products, locations and warehouses, purchase and sales documents, completed and pending stock movements, and accounting documents and lines. Template attributes and variant identifiers are extracted separately so each uses its own `write_date`. Many2one references retain the numeric ID. The Odoo access group grants read access only to contracted models, with company rules for pilot records and shared stock locations.

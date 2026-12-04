@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Review the [API integration evidence](docs/validation/phase-5.md) and obtain owner acceptance in [EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6). Phase 6 starts with the analytical warehouse and dbt models after authorization.
+Build the analytical warehouse and dbt models in [EFLOW-24](https://angel231995.atlassian.net/browse/EFLOW-24). Verify source-to-target totals and data quality in [EFLOW-25](https://angel231995.atlassian.net/browse/EFLOW-25).

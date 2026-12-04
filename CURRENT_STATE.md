@@ -2,9 +2,9 @@
 
 ## Status
 
-- Project: API integration.
-- Active phase: Phase 5 ([EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6)), authorized by the owner on 2026-12-03.
-- Last completed phase: Phase 4 ([EFLOW-5](https://angel231995.atlassian.net/browse/EFLOW-5)), purchase justification accepted by the owner on 2026-12-03.
+- Project: Analytical warehouse.
+- Active phase: Phase 6 ([EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7)), authorized by the owner on 2026-12-03.
+- Last completed phase: Phase 5 ([EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6)), API integration accepted by the owner on 2026-12-03.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Review the [Phase 5 extraction and recovery evidence](docs/validation/phase-5.md) for [EFLOW-22](https://angel231995.atlassian.net/browse/EFLOW-22) and [EFLOW-23](https://angel231995.atlassian.net/browse/EFLOW-23). Phase 5 awaits owner acceptance before warehouse modeling starts.
+Build the analytical models in [EFLOW-24](https://angel231995.atlassian.net/browse/EFLOW-24) using the [accepted raw landing data](docs/validation/phase-5.md). Reconcile keys, quantities and posted financial totals in [EFLOW-25](https://angel231995.atlassian.net/browse/EFLOW-25).
 
 ## Implementation and evidence
 
