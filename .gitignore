@@ -9,3 +9,4 @@
 /analytics/dbt/logs/
 /analytics/dbt/dbt_packages/
 /analytics/dbt/.user.yml
+/bi/**/.pbi/

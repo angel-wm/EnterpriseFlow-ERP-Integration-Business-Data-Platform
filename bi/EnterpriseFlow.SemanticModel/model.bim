@@ -1,0 +1,755 @@
+{
+  "name": "EnterpriseFlow",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Products",
+        "columns": [
+          {
+            "name": "Product ID",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "category_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unit",
+            "dataType": "string",
+            "sourceColumn": "unit_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Products",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_product\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"product_id\", \"sku\", \"product_name\", \"category_name\", \"unit_name\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Partners",
+        "columns": [
+          {
+            "name": "Partner ID",
+            "dataType": "int64",
+            "sourceColumn": "partner_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Partner",
+            "dataType": "string",
+            "sourceColumn": "partner_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partners",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_partner\"]}[Data],",
+                "    Suppliers = Table.RenameColumns(Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_purchase_line\"]}[Data], {\"supplier_id\"}), {{\"supplier_id\", \"partner_id\"}}),",
+                "    Customers = Table.RenameColumns(Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_sales_line\"]}[Data], {\"customer_id\"}), {{\"customer_id\", \"partner_id\"}}),",
+                "    DocumentPartners = Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_financial_document\"]}[Data], {\"partner_id\"}),",
+                "    Referenced = Table.Distinct(Table.Combine({Suppliers, Customers, DocumentPartners})),",
+                "    InScope = Table.NestedJoin(WarehouseTable, {\"partner_id\"}, Referenced, {\"partner_id\"}, \"Referenced\", JoinKind.Inner),",
+                "    Selected = Table.SelectColumns(InScope, {\"partner_id\", \"partner_name\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Calendar",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "calendar_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "calendar_year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "int64",
+            "sourceColumn": "calendar_month",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Calendar",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_date\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"calendar_date\", \"calendar_year\", \"calendar_month\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Currencies",
+        "columns": [
+          {
+            "name": "Currency ID",
+            "dataType": "int64",
+            "sourceColumn": "currency_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Currency",
+            "dataType": "string",
+            "sourceColumn": "currency_code",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Currencies",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_currency\"]}[Data],",
+                "    PostedCurrencies = Table.Distinct(Table.SelectColumns(Database{[Schema=\"analytics\", Item=\"fct_financial_document\"]}[Data], {\"currency_id\"})),",
+                "    InScope = Table.NestedJoin(WarehouseTable, {\"currency_id\"}, PostedCurrencies, {\"currency_id\"}, \"Posted\", JoinKind.Inner),",
+                "    Selected = Table.SelectColumns(InScope, {\"currency_id\", \"currency_code\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Warehouses",
+        "columns": [
+          {
+            "name": "Warehouse ID",
+            "dataType": "int64",
+            "sourceColumn": "warehouse_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Warehouse",
+            "dataType": "string",
+            "sourceColumn": "warehouse_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Warehouse Name",
+            "dataType": "string",
+            "sourceColumn": "warehouse_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Warehouses",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"dim_warehouse\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"warehouse_id\", \"warehouse_code\", \"warehouse_name\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Purchase Lines",
+        "columns": [
+          {
+            "name": "Line ID",
+            "dataType": "int64",
+            "sourceColumn": "purchase_line_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Purchase Order",
+            "dataType": "string",
+            "sourceColumn": "purchase_order_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Partner ID",
+            "dataType": "int64",
+            "sourceColumn": "supplier_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Order Date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ordered Qty",
+            "dataType": "double",
+            "sourceColumn": "ordered_units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Received Qty",
+            "dataType": "double",
+            "sourceColumn": "received_units",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ordered for Purchase",
+            "expression": "CALCULATE(IF(COUNTROWS(SUMMARIZE('Purchase Lines', 'Products'[Unit])) = 1, SUM('Purchase Lines'[Ordered Qty])), KEEPFILTERS('Purchase Lines'[State] = \"purchase\"))",
+            "formatString": "#,0.##",
+            "description": "Ordered quantity on confirmed purchase lines, by order date and unit."
+          },
+          {
+            "name": "Received on Purchase Lines",
+            "expression": "CALCULATE(IF(COUNTROWS(SUMMARIZE('Purchase Lines', 'Products'[Unit])) = 1, SUM('Purchase Lines'[Received Qty])), KEEPFILTERS('Purchase Lines'[State] = \"purchase\"))",
+            "formatString": "#,0.##",
+            "description": "Received quantity recorded on confirmed purchase lines, by order date and unit."
+          },
+          {
+            "name": "Purchase Receipt Rate",
+            "expression": "DIVIDE([Received on Purchase Lines], [Ordered for Purchase])",
+            "formatString": "0.0%",
+            "description": "Received quantity divided by ordered quantity for the same confirmed lines."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Purchase Lines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_purchase_line\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"purchase_line_id\", \"purchase_order_number\", \"supplier_id\", \"product_id\", \"order_date\", \"state\", \"ordered_units\", \"received_units\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sales Lines",
+        "columns": [
+          {
+            "name": "Line ID",
+            "dataType": "int64",
+            "sourceColumn": "sale_line_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Sales Order",
+            "dataType": "string",
+            "sourceColumn": "sale_order_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Partner ID",
+            "dataType": "int64",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Warehouse ID",
+            "dataType": "int64",
+            "sourceColumn": "warehouse_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Order Date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ordered Qty",
+            "dataType": "double",
+            "sourceColumn": "ordered_units",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ordered for Sale",
+            "expression": "CALCULATE(IF(COUNTROWS(SUMMARIZE('Sales Lines', 'Products'[Unit])) = 1, SUM('Sales Lines'[Ordered Qty])), KEEPFILTERS('Sales Lines'[State] = \"sale\"))",
+            "formatString": "#,0.##",
+            "description": "Quantity from confirmed sales lines, by order date and unit."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales Lines",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_sales_line\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"sale_line_id\", \"sale_order_number\", \"customer_id\", \"warehouse_id\", \"product_id\", \"order_date\", \"state\", \"ordered_units\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Stock Movements",
+        "columns": [
+          {
+            "name": "Move ID",
+            "dataType": "int64",
+            "sourceColumn": "stock_move_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Movement Date",
+            "dataType": "dateTime",
+            "sourceColumn": "movement_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Source Usage",
+            "dataType": "string",
+            "sourceColumn": "source_usage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Destination Usage",
+            "dataType": "string",
+            "sourceColumn": "destination_usage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Move Qty",
+            "dataType": "double",
+            "sourceColumn": "units",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Supplier Receipt Units",
+            "expression": "CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = \"supplier\"), KEEPFILTERS('Stock Movements'[Destination Usage] = \"internal\"))",
+            "formatString": "#,0.##",
+            "description": "Completed supplier-to-internal units, by movement date and unit."
+          },
+          {
+            "name": "Shipped Units",
+            "expression": "CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = \"internal\"), KEEPFILTERS('Stock Movements'[Destination Usage] = \"customer\"))",
+            "formatString": "#,0.##",
+            "description": "Completed internal-to-customer units, by movement date and unit."
+          },
+          {
+            "name": "Returned Units",
+            "expression": "CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = \"customer\"), KEEPFILTERS('Stock Movements'[Destination Usage] = \"internal\"))",
+            "formatString": "#,0.##",
+            "description": "Completed customer-to-internal units, by movement date and unit."
+          },
+          {
+            "name": "Net Delivered Units",
+            "expression": "VAR Shipped = [Shipped Units]\nVAR Returned = [Returned Units]\nVAR DeliveryUnits = CALCULATE(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])), KEEPFILTERS(FILTER('Stock Movements', ('Stock Movements'[Source Usage] = \"internal\" && 'Stock Movements'[Destination Usage] = \"customer\") || ('Stock Movements'[Source Usage] = \"customer\" && 'Stock Movements'[Destination Usage] = \"internal\"))))\nRETURN IF(DeliveryUnits = 1, COALESCE(Shipped, 0) - COALESCE(Returned, 0))",
+            "formatString": "#,0.##",
+            "description": "Shipped less returned units for completed customer movements."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Stock Movements",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_stock_movement\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"stock_move_id\", \"product_id\", \"movement_date\", \"source_usage\", \"destination_usage\", \"units\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Inventory Balances",
+        "columns": [
+          {
+            "name": "Warehouse ID",
+            "dataType": "int64",
+            "sourceColumn": "warehouse_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Product ID",
+            "dataType": "int64",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "On Hand Qty",
+            "dataType": "double",
+            "sourceColumn": "on_hand_units",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "On Hand Units",
+            "expression": "IF(COUNTROWS(SUMMARIZE('Inventory Balances', 'Products'[Unit])) = 1, SUM('Inventory Balances'[On Hand Qty]))",
+            "formatString": "#,0.##",
+            "description": "Latest warehouse balance by warehouse and product. Independent of reporting date."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Inventory Balances",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"mart_inventory_balance\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"warehouse_id\", \"product_id\", \"on_hand_units\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Posted Documents",
+        "columns": [
+          {
+            "name": "Document ID",
+            "dataType": "int64",
+            "sourceColumn": "document_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Document",
+            "dataType": "string",
+            "sourceColumn": "document_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Document Type",
+            "dataType": "string",
+            "sourceColumn": "document_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Counterparty Role",
+            "dataType": "string",
+            "sourceColumn": "counterparty_role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Partner ID",
+            "dataType": "int64",
+            "sourceColumn": "partner_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Currency ID",
+            "dataType": "int64",
+            "sourceColumn": "currency_id",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Posting Date",
+            "dataType": "dateTime",
+            "sourceColumn": "accounting_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "Signed Untaxed",
+            "dataType": "decimal",
+            "sourceColumn": "signed_untaxed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Signed Tax",
+            "dataType": "decimal",
+            "sourceColumn": "signed_tax",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Signed Gross",
+            "dataType": "decimal",
+            "sourceColumn": "signed_gross",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net Customer Untaxed",
+            "expression": "IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Untaxed]), KEEPFILTERS('Posted Documents'[Counterparty Role] = \"customer\")))",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "description": "Posted customer invoices less credits, before tax, in one document currency."
+          },
+          {
+            "name": "Net Customer Tax",
+            "expression": "IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Tax]), KEEPFILTERS('Posted Documents'[Counterparty Role] = \"customer\")))",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "description": "Posted customer tax less credit tax, in one document currency."
+          },
+          {
+            "name": "Net Customer Gross",
+            "expression": "IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Gross]), KEEPFILTERS('Posted Documents'[Counterparty Role] = \"customer\")))",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "description": "Posted customer invoices less credits including tax, in one document currency."
+          },
+          {
+            "name": "Net Vendor Gross",
+            "expression": "IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Gross]), KEEPFILTERS('Posted Documents'[Counterparty Role] = \"vendor\")))",
+            "formatString": "#,0.00;(#,0.00);0.00",
+            "description": "Posted vendor bills less credits including tax, in one document currency."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Posted Documents",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Database = PostgreSQL.Database(\"127.0.0.1:55432\", \"enterpriseflow_landing\"),",
+                "    WarehouseTable = Database{[Schema=\"analytics\", Item=\"fct_financial_document\"]}[Data],",
+                "    Selected = Table.SelectColumns(WarehouseTable, {\"document_id\", \"document_number\", \"document_type\", \"counterparty_role\", \"partner_id\", \"currency_id\", \"accounting_date\", \"signed_untaxed\", \"signed_tax\", \"signed_gross\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "PurchaseLines_Products",
+        "fromTable": "Purchase Lines",
+        "fromColumn": "Product ID",
+        "toTable": "Products",
+        "toColumn": "Product ID"
+      },
+      {
+        "name": "SalesLines_Products",
+        "fromTable": "Sales Lines",
+        "fromColumn": "Product ID",
+        "toTable": "Products",
+        "toColumn": "Product ID"
+      },
+      {
+        "name": "StockMovements_Products",
+        "fromTable": "Stock Movements",
+        "fromColumn": "Product ID",
+        "toTable": "Products",
+        "toColumn": "Product ID"
+      },
+      {
+        "name": "InventoryBalances_Products",
+        "fromTable": "Inventory Balances",
+        "fromColumn": "Product ID",
+        "toTable": "Products",
+        "toColumn": "Product ID"
+      },
+      {
+        "name": "PurchaseLines_Calendar",
+        "fromTable": "Purchase Lines",
+        "fromColumn": "Order Date",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "SalesLines_Calendar",
+        "fromTable": "Sales Lines",
+        "fromColumn": "Order Date",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "StockMovements_Calendar",
+        "fromTable": "Stock Movements",
+        "fromColumn": "Movement Date",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "PostedDocuments_Calendar",
+        "fromTable": "Posted Documents",
+        "fromColumn": "Posting Date",
+        "toTable": "Calendar",
+        "toColumn": "Date"
+      },
+      {
+        "name": "PurchaseLines_Partners",
+        "fromTable": "Purchase Lines",
+        "fromColumn": "Partner ID",
+        "toTable": "Partners",
+        "toColumn": "Partner ID"
+      },
+      {
+        "name": "SalesLines_Partners",
+        "fromTable": "Sales Lines",
+        "fromColumn": "Partner ID",
+        "toTable": "Partners",
+        "toColumn": "Partner ID"
+      },
+      {
+        "name": "PostedDocuments_Partners",
+        "fromTable": "Posted Documents",
+        "fromColumn": "Partner ID",
+        "toTable": "Partners",
+        "toColumn": "Partner ID"
+      },
+      {
+        "name": "InventoryBalances_Warehouses",
+        "fromTable": "Inventory Balances",
+        "fromColumn": "Warehouse ID",
+        "toTable": "Warehouses",
+        "toColumn": "Warehouse ID"
+      },
+      {
+        "name": "SalesLines_Warehouses",
+        "fromTable": "Sales Lines",
+        "fromColumn": "Warehouse ID",
+        "toTable": "Warehouses",
+        "toColumn": "Warehouse ID"
+      },
+      {
+        "name": "PostedDocuments_Currencies",
+        "fromTable": "Posted Documents",
+        "fromColumn": "Currency ID",
+        "toTable": "Currencies",
+        "toColumn": "Currency ID"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Products\",\"Partners\",\"Calendar\",\"Currencies\",\"Warehouses\",\"Purchase Lines\",\"Sales Lines\",\"Stock Movements\",\"Inventory Balances\",\"Posted Documents\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "kpi2",
+  "position": {
+    "x": 328,
+    "y": 126,
+    "z": 5000,
+    "height": 126,
+    "width": 288,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Movements"
+                    }
+                  },
+                  "Property": "Shipped Units"
+                }
+              },
+              "queryRef": "Stock Movements.Shipped Units",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

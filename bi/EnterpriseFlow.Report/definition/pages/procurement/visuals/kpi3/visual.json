@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "kpi3",
+  "position": {
+    "x": 632,
+    "y": 126,
+    "z": 6000,
+    "height": 126,
+    "width": 288,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Purchase Lines"
+                    }
+                  },
+                  "Property": "Purchase Receipt Rate"
+                }
+              },
+              "queryRef": "Purchase Lines.Purchase Receipt Rate",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

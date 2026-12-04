@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "kpi1",
+  "position": {
+    "x": 24,
+    "y": 126,
+    "z": 4000,
+    "height": 126,
+    "width": 288,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales Lines"
+                    }
+                  },
+                  "Property": "Ordered for Sale"
+                }
+              },
+              "queryRef": "Sales Lines.Ordered for Sale",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Build the Power BI semantic model and report in [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8), then validate refresh and filtered KPI results.
+Review the [Phase 7 Power BI evidence](docs/validation/phase-7.md) for owner acceptance. Start reproducibility and release validation in [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) after authorization.

@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Define the KPI and semantic model contract, then build and validate the Power BI report against the analytical warehouse.
+Phase 7 technical checks are complete. Review the [Power BI evidence](docs/validation/phase-7.md) for owner acceptance. Phase 8 starts after authorization.
 
 ## Implementation and evidence
 
@@ -27,5 +27,7 @@ The purchase justification addon is installed locally and enabled for Nexus Dist
 The local JSON-2 integration reads the synthetic ERP through a restricted identity and loads a separate PostgreSQL landing database. The full comparison, incremental restart and deletion handling are recorded in [Phase 5 validation](docs/validation/phase-5.md).
 
 The [analytical warehouse](warehouse/README.md) builds 25 dbt models from the Odoo landing database. [Phase 6 validation](docs/validation/phase-6.md) records the 90 passing data tests, stable rebuild and pilot reconciliation.
+
+The [Power BI project](bi/README.md) refreshes from the analytical warehouse and provides procurement, inventory, fulfillment and finance reports. [Phase 7 validation](docs/validation/phase-7.md) records 19 passing DAX checks and the report filter results.
 
 This file records project status. Publication can be established only from the repository/ref actually retrieved; this file does not certify local work or deployment.

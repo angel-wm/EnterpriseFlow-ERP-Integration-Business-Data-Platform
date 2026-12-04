@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "filter2",
+  "position": {
+    "x": 334,
+    "y": 24,
+    "z": 2000,
+    "height": 85,
+    "width": 288,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Currencies"
+                    }
+                  },
+                  "Property": "Currency"
+                }
+              },
+              "queryRef": "Currencies.Currency",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

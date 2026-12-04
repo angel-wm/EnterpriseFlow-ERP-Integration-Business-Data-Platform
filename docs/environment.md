@@ -25,7 +25,7 @@ PNPM executable directory: `$env:LOCALAPPDATA\pnpm\bin`. PNPM_HOME: `$env:LOCALA
 
 | Server | Scope | Candidate/source | Readiness |
 | --- | --- | --- | --- |
-| Power BI Modeling | User-global | [Microsoft](https://github.com/microsoft/powerbi-modeling-mcp) | Listed local instances. Model connection deferred |
+| Power BI Modeling | User-global | [Microsoft](https://github.com/microsoft/powerbi-modeling-mcp) | Connected to Power BI Desktop 2.160.1151.0 and executed the pilot DAX checks against the refreshed local model. See [Phase 7 validation](validation/phase-7.md). |
 | Playwright | User-global | [Microsoft](https://github.com/microsoft/playwright-mcp) | Edge channel read a local test page |
 | PostgreSQL | User-global | [Microsoft](https://github.com/microsoft/postgres-mcp) | Listed profiles. Database connection deferred |
 | Context7 | User-global | [Upstash](https://github.com/upstash/context7) | Resolved a library and returned documentation |
