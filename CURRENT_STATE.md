@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Verify the project-local dbt MCP from a reopened Codex Desktop session, then review Phase 6 for owner acceptance. Power BI starts after the owner authorizes Phase 7.
+Phase 6 technical checks are complete, including the project-local dbt MCP in Codex Desktop. Owner acceptance is pending. Power BI starts after the owner authorizes Phase 7.
 
 ## Implementation and evidence
 

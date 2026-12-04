@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Finish the desktop MCP check and review the [Phase 6 evidence](docs/validation/phase-6.md) for owner acceptance. Start Power BI work in [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) after authorization.
+Review the [Phase 6 evidence](docs/validation/phase-6.md) for owner acceptance. Start Power BI work in [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) after authorization.

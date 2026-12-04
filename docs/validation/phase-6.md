@@ -24,6 +24,14 @@ Stock balances sum movements into and out of each warehouse's stock root and its
 | USD financial totals | Vendor bill of USD 955.62. Net customer documents totaled USD 256.80, including USD 240.00 untaxed and USD 16.80 in tax. |
 | Currency | The PAB audit invoice and credit note netted to zero in PAB. Reconciliation retained separate totals by currency. |
 | Database roles | The reporting role read `analytics` and was denied raw and intermediate access and writes. The builder read the raw projection and was denied writes to it. |
-| dbt MCP | A standalone MCP client listed exactly three tools, found `pilot_totals`, retrieved the details of `fct_stock_movement` and traced it to `stg_odoo_stock_moves`. The launcher uses dbt MCP 2.10.3 and the reader profile. Discovery in Codex Desktop is pending. |
+| dbt MCP | After reopening the project, Codex Desktop discovered all three tools exposed by the project-local server. A separate MCP client also verified the launcher. The launcher uses dbt MCP 2.10.3 and the reader profile. |
+
+## Codex Desktop verification
+
+| Tool | Observed result |
+| --- | --- |
+| `list` | Found the `enterpriseflow.pilot_totals` test. |
+| `get_node_details_dev` | Returned `model.enterpriseflow.fct_stock_movement` as a table in the `analytics` schema. |
+| `get_lineage_dev` | Returned `stg_odoo_stock_moves` as a direct input and `mart_inventory_balance` as a direct downstream model. |
 
 The standard build checks source grain, relationships, required fields and financial reconciliation. The `validate_pilot` variable enables additional assertions for the pilot totals above. See the [warehouse runbook](../../warehouse/README.md) for the commands.
