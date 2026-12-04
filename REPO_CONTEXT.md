@@ -28,6 +28,7 @@ Remote readers describe only the published snapshot retrieved; unseen local work
 | Environment | [docs/environment.md](docs/environment.md) | Tool scope and deferred setup plan | Setup, dependencies or MCPs |
 | Analytical warehouse | [Runbook](warehouse/README.md), [dbt project](analytics/dbt/dbt_project.yml) | Database roles, model layers and build commands | Warehouse changes and BI integration |
 | Business intelligence | [Power BI runbook](bi/README.md), [report project](bi/EnterpriseFlow.pbip) | Semantic model, KPI definitions, report and refresh instructions | BI changes and pilot reporting |
+| Release and reproduction | [Release candidate](docs/release.md), [Phase 8 results](docs/validation/phase-8.md) | Clean-clone instructions, CI scope, recovery evidence and release gate | Portfolio review or reproducibility |
 | Validation / Evidence | [Bootstrap](docs/validation/bootstrap.md), [Phase 1](docs/validation/phase-1.md), [Phase 2](docs/validation/phase-2.md), [Phase 3](docs/validation/phase-3.md), [Phase 4](docs/validation/phase-4.md), [Phase 5](docs/validation/phase-5.md), [Phase 6](docs/validation/phase-6.md), [Phase 7](docs/validation/phase-7.md) | Workstation, ERP, integration, warehouse and BI evidence by phase | Review and audit |
 
 ## Loading rules

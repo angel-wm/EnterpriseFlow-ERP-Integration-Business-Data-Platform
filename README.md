@@ -1,16 +1,16 @@
 # EnterpriseFlow — ERP Integration & Business Data Platform
 
-EnterpriseFlow is a planned portfolio project for ERP implementation, business process integration and enterprise data engineering using a fictional distribution company.
+EnterpriseFlow traces a synthetic distribution workflow from Odoo purchasing and fulfillment to a PostgreSQL analytical warehouse and Power BI.
 
-**Status: Phase 8, release validation.** The owner accepted the Power BI pilot and authorized clean-checkout validation and portfolio preparation. See the [Power BI evidence](docs/validation/phase-7.md).
+**Status: Phase 8, release candidate.** The pilot was reproduced from a clean clone, including extraction recovery and Power BI refresh. See the [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md).
 
-## Intended scope
+## What the pilot covers
 
 - Configure and operate a local Odoo Community ERP for procurement, inventory, sales, CRM and supported invoicing workflows.
 - Build a justified Odoo addon and API-based integration.
 - Load a separate analytical PostgreSQL warehouse, model data with dbt and validate reporting with Power BI.
 
-See the [Phase 1 evidence](docs/validation/phase-1.md) for verified capabilities and pending checks.
+The clean pilot received 10 units, delivered 2 net and retained 8 in stock. The USD 955.62 vendor bill and USD 256.80 net customer total reconciled across the ERP, warehouse and report.
 
 ## Start here
 
@@ -26,7 +26,7 @@ For project context and task-specific reading guidance, see [REPO_CONTEXT.md](RE
 - [Decisions](DECISIONS.md) — confirmed owner choices versus proposals.
 - [Development environment](docs/environment.md) — global tools and deferred setup.
 
-To run Odoo, follow the [local ERP setup](infrastructure/README.md). To resume work in Codex Desktop, start with the context map and current state.
+To reproduce the pilot, start with the [clean-clone guide](docs/release.md#reproduce-the-pilot). To inspect the report, open the [Power BI project](bi/README.md).
 
 ## Documentation conventions
 

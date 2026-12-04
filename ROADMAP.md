@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Validate the pilot from a clean checkout in [EFLOW-28](https://angel231995.atlassian.net/browse/EFLOW-28), then prepare release evidence in [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29).
+Review the [release candidate](docs/release.md). Publish the portfolio release after owner sign-off on [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29).

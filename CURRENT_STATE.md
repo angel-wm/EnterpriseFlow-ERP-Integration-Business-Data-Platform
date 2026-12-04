@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-Reproduce the pilot and recovery from a clean checkout, then audit and prepare the portfolio release for owner sign-off.
+The clean-clone and recovery checks passed and the portfolio package is ready for owner review. Review the [release candidate](docs/release.md) and confirm where it should be published.
 
 ## Implementation and evidence
 
@@ -29,5 +29,7 @@ The local JSON-2 integration reads the synthetic ERP through a restricted identi
 The [analytical warehouse](warehouse/README.md) builds 25 dbt models from the Odoo landing database. [Phase 6 validation](docs/validation/phase-6.md) records the 90 passing data tests, stable rebuild and pilot reconciliation.
 
 The [Power BI project](bi/README.md) refreshes from the analytical warehouse and provides procurement, inventory, fulfillment and finance reports. [Phase 7 validation](docs/validation/phase-7.md) records 19 passing DAX checks and the report filter results.
+
+[Phase 8 validation](docs/validation/phase-8.md) records the isolated replay, extraction recovery, Desktop refresh and hosted CI checks.
 
 This file records project status. Publication can be established only from the repository/ref actually retrieved; this file does not certify local work or deployment.

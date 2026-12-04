@@ -15,7 +15,7 @@ RETURN
         ROW("Check", "Received on purchase lines", "Actual", CALCULATE([Received on Purchase Lines], PilotSku), "Expected", 10),
         ROW("Check", "Purchase receipt rate", "Actual", CALCULATE([Purchase Receipt Rate], PilotSku), "Expected", 1),
         ROW("Check", "Physical supplier receipts", "Actual", CALCULATE([Supplier Receipt Units], PilotSku), "Expected", 10),
-        ROW("Check", "Confirmed sales quantity", "Actual", CALCULATE([Ordered for Sale], PilotSku), "Expected", 6),
+        ROW("Check", "Confirmed sales quantity", "Actual", CALCULATE([Ordered for Sale], PilotSku), "Expected", IF(IncludeAuditHistory, 6, 3)),
         ROW("Check", "Shipped units", "Actual", CALCULATE([Shipped Units], PilotSku), "Expected", IF(IncludeAuditHistory, 6, 3)),
         ROW("Check", "Returned units", "Actual", CALCULATE([Returned Units], PilotSku), "Expected", IF(IncludeAuditHistory, 4, 1)),
         ROW("Check", "Net delivered units", "Actual", CALCULATE([Net Delivered Units], PilotSku), "Expected", 2),
