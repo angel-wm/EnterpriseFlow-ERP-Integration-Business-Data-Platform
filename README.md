@@ -1,5 +1,7 @@
 # EnterpriseFlow — ERP Integration & Business Data Platform
 
+[Ver versión en español](README.es.md)
+
 EnterpriseFlow traces a synthetic distribution workflow from Odoo purchasing and fulfillment to a PostgreSQL analytical warehouse and Power BI.
 
 **Status.** Phase 8 release candidate. The owner accepted the Power BI dashboard after the 24-month synthetic history reconciled across Odoo, PostgreSQL, dbt and Power BI. See the [five report pages](bi/README.md#portfolio-report-pages), [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout).
