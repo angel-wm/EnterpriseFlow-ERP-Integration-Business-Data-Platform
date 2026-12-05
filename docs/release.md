@@ -61,24 +61,49 @@ Point a copy of the Power BI report at the isolated landing port using **Warehou
 
 ## Build the 24-month history
 
-Start a fresh catalog-only stack named `enterpriseflow-portfolio-history`. Choose a separate Odoo port such as `18080`. Run the history from December 2024 through November 2026. The generator commits each month after checking stock continuity and financial amounts. Rerun with the same seed and dates to resume from the last committed month.
+Use the regional warehouse profiles to reproduce the dataset shown in the report gallery. Start with a fresh Odoo stack at `127.0.0.1:18081`.
 
-Set `$historyEvidencePath` to an absolute path in an existing writable directory outside the repository. Use a different evidence file for each scenario.
+1. Set the Odoo Compose project and port in the current PowerShell session.
 
-```powershell
-& ./simulation/import-portfolio-master-data.ps1 -ComposeProject enterpriseflow-portfolio-history
-& ./simulation/run-portfolio-history.ps1 | Tee-Object -FilePath $historyEvidencePath
-```
+   ```powershell
+   $env:COMPOSE_PROJECT_NAME = 'enterpriseflow-portfolio-profiles'
+   $env:ENTERPRISEFLOW_ODOO_PORT = '18081'
+   ```
 
-To reproduce the differentiated warehouse profiles, install and enable the purchase justification addon on a separate catalog-only project, for example `enterpriseflow-portfolio-profiles`. Import the same master data, then pass `-ComposeProject enterpriseflow-portfolio-profiles -WarehouseProfiles` to the history script. Keep the separate Odoo source, landing database and monthly evidence file together. Use the same policy flag when resuming.
+   Follow [Local ERP setup](../infrastructure/README.md) through company configuration. Sign in at `http://127.0.0.1:18081` and [install and enable purchase justification](validation/phase-4.md#install-and-enable).
 
-Use a separate landing project and source key, such as `enterpriseflow-portfolio-history-landing`, port `55485` and `portfolio-history-odoo-key.txt`. After extraction and dbt, compare each warehouse month against the Odoo evidence.
+2. Import the catalog and generate the 24 months. Keep the evidence file for the reconciliation in step 3.
 
-```powershell
-& ./warehouse/reconcile-portfolio-history.ps1 -OdooResults $historyEvidencePath
-```
+   ```powershell
+   $historyEvidencePath = Join-Path ([IO.Path]::GetTempPath()) 'enterpriseflow-regional-history.jsonl'
+   & ./simulation/import-portfolio-master-data.ps1 -ComposeProject enterpriseflow-portfolio-profiles
+   & ./simulation/run-portfolio-history.ps1 -ComposeProject enterpriseflow-portfolio-profiles `
+       -StartMonth 2024-12 -Months 24 -Seed 20261204 -WarehouseProfiles |
+       Tee-Object -FilePath $historyEvidencePath
+   ```
 
-Refresh Power BI against that landing port after dbt builds the analytics tables and the monthly reconciliation passes. **Calendar** reads `analytics.dim_date`. If Power BI reports that its key did not match any rows, check that dbt built that table on the report's configured server. Compare [the history DAX results](../bi/validate-portfolio-history.dax) with the monthly reconciliation.
+   The generator checks stock continuity and financial amounts before committing each month. To resume after an interruption, rerun the history command with the same dates, seed and `-WarehouseProfiles` flag.
+
+3. Extract the regional history into its own landing database, build the warehouse, and reconcile each month against the Odoo evidence.
+
+   ```powershell
+   $env:COMPOSE_PROJECT_NAME = 'enterpriseflow-portfolio-profiles-landing'
+   $env:ENTERPRISEFLOW_LANDING_PORT = '55485'
+   $env:ENTERPRISEFLOW_ODOO_URL = 'http://127.0.0.1:18081'
+   $env:ENTERPRISEFLOW_ODOO_KEY_FILE = 'portfolio-profiles-odoo-key.txt'
+
+   & ./integration/setup-local.ps1 -OdooComposeProject enterpriseflow-portfolio-profiles
+   uv run --project integration --locked python integration/extract.py full
+   uv run --project integration --locked python integration/extract.py verify
+   & ./warehouse/setup-local.ps1
+   & ./warehouse/run-dbt.ps1 build
+   & ./warehouse/reconcile-portfolio-history.ps1 `
+       -ComposeProject enterpriseflow-portfolio-profiles-landing -OdooResults $historyEvidencePath
+   ```
+
+4. After all 24 months reconcile, refresh Power BI against `127.0.0.1:55485` and compare [the history DAX results](../bi/validate-portfolio-history.dax) with the monthly reconciliation. **Calendar** reads `analytics.dim_date`. If Power BI reports that its key did not match any rows, confirm dbt built the table on the report's configured server.
+
+To reproduce the earlier [baseline history](validation/phase-8.md#full-portfolio-history), use a separate fresh Odoo project and landing project, omit `-WarehouseProfiles`, and write a separate evidence file. Pass the matching Odoo and landing project names to the setup and reconciliation scripts.
 
 ## What the release demonstrates
 

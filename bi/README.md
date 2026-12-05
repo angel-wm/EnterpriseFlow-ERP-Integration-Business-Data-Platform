@@ -45,7 +45,7 @@ Posted amounts in the selected currency, December 2024 opening activity, the rem
 - Compare category totals in the horizontal charts on **Overview** and **Sales & Deliveries**. Use the SKU slicer and detail tables to inspect individual products.
 - On **Sales & Deliveries**, each scatter point represents one month of shipments and returns. Hover over a point to see the month. The SKU and date filters apply to the points, and months without activity stay blank.
 - The detail tables show individual records or groups. The KPI cards show the page-level totals.
-- On **Finance**, the cards show amounts in millions to two decimal places. The opening month has its own scale, and the monthly trend starts in January 2025. The document table shows the exact signed amount for each invoice or credit note. Use **Document type** to find customer or supplier documents. The date, currency, partner and document type filters apply to the page.
+- On **Finance**, the cards show amounts in millions to two decimal places. **Net customer billing** and **Net supplier billing** include tax and deduct posted credit notes. The opening month has its own scale, and the monthly trend starts in January 2025. The document table shows the exact signed amount for each invoice or credit note. Use **Document type** to find customer or supplier documents. The date, currency, partner and document type filters apply to the page.
 - Edit the report through the Desktop authoring panes. Edit model measures there or under [TMDL tables](EnterpriseFlow.SemanticModel/definition/tables). Reopen the project after editing its versioned files externally.
 
 ## Connect and refresh

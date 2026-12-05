@@ -28,8 +28,8 @@
               },
               "queryRef": "Posted Documents.Net Vendor Gross",
               "active": true,
-              "displayName": "Supplier invoices",
-              "nativeQueryRef": "Supplier invoices"
+              "displayName": "Net supplier billing",
+              "nativeQueryRef": "Net supplier billing"
             }
           ]
         }
@@ -205,7 +205,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Supplier invoices'"
+                  "Value": "'Net supplier billing'"
                 }
               }
             },

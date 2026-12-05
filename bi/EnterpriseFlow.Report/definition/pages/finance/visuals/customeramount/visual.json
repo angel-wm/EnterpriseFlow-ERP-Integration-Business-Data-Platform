@@ -28,8 +28,8 @@
               },
               "queryRef": "Posted Documents.Net Customer Gross",
               "active": true,
-              "displayName": "Customer invoices",
-              "nativeQueryRef": "Customer invoices"
+              "displayName": "Net customer billing",
+              "nativeQueryRef": "Net customer billing"
             }
           ]
         }
@@ -205,7 +205,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer invoices'"
+                  "Value": "'Net customer billing'"
                 }
               }
             },

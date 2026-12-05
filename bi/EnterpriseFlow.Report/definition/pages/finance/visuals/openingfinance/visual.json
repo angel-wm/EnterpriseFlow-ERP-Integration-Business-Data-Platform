@@ -48,8 +48,8 @@
               },
               "queryRef": "Posted Documents.Net Customer Gross",
               "active": true,
-              "displayName": "Customer invoices",
-              "nativeQueryRef": "Customer invoices"
+              "displayName": "Net customer billing",
+              "nativeQueryRef": "Net customer billing"
             },
             {
               "field": {
@@ -64,8 +64,8 @@
               },
               "queryRef": "Posted Documents.Net Vendor Gross",
               "active": true,
-              "displayName": "Supplier invoices",
-              "nativeQueryRef": "Supplier invoices"
+              "displayName": "Net supplier billing",
+              "nativeQueryRef": "Net supplier billing"
             }
           ]
         }
