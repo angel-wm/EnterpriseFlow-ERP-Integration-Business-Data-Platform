@@ -29,6 +29,10 @@ D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-3
 
 **D-018 — Confirm 24 months for the portfolio release.** Use the representative-month benchmark to size and verify load batches. [EFLOW-68](https://angel231995.atlassian.net/browse/EFLOW-68) tracks generation and reconciliation of the 24-month history and the final dashboard review.
 
+## Portfolio release approval — 2026-12-05
+
+**D-019 — Accept Phase 8 and close the portfolio release.** The owner approved the complete [Phase 8 release](docs/validation/phase-8.md#final-owner-approval-on-2026-12-05), including the reproduction guide, documented scope and validation evidence. The approved snapshot is [`430bb1f`](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/commit/430bb1feddf4b7b152fa62bd474f2db473cf9ce2) in the private repository. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) tracks the sign-off, and [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) tracks phase closure.
+
 ## Technical candidates and constraints
 
 - Trial Odoo Community 19 with PostgreSQL 18.7 in Phase 1. Use a separate PostgreSQL instance for the warehouse. The [source evidence and runtime checks](ARCHITECTURE.md#eflow-31-feasibility-evidence) determine whether to pin the pair.

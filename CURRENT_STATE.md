@@ -2,23 +2,23 @@
 
 ## Status
 
-- Project: Release validation and portfolio preparation.
-- Active phase: Phase 8 ([EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9)), authorized by the owner on 2026-12-03.
-- Last completed phase: Phase 7 ([EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8)), Power BI accepted by the owner on 2026-12-03.
+- Project: Portfolio release approved and published privately.
+- Active phase: None.
+- Last completed phase: Phase 8 ([EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9)), approved by the owner on 2026-12-05.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
 - Codex Harness: declined by owner on 2026-12-03; not installed (EFLOW-34).
 
 ## Planned work
 
-The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
+All nine planned phases are complete. The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) and [roadmap](ROADMAP.md) retain the work and acceptance criteria.
 
-The pilot passed the clean-clone and recovery checks. The [24-month regional history](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) reconciled from isolated Odoo through Power BI. The owner accepted the editable dashboard on 2026-12-05. The [five-page gallery](bi/README.md#portfolio-report-pages) accompanies the dashboard acceptance in [EFLOW-68](https://angel231995.atlassian.net/browse/EFLOW-68). [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29) tracks private repository publication. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) records the release evidence and phase-level owner sign-off.
+The pilot passed the clean-clone and recovery checks. The [24-month regional history](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) reconciled from isolated Odoo through Power BI. The [five-page gallery](bi/README.md#portfolio-report-pages) accompanies the dashboard acceptance in [EFLOW-68](https://angel231995.atlassian.net/browse/EFLOW-68). Private publication is recorded in [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29), and the owner approved the complete release in [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54).
 
 ## Implementation and evidence
 
 [Environment](docs/environment.md) and [bootstrap validation](docs/validation/bootstrap.md) record the workstation inventory and deferred dependencies. [EFLOW-58](https://angel231995.atlassian.net/browse/EFLOW-58) records read-only checks for the global Power BI, Playwright, PostgreSQL and Context7 MCPs.
 
-Odoo and its operational PostgreSQL are running locally. The [phase validation](docs/validation/phase-1.md) records startup, persistence, permissions, recovery and inspection checks. The [approved design](DECISIONS.md) defines the synthetic-only pilot.
+The local Compose setup provides Odoo and its operational PostgreSQL. The [phase validation](docs/validation/phase-1.md) records startup, persistence, permissions, recovery and inspection checks. The [approved design](DECISIONS.md) defines the synthetic-only pilot.
 
 The [Phase 2 checks](docs/validation/phase-2.md) document the pilot data in Odoo. The Phase 3 pilot records purchase, transfer, sales and credit workflows. The [reconciliation](docs/validation/phase-3.md) reports eight ending units and two net delivered units.
 

@@ -1,6 +1,6 @@
 # Phase 8 release validation
 
-[EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) covers reproducibility, failure recovery and portfolio preparation. The owner authorized the work in [D-016](../../DECISIONS.md). Release sign-off is pending.
+[EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) covers reproducibility, failure recovery and portfolio preparation. The owner authorized the work in [D-016](../../DECISIONS.md) and approved the complete private release on 2026-12-05.
 
 ## Clean-clone and recovery results
 
@@ -160,3 +160,7 @@ The document-detail follow-up verified 2,361 customer invoices, 248 customer cre
 The final report uses English labels across all five pages. The detail tables hide grand totals, and both Sales & Deliveries tables omit the unit-of-measure column. The live model returned 248 units in both the original returns measure and the product detail measure. The detail measure displayed zero for 1,287 SKUs with activity and no returns across the full period. On November 28, 2026, all 1,499 SKUs without activity had a blank result in that measure.
 
 After refreshing the report, Power BI returned 645 distinct customer and supplier display names, with zero containing the word `Synthetic`. The dataset is synthetic. The portfolio generator omits the prefix on new fixtures. The report also removes it during import for fixtures already loaded into the warehouse.
+
+## Final owner approval on 2026-12-05
+
+The owner approved the complete Phase 8 release, including the reproduction guide, documented scope and validation evidence. The approved private snapshot is [`430bb1f`](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/commit/430bb1feddf4b7b152fa62bd474f2db473cf9ce2), with the editable Power BI project, five current captures, and English and Spanish readmes. [GitHub Actions](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/runs/47583822702) passed for that snapshot. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) records the approval.

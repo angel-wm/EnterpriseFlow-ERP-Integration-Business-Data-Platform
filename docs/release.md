@@ -1,6 +1,6 @@
-# EnterpriseFlow portfolio release candidate
+# EnterpriseFlow portfolio release
 
-EnterpriseFlow traces a synthetic distributor's operations from Odoo through API extraction, PostgreSQL, dbt and Power BI. The candidate includes the [validated 24-month regional history](validation/phase-8.md#regional-profiles-and-sidebar-layout) and the [five-page gallery of the owner-accepted dashboard](../bi/README.md#portfolio-report-pages). Private repository publication is tracked in [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29).
+EnterpriseFlow traces a synthetic distributor's operations from Odoo through API extraction, PostgreSQL, dbt and Power BI. The owner approved the private portfolio release on 2026-12-05. The release includes the [validated 24-month regional history](validation/phase-8.md#regional-profiles-and-sidebar-layout) and the [five-page dashboard gallery](../bi/README.md#portfolio-report-pages). [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29) records publication.
 
 ## Reproduce the pilot
 
@@ -113,7 +113,7 @@ To reproduce the earlier [baseline history](validation/phase-8.md#full-portfolio
 
 The local pilot uses one stocked SKU and a small number of transactions. It covers synthetic financial documents and manual payment simulations. Banking, electronic tax submission and production scheduling are outside the pilot scope. The report opens locally with an empty cache until refreshed. GitHub Actions checks source files, tests and Compose definitions. Desktop refresh and recovery require the local stack.
 
-## Release notes for owner review
+## Release notes
 
 [Five portfolio report pages](../bi/README.md#portfolio-report-pages) · [Clean-clone validation](validation/phase-8.md)
 

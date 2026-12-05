@@ -22,6 +22,6 @@ Codex records the inputs, expected result, observed result and limitations for e
 
 Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefer one active task at a time; actual board WIP configuration is not changed. Start Phase 0 only with owner authorization; no Phase 1 implementation before Phase 0 approval. Before each subsequent phase, record predecessor evidence, limitations and owner acceptance. Jira status alone never authorizes implementation.
 
-## Next work
+## Release closure
 
-The [regional history validation](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) records the reconciled 24 months for [EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65). Verify the published [release candidate](docs/release.md), complete the final evidence and owner sign-off in [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54), and close [Phase 8](https://angel231995.atlassian.net/browse/EFLOW-9).
+The [regional history validation](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) records the reconciled 24 months for [EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65). The [portfolio release](docs/release.md) is published in private GitHub. The owner approved and closed [Phase 8](https://angel231995.atlassian.net/browse/EFLOW-9) on 2026-12-05. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) records the approval.
