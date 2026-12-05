@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "filter1",
   "position": {
-    "x": 252,
-    "y": 126,
-    "width": 252,
-    "height": 83,
+    "x": 24,
+    "y": 504,
+    "width": 216,
+    "height": 80,
     "z": 12000,
-    "tabOrder": 12000
+    "tabOrder": 11500
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "Warehouses.Warehouse",
-              "active": true
+              "active": true,
+              "displayName": "Warehouse",
+              "nativeQueryRef": "Warehouse"
             }
           ]
         }
@@ -72,6 +74,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Warehouse'"
                 }
               }
             }

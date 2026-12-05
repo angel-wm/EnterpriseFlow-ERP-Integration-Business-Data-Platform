@@ -53,3 +53,9 @@ relationship SalesLines_Warehouses
 relationship PostedDocuments_Currencies
 	fromColumn: 'Posted Documents'.'Currency ID'
 	toColumn: Currencies.'Currency ID'
+
+relationship aee46d1b-5ab2-4862-a6be-3c9b5d9dbfac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_70b3a2db-a67d-409c-a2d4-0c0e910bd90b.Date
+

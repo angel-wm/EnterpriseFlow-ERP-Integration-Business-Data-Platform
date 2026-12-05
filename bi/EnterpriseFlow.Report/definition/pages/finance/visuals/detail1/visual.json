@@ -2,33 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "detail1",
   "position": {
-    "x": 252,
-    "y": 642,
-    "width": 1150,
-    "height": 164,
-    "z": 27000,
-    "tabOrder": 27000
+    "x": 288,
+    "y": 128,
+    "width": 264,
+    "height": 120,
+    "z": 24000,
+    "tabOrder": 17000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Currencies"
-                    }
-                  },
-                  "Property": "Currency"
-                }
-              },
-              "queryRef": "Currencies.Currency",
-              "active": true
-            },
             {
               "field": {
                 "Measure": {
@@ -41,55 +27,74 @@
                 }
               },
               "queryRef": "Posted Documents.Net Customer Untaxed",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Posted Documents"
-                    }
-                  },
-                  "Property": "Net Customer Tax"
-                }
-              },
-              "queryRef": "Posted Documents.Net Customer Tax",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Posted Documents"
-                    }
-                  },
-                  "Property": "Net Customer Gross"
-                }
-              },
-              "queryRef": "Posted Documents.Net Customer Gross",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Posted Documents"
-                    }
-                  },
-                  "Property": "Net Vendor Gross"
-                }
-              },
-              "queryRef": "Posted Documents.Net Vendor Gross",
-              "active": true
+              "active": true,
+              "displayName": "Sales excl. tax",
+              "nativeQueryRef": "Sales excl. tax"
             }
           ]
         }
       }
     },
-    "objects": {},
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#124E46'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "32D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -200,7 +205,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Totales por moneda'"
+                  "Value": "'Sales excl. tax'"
                 }
               }
             },

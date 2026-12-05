@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY25SU12",
@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "EnterpriseFlow",
+      "name": "EnterpriseFlow.json",
       "reportVersionAtImport": {
         "visual": "2.5.0",
         "report": "3.1.0",
@@ -19,6 +19,21 @@
       },
       "type": "RegisteredResources"
     }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
   },
   "resourcePackages": [
     {
@@ -37,11 +52,15 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "EnterpriseFlow",
+          "name": "EnterpriseFlow.json",
           "path": "EnterpriseFlow.json",
           "type": "CustomTheme"
         }
       ]
     }
-  ]
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  },
+  "linguisticSchemaSyncVersion": 2
 }

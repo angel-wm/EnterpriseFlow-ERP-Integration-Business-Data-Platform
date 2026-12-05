@@ -1,51 +1,63 @@
 table 'Sales Lines'
+	lineageTag: 52b8cde5-89c0-4eab-a71d-b26e080fa9d7
 
 	/// Quantity from confirmed sales lines, by order date and unit.
 	measure 'Ordered for Sale' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Sales Lines', 'Products'[Unit])) = 1, SUM('Sales Lines'[Ordered Qty])), KEEPFILTERS('Sales Lines'[State] = "sale"))
 		formatString: #,0.##
+		lineageTag: b486e719-6979-461f-95b3-077a6bf3ddc2
 
 	column 'Line ID'
 		dataType: int64
 		isHidden
+		lineageTag: b1baad09-c5a9-46b3-8785-53b589299fa6
 		summarizeBy: none
 		sourceColumn: sale_line_id
 
 	column 'Sales Order'
 		dataType: string
+		lineageTag: aeaaa193-c4dc-4c97-ae54-a40e837461aa
 		summarizeBy: none
 		sourceColumn: sale_order_number
 
 	column 'Partner ID'
 		dataType: int64
 		isHidden
+		lineageTag: 55ba9547-4f7e-4af2-b192-4732bf2530ff
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column 'Warehouse ID'
 		dataType: int64
 		isHidden
+		lineageTag: e29493b0-c12b-4210-8cee-bbed70851c3e
 		summarizeBy: none
 		sourceColumn: warehouse_id
 
 	column 'Product ID'
 		dataType: int64
 		isHidden
+		lineageTag: d51bb486-9ab2-4987-ace1-80376d247de7
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column 'Order Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 94bd7af3-4169-4b49-a0f6-0fd12b586d48
 		summarizeBy: none
 		sourceColumn: order_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column State
 		dataType: string
+		lineageTag: f15f0c00-f77f-4cf9-b5e5-fd0f9c5702be
 		summarizeBy: none
 		sourceColumn: state
 
 	column 'Ordered Qty'
 		dataType: double
+		lineageTag: bed4b404-f43c-47f5-81a7-22ac2ea153e8
 		summarizeBy: none
 		sourceColumn: ordered_units
 
@@ -58,3 +70,4 @@ table 'Sales Lines'
 				    Selected = Table.SelectColumns(WarehouseTable, {"sale_line_id", "sale_order_number", "customer_id", "warehouse_id", "product_id", "order_date", "state", "ordered_units"})
 				in
 				    Selected
+

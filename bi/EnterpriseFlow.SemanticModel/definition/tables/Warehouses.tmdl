@@ -1,18 +1,22 @@
 table Warehouses
+	lineageTag: 9be37657-6810-4be0-9579-b5dc2d5cb539
 
 	column 'Warehouse ID'
 		dataType: int64
 		isHidden
+		lineageTag: 5d1bd4de-fd50-435e-a35d-eda0bda75cdd
 		summarizeBy: none
 		sourceColumn: warehouse_id
 
 	column Warehouse
 		dataType: string
+		lineageTag: 18523b61-564c-4c32-84ae-7febf3046200
 		summarizeBy: none
 		sourceColumn: warehouse_code
 
 	column 'Warehouse Name'
 		dataType: string
+		lineageTag: e216f408-1eae-4b3b-9ab5-e9e5b4bebbde
 		summarizeBy: none
 		sourceColumn: warehouse_name
 
@@ -25,3 +29,4 @@ table Warehouses
 				    Selected = Table.SelectColumns(WarehouseTable, {"warehouse_id", "warehouse_code", "warehouse_name"})
 				in
 				    Selected
+

@@ -1,74 +1,122 @@
 table 'Posted Documents'
+	lineageTag: 6d77ec99-8ebe-407c-9162-410182975877
 
 	/// Posted customer invoices less credits, before tax, in one document currency.
 	measure 'Net Customer Untaxed' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Untaxed]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "customer")))
 		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: e05ae167-2306-44a0-8c7a-0ae7b557db89
 
 	/// Posted customer tax less credit tax, in one document currency.
 	measure 'Net Customer Tax' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Tax]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "customer")))
 		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: 6ec9a8af-af51-4610-805f-f0cce5f3211d
 
 	/// Posted customer invoices less credits including tax, in one document currency.
 	measure 'Net Customer Gross' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Gross]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "customer")))
 		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: ff3d0a4d-152e-4f4a-abd9-c1a0b12696bb
 
 	/// Posted vendor bills less credits including tax, in one document currency.
 	measure 'Net Vendor Gross' = IF(HASONEVALUE('Currencies'[Currency]), CALCULATE(SUM('Posted Documents'[Signed Gross]), KEEPFILTERS('Posted Documents'[Counterparty Role] = "vendor")))
 		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: a9bcad6c-22f6-45a7-9979-8fc86248da38
+
+	/// Signed amount for document detail, with tax and credits in the document currency.
+	measure 'Net Document Gross' = IF(HASONEVALUE('Currencies'[Currency]), SUM('Posted Documents'[Signed Gross]))
+		formatString: #,0.00;(#,0.00);0.00
+		lineageTag: c5a40cc5-c001-4131-a9d1-4b2a99d558f6
 
 	column 'Document ID'
 		dataType: int64
 		isHidden
+		lineageTag: 2971722b-e52e-44d5-aef8-21139a22712b
 		summarizeBy: none
 		sourceColumn: document_id
 
 	column Document
 		dataType: string
+		lineageTag: e30e49ea-d393-464e-aaea-2932084c880a
 		summarizeBy: none
 		sourceColumn: document_number
 
 	column 'Document Type'
 		dataType: string
+		lineageTag: 6b4a0aff-a6e1-460e-99f6-5997809cc81a
 		summarizeBy: none
 		sourceColumn: document_type
 
 	column 'Counterparty Role'
 		dataType: string
+		lineageTag: b79e0df4-8c15-41ca-b2bf-40536dd8a216
 		summarizeBy: none
 		sourceColumn: counterparty_role
 
 	column 'Partner ID'
 		dataType: int64
 		isHidden
+		lineageTag: 421bedfc-9940-4e09-bcce-edc0d8e3a423
 		summarizeBy: none
 		sourceColumn: partner_id
 
 	column 'Currency ID'
 		dataType: int64
 		isHidden
+		lineageTag: 030f6d1b-de32-44dc-bd30-dc44e30d7940
 		summarizeBy: none
 		sourceColumn: currency_id
 
 	column 'Posting Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 0b89d61a-51ee-4276-9550-bbeae27fa465
 		summarizeBy: none
 		sourceColumn: accounting_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Signed Untaxed'
-		dataType: decimal
-		summarizeBy: none
+		dataType: double
+		lineageTag: 8086c17c-83d1-498f-90f7-4af8930d1318
+		summarizeBy: sum
 		sourceColumn: signed_untaxed
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Signed Tax'
-		dataType: decimal
-		summarizeBy: none
+		dataType: double
+		lineageTag: 6ee24f3a-ca5d-4c17-96f1-451bf64523a8
+		summarizeBy: sum
 		sourceColumn: signed_tax
 
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Signed Gross'
-		dataType: decimal
-		summarizeBy: none
+		dataType: double
+		lineageTag: c26a8207-b55f-4910-a40a-fceeeae15948
+		summarizeBy: sum
 		sourceColumn: signed_gross
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Report label for supported posted document types.
+	column 'Document Label' =
+			SWITCH(
+			    'Posted Documents'[Document Type],
+			    "in_invoice", "Supplier invoice",
+			    "in_refund", "Supplier credit note",
+			    "out_invoice", "Customer invoice",
+			    "out_refund", "Customer credit note",
+			    'Posted Documents'[Document Type]
+			)
+		dataType: string
+		lineageTag: 14bff13a-2176-4cef-9070-abc4d2abe111
+		summarizeBy: none
 
 	partition 'Posted Documents' = m
 		mode: import
@@ -79,3 +127,4 @@ table 'Posted Documents'
 				    Selected = Table.SelectColumns(WarehouseTable, {"document_id", "document_number", "document_type", "counterparty_role", "partner_id", "currency_id", "accounting_date", "signed_untaxed", "signed_tax", "signed_gross"})
 				in
 				    Selected
+

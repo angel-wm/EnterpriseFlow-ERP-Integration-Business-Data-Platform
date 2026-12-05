@@ -2,7 +2,11 @@
 
 EnterpriseFlow traces a synthetic distribution workflow from Odoo purchasing and fulfillment to a PostgreSQL analytical warehouse and Power BI.
 
-**Status: Phase 8, release candidate.** The pilot was reproduced from a clean clone, including extraction recovery and Power BI refresh. See the [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md).
+**Status.** Phase 8 release candidate. The owner accepted the Power BI dashboard after the 24-month synthetic history reconciled across Odoo, PostgreSQL, dbt and Power BI. See the [five report pages](bi/README.md#portfolio-report-pages), [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout).
+
+## Portfolio history
+
+The distributor processed 2,700 purchase orders and 2,361 sales orders across six warehouses from December 2024 through November 2026. Partial receipts and dispatches produced a 94.64% receipt rate and a 93.13% dispatch rate. The report includes 585 customers with orders and movement across all 1,500 catalog products.
 
 ## What the pilot covers
 

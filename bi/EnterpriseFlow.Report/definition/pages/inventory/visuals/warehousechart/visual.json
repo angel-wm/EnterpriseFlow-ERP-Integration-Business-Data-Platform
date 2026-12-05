@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "warehousechart",
   "position": {
-    "x": 252,
-    "y": 375,
-    "width": 543,
-    "height": 425,
+    "x": 288,
+    "y": 272,
+    "width": 440,
+    "height": 656,
     "z": 23000,
     "tabOrder": 23000
   },
@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "Warehouses.Warehouse",
-              "active": true
+              "active": true,
+              "displayName": "Warehouse",
+              "nativeQueryRef": "Warehouse"
             }
           ]
         },
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "Inventory Balances.On Hand Units",
-              "active": true
+              "active": true,
+              "displayName": "Units on hand",
+              "nativeQueryRef": "Units on hand"
             }
           ]
         }
@@ -61,6 +65,31 @@
                   "Value": "true"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -74,6 +103,24 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -85,6 +132,41 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#225451'"
+                    }
+                  }
                 }
               }
             }
@@ -202,7 +284,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades en stock por almacén'"
+                  "Value": "'Units on hand by warehouse'"
                 }
               }
             },

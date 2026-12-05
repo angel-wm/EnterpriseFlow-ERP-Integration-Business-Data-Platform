@@ -1,20 +1,48 @@
 table Calendar
+	lineageTag: b99f8df8-ff99-42d9-bd76-d12dd8b782c5
 
 	column Date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: e4c0756a-2225-4714-b716-46bb27b1a0c6
 		summarizeBy: none
 		sourceColumn: calendar_date
 
+		variation Variation
+			isDefault
+			relationship: aee46d1b-5ab2-4862-a6be-3c9b5d9dbfac
+			defaultHierarchy: LocalDateTable_70b3a2db-a67d-409c-a2d4-0c0e910bd90b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Year
 		dataType: int64
-		summarizeBy: none
+		lineageTag: ed56bae3-ac16-4f02-8007-1aca9b0e24a5
+		summarizeBy: sum
 		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
 
 	column Month
 		dataType: int64
-		summarizeBy: none
+		lineageTag: a8f49985-c271-4c3b-bc0a-47dc78f2c8c5
+		summarizeBy: sum
 		sourceColumn: calendar_month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Year and month for shipment and return aggregation across the full history.
+	column 'Year Month' = FORMAT('Calendar'[Date], "yyyy-MM")
+		dataType: string
+		lineageTag: 2c416f1c-e2ba-4054-8164-fde2deb351fb
+		summarizeBy: none
+
+	/// Calendar month as a date for a continuous, readable time axis.
+	column 'Month Start' = DATE(YEAR('Calendar'[Date]), MONTH('Calendar'[Date]), 1)
+		dataType: dateTime
+		formatString: MMM yy
+		lineageTag: c92ed7b8-e442-4c9a-a9f4-4b4562f25572
+		summarizeBy: none
 
 	partition Calendar = m
 		mode: import
@@ -25,3 +53,4 @@ table Calendar
 				    Selected = Table.SelectColumns(WarehouseTable, {"calendar_date", "calendar_year", "calendar_month"})
 				in
 				    Selected
+

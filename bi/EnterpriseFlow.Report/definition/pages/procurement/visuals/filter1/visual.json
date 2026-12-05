@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "filter1",
   "position": {
-    "x": 252,
-    "y": 126,
-    "width": 252,
-    "height": 83,
+    "x": 24,
+    "y": 504,
+    "width": 216,
+    "height": 120,
     "z": 12000,
-    "tabOrder": 12000
+    "tabOrder": 11500
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "Calendar.Date",
-              "active": true
+              "active": true,
+              "displayName": "Date",
+              "nativeQueryRef": "Date"
             }
           ]
         }
@@ -74,6 +76,13 @@
                   "Value": "11D"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Date'"
+                }
+              }
             }
           }
         }
@@ -96,6 +105,19 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "slider": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

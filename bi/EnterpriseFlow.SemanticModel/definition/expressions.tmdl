@@ -1,1 +1,5 @@
-expression 'Warehouse Server' = "127.0.0.1:55432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression 'Warehouse Server' = "127.0.0.1:55485" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 41c2905f-3cbe-4562-a036-ab66ff15ce96
+
+	annotation PBI_ResultType = Text
+

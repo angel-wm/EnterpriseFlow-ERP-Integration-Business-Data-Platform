@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "filter3",
   "position": {
-    "x": 787,
-    "y": 126,
-    "width": 250,
-    "height": 83,
+    "x": 24,
+    "y": 720,
+    "width": 216,
+    "height": 80,
     "z": 14000,
-    "tabOrder": 14000
+    "tabOrder": 12500
   },
   "visual": {
     "visualType": "slicer",
@@ -27,7 +27,9 @@
                 }
               },
               "queryRef": "Products.Unit",
-              "active": true
+              "active": true,
+              "displayName": "Unit",
+              "nativeQueryRef": "Unit"
             }
           ]
         }
@@ -72,6 +74,13 @@
               "expr": {
                 "Literal": {
                   "Value": "11D"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unit'"
                 }
               }
             }

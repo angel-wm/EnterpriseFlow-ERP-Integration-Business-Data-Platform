@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "EnterpriseFlow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "06988c4b-5cb3-4d8a-8db8-8f8cafbcd4d1"
+  }
+}

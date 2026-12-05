@@ -1,28 +1,43 @@
 table Products
+	lineageTag: 8ddb6022-913e-447b-bf2c-cc737ddb0825
 
 	column 'Product ID'
 		dataType: int64
 		isHidden
+		lineageTag: bc6b9e63-5467-4473-ac0e-8ac7a08d476a
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column SKU
 		dataType: string
+		lineageTag: 54656acc-9807-43ac-b169-1a94baddaa84
 		summarizeBy: none
 		sourceColumn: sku
 
 	column Product
 		dataType: string
+		lineageTag: c1f570ce-a967-454a-b8b9-d5940ddb9ab0
 		summarizeBy: none
 		sourceColumn: product_name
 
 	column Category
 		dataType: string
+		lineageTag: 29bf3990-fee5-4ed9-bc41-17c4f6ca5874
 		summarizeBy: none
 		sourceColumn: category_name
 
+	/// Remove the synthetic catalog prefix from axis labels.
+	column 'Category Label' =
+			VAR Prefix = "Nexus Portfolio "
+			VAR CategoryName = Products[Category]
+			RETURN IF(LEFT(CategoryName, LEN(Prefix)) = Prefix, MID(CategoryName, LEN(Prefix) + 1, LEN(CategoryName)), CategoryName)
+		dataType: string
+		lineageTag: 9c8e0b83-0488-45ed-9c59-d4712216247f
+		summarizeBy: none
+
 	column Unit
 		dataType: string
+		lineageTag: 71d6bfd6-8b93-49d3-9124-87cce3a923c0
 		summarizeBy: none
 		sourceColumn: unit_name
 
@@ -35,3 +50,4 @@ table Products
 				    Selected = Table.SelectColumns(WarehouseTable, {"product_id", "sku", "product_name", "category_name", "unit_name"})
 				in
 				    Selected
+

@@ -14,7 +14,7 @@
 | 5 — API integration | [EFLOW-6](https://angel231995.atlassian.net/browse/EFLOW-6) | Compare a full load with incremental extraction. Replay a window and recover from an injected failure with zero missing or duplicate source keys. Verify changes recorded at an identical timestamp and document archive/deletion behavior. |
 | 6 — Warehouse/modeling | [EFLOW-7](https://angel231995.atlassian.net/browse/EFLOW-7) | Build dimensional models on separate analytical PostgreSQL with compatible dbt. Pass grain, relationship and required-field tests and match the pilot quantities and posted USD totals. Verify the project-local dbt MCP. |
 | 7 — BI | [EFLOW-8](https://angel231995.atlassian.net/browse/EFLOW-8) | Refresh the Power BI model and match the approved pilot KPI results to the dbt outputs before and after filters. Record refresh and source-to-report checks. |
-| 8 — Validation/release | [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) | Reproduce the pilot from a clean clone, repeat a recovery scenario, pass the agreed CI checks and publish documentation and release evidence after owner sign-off. |
+| 8 — Validation/release | [EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9) | Reproduce the pilot from a clean clone, repeat a recovery scenario, pass CI, validate the [expanded portfolio dataset](PROJECT_SPEC.md#phase-8-portfolio-dataset) and publish release evidence after owner sign-off. |
 
 ## Phase rules
 
@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Next work
 
-Review the [release candidate](docs/release.md). Publish the portfolio release after owner sign-off on [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29).
+The [regional history validation](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) records the reconciled 24 months for [EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65). Verify the published [release candidate](docs/release.md), complete the final evidence and owner sign-off in [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54), and close [Phase 8](https://angel231995.atlassian.net/browse/EFLOW-9).

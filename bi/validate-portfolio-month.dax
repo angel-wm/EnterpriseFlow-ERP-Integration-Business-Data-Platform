@@ -1,0 +1,31 @@
+EVALUATE
+// November 2026 portfolio benchmark, seed 20261204.
+VAR Usd = TREATAS({"USD"}, 'Currencies'[Currency])
+VAR Central = TREATAS({"WH"}, 'Warehouses'[Warehouse])
+VAR Regional = TREATAS({"ARR", "COL", "DAV", "PEN", "SAN"}, 'Warehouses'[Warehouse])
+VAR Playback =
+    SUMMARIZECOLUMNS(
+        'Calendar'[Date], 'Products'[SKU],
+        "Shipments", [Envíos],
+        "Returns", [Devoluciones]
+    )
+RETURN
+    UNION(
+        ROW("Check", "Catalog products", "Actual", COUNTROWS('Products'), "Expected", 1500),
+        ROW("Check", "Warehouses", "Actual", COUNTROWS('Warehouses'), "Expected", 6),
+        ROW("Check", "Supplier receipts", "Actual", [Supplier Receipt Units], "Expected", 920),
+        ROW("Check", "Shipped units", "Actual", [Shipped Units], "Expected", 656),
+        ROW("Check", "Returned units", "Actual", [Returned Units], "Expected", 6),
+        ROW("Check", "Net delivered units", "Actual", [Net Delivered Units], "Expected", 650),
+        ROW("Check", "Movement dates", "Actual", DISTINCTCOUNT('Stock Movements'[Movement Date]), "Expected", 20),
+        ROW("Check", "Playback points", "Actual", COUNTROWS(Playback), "Expected", 150),
+        ROW("Check", "Playback shipments only", "Actual", COUNTROWS(FILTER(Playback, [Shipments] > 0 && [Returns] == 0)), "Expected", 144),
+        ROW("Check", "Playback returns only", "Actual", COUNTROWS(FILTER(Playback, [Returns] > 0 && [Shipments] == 0)), "Expected", 6),
+        ROW("Check", "Playback idle points", "Actual", COALESCE(COUNTROWS(FILTER(Playback, [Shipments] == 0 && [Returns] == 0)), 0), "Expected", 0),
+        ROW("Check", "Inventory", "Actual", [On Hand Units], "Expected", 270),
+        ROW("Check", "Central inventory", "Actual", CALCULATE([On Hand Units], Central), "Expected", 145),
+        ROW("Check", "Regional inventory", "Actual", CALCULATE([On Hand Units], Regional), "Expected", 125),
+        ROW("Check", "Customer gross USD", "Actual", ROUND(CALCULATE([Net Customer Gross], Usd), 2), "Expected", 495808.15),
+        ROW("Check", "Vendor gross USD", "Actual", ROUND(CALCULATE([Net Vendor Gross], Usd), 2), "Expected", 536818.44)
+    )
+ORDER BY [Check]

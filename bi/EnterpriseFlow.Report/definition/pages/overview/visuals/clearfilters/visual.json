@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "clearfilters",
   "position": {
-    "x": 1212,
-    "y": 141,
-    "width": 190,
-    "height": 45,
+    "x": 24,
+    "y": 680,
+    "width": 216,
+    "height": 40,
     "z": 11000,
-    "tabOrder": 11000
+    "tabOrder": 12900
   },
   "visual": {
     "visualType": "actionButton",
@@ -165,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limpiar filtros'"
+                  "Value": "'Clear filters'"
                 }
               }
             },
@@ -211,7 +211,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limpiar filtros'"
+                  "Value": "'Clear filters'"
                 }
               }
             },
@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limpiar filtros'"
+                  "Value": "'Clear filters'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Limpiar filtros'"
+                  "Value": "'Clear filters'"
                 }
               }
             },
@@ -407,7 +407,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quitar los filtros de esta página'"
+                  "Value": "'Clear filters on this page'"
                 }
               }
             }
@@ -468,19 +468,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

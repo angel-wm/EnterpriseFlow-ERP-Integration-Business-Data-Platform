@@ -1,13 +1,16 @@
 table Partners
+	lineageTag: 9e10a87a-76e1-48a8-95e1-4c93222a7d51
 
 	column 'Partner ID'
 		dataType: int64
 		isHidden
+		lineageTag: 01c19107-6834-4fbc-8847-82309986ab1e
 		summarizeBy: none
 		sourceColumn: partner_id
 
 	column Partner
 		dataType: string
+		lineageTag: 0416d7ae-1ba7-4c48-9e10-a913f4287dca
 		summarizeBy: none
 		sourceColumn: partner_name
 
@@ -15,13 +18,18 @@ table Partners
 		mode: import
 		source =
 				let
-				    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
-				    WarehouseTable = Database{[Schema="analytics", Item="dim_partner"]}[Data],
-				    Suppliers = Table.RenameColumns(Table.SelectColumns(Database{[Schema="analytics", Item="fct_purchase_line"]}[Data], {"supplier_id"}), {{"supplier_id", "partner_id"}}),
-				    Customers = Table.RenameColumns(Table.SelectColumns(Database{[Schema="analytics", Item="fct_sales_line"]}[Data], {"customer_id"}), {{"customer_id", "partner_id"}}),
-				    DocumentPartners = Table.SelectColumns(Database{[Schema="analytics", Item="fct_financial_document"]}[Data], {"partner_id"}),
-				    Referenced = Table.Distinct(Table.Combine({Suppliers, Customers, DocumentPartners})),
-				    InScope = Table.NestedJoin(WarehouseTable, {"partner_id"}, Referenced, {"partner_id"}, "Referenced", JoinKind.Inner),
-				    Selected = Table.SelectColumns(InScope, {"partner_id", "partner_name"})
-				in
-				    Selected
+					    Database = PostgreSQL.Database(#"Warehouse Server", "enterpriseflow_landing"),
+					    WarehouseTable = Database{[Schema="analytics", Item="dim_partner"]}[Data],
+					    Suppliers = Table.RenameColumns(Table.SelectColumns(Database{[Schema="analytics", Item="fct_purchase_line"]}[Data], {"supplier_id"}), {{"supplier_id", "partner_id"}}),
+					    Customers = Table.RenameColumns(Table.SelectColumns(Database{[Schema="analytics", Item="fct_sales_line"]}[Data], {"customer_id"}), {{"customer_id", "partner_id"}}),
+					    DocumentPartners = Table.SelectColumns(Database{[Schema="analytics", Item="fct_financial_document"]}[Data], {"partner_id"}),
+					    Referenced = Table.Distinct(Table.Combine({Suppliers, Customers, DocumentPartners})),
+					    InScope = Table.NestedJoin(WarehouseTable, {"partner_id"}, Referenced, {"partner_id"}, "Referenced", JoinKind.Inner),
+				    Selected = Table.SelectColumns(InScope, {"partner_id", "partner_name"}),
+				    DisplayNames = Table.TransformColumns(Selected, {{"partner_name", each
+				        if _ <> null and Text.StartsWith(_, "Synthetic ", Comparer.OrdinalIgnoreCase)
+				        then Text.Range(_, Text.Length("Synthetic "))
+				        else _, type nullable text}})
+					in
+				    DisplayNames
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "movementplay",
   "position": {
-    "x": 840,
-    "y": 375,
-    "width": 562,
-    "height": 264,
+    "x": 752,
+    "y": 272,
     "z": 24000,
+    "height": 248,
+    "width": 648,
     "tabOrder": 24000
   },
   "visual": {
@@ -20,14 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Products"
+                      "Entity": "Calendar"
                     }
                   },
-                  "Property": "SKU"
+                  "Property": "Year Month"
                 }
               },
-              "queryRef": "Products.SKU",
-              "active": true
+              "queryRef": "Calendar.Year Month",
+              "nativeQueryRef": "Month",
+              "active": true,
+              "displayName": "Month"
             }
           ]
         },
@@ -41,10 +43,11 @@
                       "Entity": "Stock Movements"
                     }
                   },
-                  "Property": "Shipped Units"
+                  "Property": "Shipment Plot Units"
                 }
               },
-              "queryRef": "Stock Movements.Shipped Units",
+              "queryRef": "Stock Movements.Shipment Plot Units",
+              "nativeQueryRef": "Shipped units",
               "active": true
             }
           ]
@@ -59,35 +62,132 @@
                       "Entity": "Stock Movements"
                     }
                   },
-                  "Property": "Returned Units"
+                  "Property": "Return Plot Units"
                 }
               },
-              "queryRef": "Stock Movements.Returned Units",
-              "active": true
-            }
-          ]
-        },
-        "Play": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendar"
-                    }
-                  },
-                  "Property": "Date"
-                }
-              },
-              "queryRef": "Calendar.Date",
+              "queryRef": "Stock Movements.Return Plot Units",
+              "nativeQueryRef": "Returned units",
               "active": true
             }
           ]
         }
       }
     },
-    "objects": {},
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Units shipped'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Units returned'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#144B59'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "preventOverflow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -198,7 +298,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reproducción por fecha de movimiento'"
+                  "Value": "'Monthly shipments and returns'"
                 }
               }
             },

@@ -1,58 +1,72 @@
 table 'Purchase Lines'
+	lineageTag: 7f6ef86c-493a-46d5-bc9b-f7935988b481
 
 	/// Ordered quantity on confirmed purchase lines, by order date and unit.
 	measure 'Ordered for Purchase' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Purchase Lines', 'Products'[Unit])) = 1, SUM('Purchase Lines'[Ordered Qty])), KEEPFILTERS('Purchase Lines'[State] = "purchase"))
 		formatString: #,0.##
+		lineageTag: c87ee6a0-fc6a-4ca3-87e2-2d1ff509bff5
 
 	/// Received quantity recorded on confirmed purchase lines, by order date and unit.
 	measure 'Received on Purchase Lines' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Purchase Lines', 'Products'[Unit])) = 1, SUM('Purchase Lines'[Received Qty])), KEEPFILTERS('Purchase Lines'[State] = "purchase"))
 		formatString: #,0.##
+		lineageTag: 597969cc-23a5-4191-970a-6aecd8fd6bf8
 
 	/// Received quantity divided by ordered quantity for the same confirmed lines.
 	measure 'Purchase Receipt Rate' = DIVIDE([Received on Purchase Lines], [Ordered for Purchase])
 		formatString: 0.0%
+		lineageTag: 7cf217e1-d022-4de4-8b19-008ab0cd2e52
 
 	column 'Line ID'
 		dataType: int64
 		isHidden
+		lineageTag: 0a292dc7-650b-4cb5-b809-e4093ed21f86
 		summarizeBy: none
 		sourceColumn: purchase_line_id
 
 	column 'Purchase Order'
 		dataType: string
+		lineageTag: b5ed4c33-9c80-4536-9ac3-52d863819419
 		summarizeBy: none
 		sourceColumn: purchase_order_number
 
 	column 'Partner ID'
 		dataType: int64
 		isHidden
+		lineageTag: 33a899c7-227d-49e6-8e19-c77b648b693d
 		summarizeBy: none
 		sourceColumn: supplier_id
 
 	column 'Product ID'
 		dataType: int64
 		isHidden
+		lineageTag: 1aaa25db-49c6-43b3-89e4-3d45d6331a94
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column 'Order Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 30331c73-ab0a-4378-944f-416f444e5a68
 		summarizeBy: none
 		sourceColumn: order_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column State
 		dataType: string
+		lineageTag: 4b6a5d62-8fec-4138-a7a5-5b7282e48d79
 		summarizeBy: none
 		sourceColumn: state
 
 	column 'Ordered Qty'
 		dataType: double
+		lineageTag: b43059d3-605f-4226-a4f9-53bd33af2db4
 		summarizeBy: none
 		sourceColumn: ordered_units
 
 	column 'Received Qty'
 		dataType: double
+		lineageTag: 5d486cb9-94e6-47d6-b206-69bef62226cc
 		summarizeBy: none
 		sourceColumn: received_units
 
@@ -65,3 +79,4 @@ table 'Purchase Lines'
 				    Selected = Table.SelectColumns(WarehouseTable, {"purchase_line_id", "purchase_order_number", "supplier_id", "product_id", "order_date", "state", "ordered_units", "received_units"})
 				in
 				    Selected
+

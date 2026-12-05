@@ -4,7 +4,7 @@
   "position": {
     "x": 24,
     "y": 340,
-    "width": 172,
+    "width": 216,
     "height": 45,
     "z": 6000,
     "tabOrder": 6000
@@ -165,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas y entregas'"
+                  "Value": "'Sales & Deliveries'"
                 }
               }
             },
@@ -211,7 +211,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas y entregas'"
+                  "Value": "'Sales & Deliveries'"
                 }
               }
             },
@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas y entregas'"
+                  "Value": "'Sales & Deliveries'"
                 }
               }
             },
@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas y entregas'"
+                  "Value": "'Sales & Deliveries'"
                 }
               }
             },
@@ -407,7 +407,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ventas y entregas'"
+                  "Value": "'Sales & Deliveries'"
                 }
               }
             },
@@ -475,19 +475,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

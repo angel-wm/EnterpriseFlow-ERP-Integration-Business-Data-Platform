@@ -1,0 +1,23 @@
+EVALUATE
+VAR USD = TREATAS({"USD"}, 'Currencies'[Currency])
+RETURN
+    ROW(
+        "Months", COUNTROWS(SUMMARIZE('Calendar', 'Calendar'[Year], 'Calendar'[Month])),
+        "Warehouses", COUNTROWS('Warehouses'),
+        "Catalog Products", COUNTROWS('Products'),
+        "Products with Movements", DISTINCTCOUNT('Stock Movements'[Product ID]),
+        "Customers with Orders", DISTINCTCOUNT('Sales Lines'[Partner ID]),
+        "Suppliers with Orders", DISTINCTCOUNT('Purchase Lines'[Partner ID]),
+        "Purchase Orders", DISTINCTCOUNT('Purchase Lines'[Purchase Order]),
+        "Purchase Ordered", [Ordered for Purchase],
+        "Purchase Received", [Received on Purchase Lines],
+        "Purchase Receipt Rate", [Purchase Receipt Rate],
+        "Sales Orders", DISTINCTCOUNT('Sales Lines'[Sales Order]),
+        "Sales Ordered", [Ordered for Sale],
+        "Units Shipped", [Shipped Units],
+        "Units Returned", [Returned Units],
+        "Units Net Delivered", [Net Delivered Units],
+        "Ending Stock", [On Hand Units],
+        "Customer Gross USD", ROUND(CALCULATE([Net Customer Gross], USD), 2),
+        "Vendor Gross USD", ROUND(CALCULATE([Net Vendor Gross], USD), 2)
+    )

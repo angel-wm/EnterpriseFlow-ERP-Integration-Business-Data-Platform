@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "detail2",
   "position": {
-    "x": 252,
-    "y": 421,
-    "width": 1150,
-    "height": 203,
+    "x": 288,
+    "y": 528,
     "z": 28000,
-    "tabOrder": 28000
+    "height": 400,
+    "width": 1112,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,25 @@
                 }
               },
               "queryRef": "Currencies.Currency",
-              "active": true
+              "nativeQueryRef": "Currency",
+              "active": true,
+              "displayName": "Currency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Posted Documents"
+                    }
+                  },
+                  "Property": "Posting Date"
+                }
+              },
+              "queryRef": "Posted Documents.Posting Date",
+              "nativeQueryRef": "Posting date",
+              "active": true,
+              "displayName": "Posting date"
             },
             {
               "field": {
@@ -41,7 +59,9 @@
                 }
               },
               "queryRef": "Posted Documents.Document",
-              "active": true
+              "nativeQueryRef": "Document",
+              "active": true,
+              "displayName": "Document"
             },
             {
               "field": {
@@ -51,11 +71,13 @@
                       "Entity": "Posted Documents"
                     }
                   },
-                  "Property": "Document Type"
+                  "Property": "Document Label"
                 }
               },
-              "queryRef": "Posted Documents.Document Type",
-              "active": true
+              "queryRef": "Posted Documents.Document Label",
+              "nativeQueryRef": "Document type",
+              "active": true,
+              "displayName": "Document type"
             },
             {
               "field": {
@@ -69,7 +91,9 @@
                 }
               },
               "queryRef": "Partners.Partner",
-              "active": true
+              "nativeQueryRef": "Customer or supplier",
+              "active": true,
+              "displayName": "Customer or supplier"
             },
             {
               "field": {
@@ -79,31 +103,379 @@
                       "Entity": "Posted Documents"
                     }
                   },
-                  "Property": "Net Customer Gross"
+                  "Property": "Net Document Gross"
                 }
               },
-              "queryRef": "Posted Documents.Net Customer Gross",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Posted Documents"
-                    }
-                  },
-                  "Property": "Net Vendor Gross"
-                }
-              },
-              "queryRef": "Posted Documents.Net Vendor Gross",
-              "active": true
+              "queryRef": "Posted Documents.Net Document Gross",
+              "nativeQueryRef": "Net amount",
+              "active": true,
+              "displayName": "Net amount"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Posted Documents"
+                  }
+                },
+                "Property": "Posting Date"
+              }
+            },
+            "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Posted Documents"
+                  }
+                },
+                "Property": "Document"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
-    "objects": {},
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#143C3A'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DCEBE3'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EDF5F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D8E6DE'"
+                    }
+                  }
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Currencies.Currency"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "117D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Posting Date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "163D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Document"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "183D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Document Label"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "285D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Partners.Partner"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "222D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Net Document Gross"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Currencies.Currency"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Posting Date"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Document"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Document Label"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Partners.Partner"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Posted Documents.Net Document Gross"
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -180,7 +552,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "25D"
                 }
               }
             },
@@ -214,7 +586,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Facturas y notas de crédito'"
+                  "Value": "'Invoices and credit notes'"
                 }
               }
             },

@@ -1,23 +1,28 @@
 table 'Inventory Balances'
+	lineageTag: 0de4b867-faff-4964-9da2-839b428a823d
 
 	/// Latest warehouse balance by warehouse and product. Independent of reporting date.
 	measure 'On Hand Units' = IF(COUNTROWS(SUMMARIZE('Inventory Balances', 'Products'[Unit])) = 1, SUM('Inventory Balances'[On Hand Qty]))
 		formatString: #,0.##
+		lineageTag: fc3b11a2-693f-48d6-9e1d-26d95e3c1810
 
 	column 'Warehouse ID'
 		dataType: int64
 		isHidden
+		lineageTag: cee7026d-34d8-45ac-941a-1ecbc42f4e05
 		summarizeBy: none
 		sourceColumn: warehouse_id
 
 	column 'Product ID'
 		dataType: int64
 		isHidden
+		lineageTag: 714025de-174a-4611-8b6f-1bfb601d7291
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column 'On Hand Qty'
 		dataType: double
+		lineageTag: 40d17697-d4b5-4a7f-8f22-5a7c9037cb08
 		summarizeBy: none
 		sourceColumn: on_hand_units
 
@@ -30,3 +35,4 @@ table 'Inventory Balances'
 				    Selected = Table.SelectColumns(WarehouseTable, {"warehouse_id", "product_id", "on_hand_units"})
 				in
 				    Selected
+

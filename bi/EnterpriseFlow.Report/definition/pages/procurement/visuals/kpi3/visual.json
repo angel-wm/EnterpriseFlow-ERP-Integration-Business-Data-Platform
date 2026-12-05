@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "kpi3",
   "position": {
-    "x": 992,
-    "y": 231,
-    "width": 350,
-    "height": 123,
+    "x": 1048,
+    "y": 128,
+    "width": 352,
+    "height": 120,
     "z": 18000,
     "tabOrder": 18000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Purchase Lines.Purchase Receipt Rate",
-              "active": true
+              "active": true,
+              "nativeQueryRef": "Purchase Receipt Rate"
             }
           ]
         }
@@ -55,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163B3B'"
+                      "Value": "'#146451'"
                     }
                   }
                 }
@@ -72,6 +73,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }
@@ -189,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tasa de recepción'"
+                  "Value": "'Receipt rate'"
                 }
               }
             },

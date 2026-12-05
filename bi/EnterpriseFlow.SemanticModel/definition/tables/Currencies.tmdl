@@ -1,13 +1,16 @@
 table Currencies
+	lineageTag: 461d10af-4133-429e-b89f-a3897728558c
 
 	column 'Currency ID'
 		dataType: int64
 		isHidden
+		lineageTag: 50c3ceac-9c54-48f8-bdc8-0dbf91ed5916
 		summarizeBy: none
 		sourceColumn: currency_id
 
 	column Currency
 		dataType: string
+		lineageTag: c0b4e195-4e72-4f63-afa8-1b60de9ad95f
 		summarizeBy: none
 		sourceColumn: currency_code
 
@@ -22,3 +25,4 @@ table Currencies
 				    Selected = Table.SelectColumns(InScope, {"currency_id", "currency_code"})
 				in
 				    Selected
+

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 546,
-    "y": 231,
-    "width": 270,
-    "height": 124,
+    "x": 576,
+    "y": 128,
+    "width": 264,
+    "height": 120,
     "z": 17000,
     "tabOrder": 17000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Stock Movements.Shipped Units",
-              "active": true
+              "active": true,
+              "nativeQueryRef": "Shipped Units"
             }
           ]
         }
@@ -55,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163B3B'"
+                      "Value": "'#285575'"
                     }
                   }
                 }
@@ -72,6 +73,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -189,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades enviadas'"
+                  "Value": "'Units shipped'"
                 }
               }
             },

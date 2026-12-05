@@ -12,7 +12,7 @@
 
 The [Jira backlog](https://angel231995.atlassian.net/browse/EFLOW) tracks nine phases. The [roadmap](ROADMAP.md) records the sequence and approval gates.
 
-The clean-clone and recovery checks passed. The editable dashboard now uses PBIR and TMDL. Review the [updated report and release candidate](docs/release.md) before confirming publication.
+The pilot passed the clean-clone and recovery checks. The [24-month regional history](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) reconciled from isolated Odoo through Power BI. The owner accepted the editable dashboard on 2026-12-05. The [five-page gallery](bi/README.md#portfolio-report-pages) accompanies the dashboard acceptance in [EFLOW-68](https://angel231995.atlassian.net/browse/EFLOW-68). [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29) tracks private repository publication. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) records the release evidence and phase-level owner sign-off.
 
 ## Implementation and evidence
 

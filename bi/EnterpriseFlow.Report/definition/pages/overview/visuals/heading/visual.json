@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "heading",
   "position": {
-    "x": 252,
-    "y": 27,
+    "x": 288,
+    "y": 24,
     "width": 900,
-    "height": 54,
+    "height": 62,
     "z": 9000,
     "tabOrder": 9000
   },
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Resumen operativo",
+                    "value": "Operations overview",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "39px",

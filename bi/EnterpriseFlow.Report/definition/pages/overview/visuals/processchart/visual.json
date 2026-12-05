@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "processchart",
   "position": {
-    "x": 751,
-    "y": 379,
-    "width": 651,
-    "height": 423,
+    "x": 760,
+    "y": 272,
+    "width": 640,
+    "height": 656,
     "z": 22000,
     "tabOrder": 22000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,13 @@
                       "Entity": "Products"
                     }
                   },
-                  "Property": "SKU"
+                  "Property": "Category Label"
                 }
               },
-              "queryRef": "Products.SKU",
-              "active": true
+              "queryRef": "Products.Category Label",
+              "active": true,
+              "displayName": "Category",
+              "nativeQueryRef": "Category"
             }
           ]
         },
@@ -45,35 +47,9 @@
                 }
               },
               "queryRef": "Stock Movements.Supplier Receipt Units",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Stock Movements"
-                    }
-                  },
-                  "Property": "Shipped Units"
-                }
-              },
-              "queryRef": "Stock Movements.Shipped Units",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Stock Movements"
-                    }
-                  },
-                  "Property": "Returned Units"
-                }
-              },
-              "queryRef": "Stock Movements.Returned Units",
-              "active": true
+              "active": true,
+              "displayName": "Received",
+              "nativeQueryRef": "Received"
             },
             {
               "field": {
@@ -87,7 +63,9 @@
                 }
               },
               "queryRef": "Stock Movements.Net Delivered Units",
-              "active": true
+              "active": true,
+              "displayName": "Net delivered",
+              "nativeQueryRef": "Net delivered"
             }
           ]
         }
@@ -100,7 +78,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -116,6 +94,31 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "35D"
+                }
+              }
             }
           }
         }
@@ -124,6 +127,108 @@
         {
           "properties": {
             "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#146451'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#146451'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Stock Movements.Supplier Receipt Units"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3D4C76'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Stock Movements.Net Delivered Units"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -244,7 +349,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Flujo físico por producto'"
+                  "Value": "'Receipts and net deliveries by category'"
                 }
               }
             },

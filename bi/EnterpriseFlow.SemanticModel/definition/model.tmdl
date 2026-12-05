@@ -2,8 +2,15 @@ model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["Products","Partners","Calendar","Currencies","Warehouses","Purchase Lines","Sales Lines","Stock Movements","Inventory Balances","Posted Documents"]
+annotation PBI_QueryOrder = ["Products","Partners","Calendar","Currencies","Warehouses","Purchase Lines","Sales Lines","Stock Movements","Inventory Balances","Posted Documents","Warehouse Server"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table Products
 ref table Partners
@@ -15,3 +22,6 @@ ref table 'Sales Lines'
 ref table 'Stock Movements'
 ref table 'Inventory Balances'
 ref table 'Posted Documents'
+ref table DateTableTemplate_f2ba84d5-feba-4f85-979e-85dcde63f139
+ref table LocalDateTable_70b3a2db-a67d-409c-a2d4-0c0e910bd90b
+

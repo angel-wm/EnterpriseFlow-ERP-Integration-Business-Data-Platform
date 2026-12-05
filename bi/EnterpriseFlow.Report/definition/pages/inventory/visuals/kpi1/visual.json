@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "kpi1",
   "position": {
-    "x": 252,
-    "y": 231,
-    "width": 270,
-    "height": 123,
+    "x": 288,
+    "y": 128,
+    "width": 440,
+    "height": 120,
     "z": 16000,
     "tabOrder": 16000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Inventory Balances.On Hand Units",
-              "active": true
+              "active": true,
+              "nativeQueryRef": "On Hand Units"
             }
           ]
         }
@@ -55,7 +56,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#163B3B'"
+                      "Value": "'#225451'"
                     }
                   }
                 }
@@ -72,6 +73,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -189,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades en stock'"
+                  "Value": "'Units on hand'"
                 }
               }
             },

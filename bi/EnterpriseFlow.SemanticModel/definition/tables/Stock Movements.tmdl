@@ -1,16 +1,36 @@
 table 'Stock Movements'
+	lineageTag: 18ad315e-1bc3-4aea-9fb5-1995674e653b
 
 	/// Completed supplier-to-internal units, by movement date and unit.
 	measure 'Supplier Receipt Units' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = "supplier"), KEEPFILTERS('Stock Movements'[Destination Usage] = "internal"))
 		formatString: #,0.##
+		lineageTag: 55a57596-be4f-43e4-b18f-43c8d9708a3a
 
 	/// Completed internal-to-customer units, by movement date and unit.
 	measure 'Shipped Units' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = "internal"), KEEPFILTERS('Stock Movements'[Destination Usage] = "customer"))
 		formatString: #,0.##
+		lineageTag: 1702a653-c4e7-4497-9844-1de74b06f193
 
 	/// Completed customer-to-internal units, by movement date and unit.
 	measure 'Returned Units' = CALCULATE(IF(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])) = 1, SUM('Stock Movements'[Move Qty])), KEEPFILTERS('Stock Movements'[Source Usage] = "customer"), KEEPFILTERS('Stock Movements'[Destination Usage] = "internal"))
 		formatString: #,0.##
+		lineageTag: 16da7a99-4c18-4c53-bce9-721ee7d348aa
+
+	/// Plot zero on this axis when the SKU has returns on the selected date.
+	measure 'Shipment Plot Units' =
+			VAR Shipped = [Shipped Units]
+			VAR Returned = [Returned Units]
+			RETURN IF(NOT (ISBLANK(Shipped) && ISBLANK(Returned)), COALESCE(Shipped, 0))
+		formatString: #,0.##
+		lineageTag: 05ab221a-c297-46c5-a89a-76e4605e08c9
+
+	/// Plot zero on this axis when the SKU has shipments on the selected date.
+	measure 'Return Plot Units' =
+			VAR Shipped = [Shipped Units]
+			VAR Returned = [Returned Units]
+			RETURN IF(NOT (ISBLANK(Shipped) && ISBLANK(Returned)), COALESCE(Returned, 0))
+		formatString: #,0.##
+		lineageTag: 132612e5-390a-43fe-9991-f2cf7190901a
 
 	/// Shipped less returned units for completed customer movements.
 	measure 'Net Delivered Units' =
@@ -19,37 +39,65 @@ table 'Stock Movements'
 			VAR DeliveryUnits = CALCULATE(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])), KEEPFILTERS(FILTER('Stock Movements', ('Stock Movements'[Source Usage] = "internal" && 'Stock Movements'[Destination Usage] = "customer") || ('Stock Movements'[Source Usage] = "customer" && 'Stock Movements'[Destination Usage] = "internal"))))
 			RETURN IF(DeliveryUnits = 1, COALESCE(Shipped, 0) - COALESCE(Returned, 0))
 		formatString: #,0.##
+		lineageTag: be6732da-d400-4978-be3e-049689f23133
+
+	/// Network stock through the last date in context, built from completed movements.
+	measure 'Closing Stock Units' =
+			VAR ClosingDate = MAX('Calendar'[Date])
+			VAR ThroughClose = FILTER(ALL('Calendar'), 'Calendar'[Date] <= ClosingDate)
+			VAR UnitsPresent = CALCULATE(COUNTROWS(SUMMARIZE('Stock Movements', 'Products'[Unit])), ThroughClose)
+			VAR Incoming = CALCULATE(SUM('Stock Movements'[Move Qty]), ThroughClose, 'Stock Movements'[Destination Usage] = "internal")
+			VAR Outgoing = CALCULATE(SUM('Stock Movements'[Move Qty]), ThroughClose, 'Stock Movements'[Source Usage] = "internal")
+			RETURN IF(UnitsPresent = 1, COALESCE(Incoming, 0) - COALESCE(Outgoing, 0))
+		formatString: #,0.##
+		lineageTag: 4d97b86e-fbb5-435f-b661-61ca805f9826
+
+	/// Show zero in the product movement table when a SKU has receipts or shipments but no returns.
+	measure 'Product Table Returned Units' =
+			VAR Returned = [Returned Units]
+			VAR HasActivity = NOT ISBLANK([Supplier Receipt Units]) || NOT ISBLANK([Shipped Units])
+			RETURN IF(ISBLANK(Returned) && HASONEVALUE('Products'[Unit]) && HasActivity, 0, Returned)
+		formatString: #,0.##
+		lineageTag: 74841fe0-bfcc-4f64-af60-1e1eb059cd02
 
 	column 'Move ID'
 		dataType: int64
 		isHidden
+		lineageTag: 08eacf84-7be5-49a8-877d-c0fd3890ea70
 		summarizeBy: none
 		sourceColumn: stock_move_id
 
 	column 'Product ID'
 		dataType: int64
 		isHidden
+		lineageTag: 46990368-70d1-415e-888d-bae0172b38ff
 		summarizeBy: none
 		sourceColumn: product_id
 
 	column 'Movement Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 6bce41db-6397-44c3-8e27-c397943bd6a0
 		summarizeBy: none
 		sourceColumn: movement_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Source Usage'
 		dataType: string
+		lineageTag: a1eefe19-8287-4763-97c4-203cb4742858
 		summarizeBy: none
 		sourceColumn: source_usage
 
 	column 'Destination Usage'
 		dataType: string
+		lineageTag: 1addb4be-f1d6-43db-be8b-830a8f202ca2
 		summarizeBy: none
 		sourceColumn: destination_usage
 
 	column 'Move Qty'
 		dataType: double
+		lineageTag: ea992895-a5d1-42d4-b0aa-3729b74db0df
 		summarizeBy: none
 		sourceColumn: units
 
@@ -62,3 +110,4 @@ table 'Stock Movements'
 				    Selected = Table.SelectColumns(WarehouseTable, {"stock_move_id", "product_id", "movement_date", "source_usage", "destination_usage", "units"})
 				in
 				    Selected
+

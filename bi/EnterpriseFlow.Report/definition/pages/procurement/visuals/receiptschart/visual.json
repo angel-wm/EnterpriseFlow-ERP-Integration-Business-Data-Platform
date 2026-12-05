@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "receiptschart",
   "position": {
-    "x": 252,
-    "y": 376,
-    "width": 1150,
-    "height": 272,
+    "x": 288,
+    "y": 272,
+    "width": 1112,
+    "height": 304,
     "z": 23000,
     "tabOrder": 23000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,13 @@
                       "Entity": "Products"
                     }
                   },
-                  "Property": "SKU"
+                  "Property": "Category Label"
                 }
               },
-              "queryRef": "Products.SKU",
-              "active": true
+              "queryRef": "Products.Category Label",
+              "active": true,
+              "displayName": "Category",
+              "nativeQueryRef": "Category"
             }
           ]
         },
@@ -45,7 +47,9 @@
                 }
               },
               "queryRef": "Purchase Lines.Ordered for Purchase",
-              "active": true
+              "active": true,
+              "displayName": "Ordered",
+              "nativeQueryRef": "Ordered"
             },
             {
               "field": {
@@ -59,7 +63,9 @@
                 }
               },
               "queryRef": "Purchase Lines.Received on Purchase Lines",
-              "active": true
+              "active": true,
+              "displayName": "Received",
+              "nativeQueryRef": "Received"
             }
           ]
         }
@@ -72,7 +78,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -88,6 +94,31 @@
                   "Value": "false"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "35D"
+                }
+              }
             }
           }
         }
@@ -96,6 +127,108 @@
         {
           "properties": {
             "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#445970'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#445970'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Purchase Lines.Ordered for Purchase"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#146451'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Purchase Lines.Received on Purchase Lines"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163B3B'"
+                    }
+                  }
+                }
+              }
+            },
+            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -216,7 +349,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unidades pedidas y recibidas por SKU'"
+                  "Value": "'Ordered and received units by category'"
                 }
               }
             },
