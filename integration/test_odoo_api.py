@@ -7,29 +7,44 @@ import pytest
 from odoo_api import OdooAPI, SourceError
 
 
-def test_keyset_preserves_records_with_identical_write_dates():
-    stamp = "2026-12-03 15:30:00"
-    rows = [{"id": i, "write_date": stamp, "partner_id": [7, "Synthetic partner"]} for i in (1, 4, 9)]
-    queries = []
+def test_keyset_preserves_same_second_records_sorted_differently_by_odoo():
+    boundary = datetime(2026, 12, 3, 15, 30)
+    cutoff = datetime(2026, 12, 3, 15, 31)
+    stamps = {9: boundary, 4: boundary.replace(microsecond=200), 1: boundary.replace(microsecond=400),
+              25: boundary.replace(second=1), 31: cutoff}
 
     def handler(request):
         query = json.loads(request.content)
-        queries.append(query)
-        assert query["order"] == "write_date asc, id asc"
         assert query["context"]["active_test"] is False
-        after = query["domain"][-1][-1] if len(query["domain"]) > 1 else 0
-        return httpx.Response(200, json=[row for row in rows if row["id"] > after][:query["limit"]])
+        remaining = list(stamps)
+        for field, operator, value in query["domain"]:
+            if field == "id":
+                remaining = [record for record in remaining if record > value]
+            elif operator == ">=":
+                remaining = [record for record in remaining if stamps[record] >= datetime.fromisoformat(value)]
+            else:
+                assert operator == "<"
+                remaining = [record for record in remaining if stamps[record] < datetime.fromisoformat(value)]
+        if query["order"] == "id asc":
+            remaining.sort()
+        else:
+            assert query["order"] == "write_date asc, id asc"
+            remaining.sort(key=lambda record: (stamps[record], record))
+        return httpx.Response(200, json=[{
+            "id": record, "write_date": stamps[record].strftime("%Y-%m-%d %H:%M:%S"),
+            "partner_id": [7, "Synthetic partner"],
+        } for record in remaining[:query["limit"]]])
 
     with httpx.Client(base_url="http://localhost", transport=httpx.MockTransport(handler)) as client:
-        pages = list(OdooAPI(client).pages(
-            "sale.order", ["id", "write_date", "partner_id"], datetime(2026, 12, 3, 15, 31), 2,
-        ))
-    assert [row["id"] for page, _ in pages for row in page] == [1, 4, 9]
+        api = OdooAPI(client)
+        fields = ["id", "write_date", "partner_id"]
+        pages = list(api.pages("sale.order", fields, cutoff, 2))
+        resumed = list(api.pages("sale.order", fields, cutoff, 2, cursor=(boundary, 4)))
+        snapshot = list(api.snapshot("sale.order", fields, cutoff, 2))
+    assert [row["id"] for page, _ in pages for row in page] == [1, 4, 9, 25]
+    assert [row["id"] for page, _ in resumed for row in page] == [9, 25]
+    assert [row["id"] for page in snapshot for row in page] == [1, 4, 9, 25]
     assert all(row["partner_id"] == 7 for page, _ in pages for row in page)
-    assert queries[1]["domain"] == [
-        ["write_date", "<", "2026-12-03 15:31:00"],
-        "|", ["write_date", ">", stamp], "&", ["write_date", "=", stamp], ["id", ">", 4],
-    ]
 
 
 def test_retry_timeout_and_rate_limit_then_read():

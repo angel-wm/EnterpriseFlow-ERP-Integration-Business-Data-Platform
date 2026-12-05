@@ -2,6 +2,7 @@ import argparse
 import json
 import logging
 import os
+import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -23,6 +24,8 @@ def model_fields(model):
 
 
 def read_secret(name):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.txt", name):
+        raise ValueError("Use a local secret filename ending in .txt.")
     value = (SECRETS / name).read_text(encoding="utf-8").strip()
     if not value:
         raise ValueError("A required secret file is empty.")
@@ -54,7 +57,7 @@ def sync_model(api, landing, model, cutoff, args):
 def verify_model(api, landing, model, cutoff, page_size):
     expected = {
         row["id"]: row
-        for rows, _ in api.pages(model, model_fields(model), cutoff, page_size)
+        for rows in api.snapshot(model, model_fields(model), cutoff, page_size)
         for row in rows
     }
     actual = landing.present(model, cutoff)
@@ -83,9 +86,10 @@ def main():
     logging.getLogger("httpx").setLevel(logging.WARNING)
     origin = source_url()
     database = "enterpriseflow"
+    key_file = os.environ.get("ENTERPRISEFLOW_ODOO_KEY_FILE") or "landing-odoo-key.txt"
     cutoff = datetime.now(UTC).replace(tzinfo=None, microsecond=0) - timedelta(seconds=2)
     with httpx.Client(
-        base_url=origin, headers={"Authorization": f"Bearer {read_secret('landing-odoo-key.txt')}",
+        base_url=origin, headers={"Authorization": f"Bearer {read_secret(key_file)}",
                                   "X-Odoo-Database": database},
         timeout=httpx.Timeout(15, connect=5), follow_redirects=False, trust_env=False,
     ) as client, psycopg.connect(

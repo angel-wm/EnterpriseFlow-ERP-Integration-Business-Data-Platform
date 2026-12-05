@@ -1,6 +1,6 @@
 import logging
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import httpx
 
@@ -18,12 +18,8 @@ def cursor_of(row):
     return datetime.strptime(row["write_date"], "%Y-%m-%d %H:%M:%S"), row["id"]
 
 
-def after_cursor(cursor):
-    if cursor is None:
-        return []
-    date, row_id = cursor
-    stamp = date.strftime("%Y-%m-%d %H:%M:%S")
-    return ["|", ["write_date", ">", stamp], "&", ["write_date", "=", stamp], ["id", ">", row_id]]
+def stamp(value):
+    return value.strftime("%Y-%m-%d %H:%M:%S")
 
 
 class OdooAPI:
@@ -66,18 +62,58 @@ class OdooAPI:
         raise SourceError(f"{model}: retry budget exhausted.")
 
     def pages(self, model, fields, cutoff, limit, cursor=None):
-        upper = [["write_date", "<", cutoff.strftime("%Y-%m-%d %H:%M:%S")]]
+        second = timedelta(seconds=1)
+        upper = [["write_date", "<", stamp(cutoff)]]
+        lower = []
+        if cursor is not None:
+            cursor_second, row_id = cursor
+            if cursor_second >= cutoff:
+                return
+            yield from self.second_pages(model, fields, cursor_second, limit, row_id)
+            lower = [["write_date", ">=", stamp(cursor_second + second)]]
         while True:
-            rows = self.search(model, fields, upper + after_cursor(cursor), "write_date asc, id asc", limit)
+            rows = self.search(model, fields, upper + lower, "write_date asc, id asc", limit)
             if not rows:
                 return
             keys = [cursor_of(row) for row in rows]
-            if keys != sorted(set(keys)) or (cursor is not None and keys[0] <= cursor) or keys[-1][0] >= cutoff:
+            seconds = [date for date, _ in keys]
+            if (seconds != sorted(seconds) or len(set(keys)) != len(keys) or seconds[-1] >= cutoff
+                    or (lower and stamp(seconds[0]) < lower[0][2])):
                 raise SourceError(f"{model}: source page is outside the expected keyset.")
-            cursor = keys[-1]
-            yield rows, cursor
+            if len(rows) < limit:
+                ordered = sorted(rows, key=cursor_of)
+                yield ordered, cursor_of(ordered[-1])
+                return
+            # Odoo orders by the full timestamp but JSON-2 serializes it to whole seconds.
+            boundary = seconds[-1]
+            complete = sorted((row for row in rows if cursor_of(row)[0] < boundary), key=cursor_of)
+            if complete:
+                yield complete, cursor_of(complete[-1])
+            yield from self.second_pages(model, fields, boundary, limit)
+            lower = [["write_date", ">=", stamp(boundary + second)]]
+
+    def second_pages(self, model, fields, boundary, limit, after=0):
+        window = [["write_date", ">=", stamp(boundary)],
+                  ["write_date", "<", stamp(boundary + timedelta(seconds=1))]]
+        for rows in self.id_pages(model, fields, window, limit, after):
+            if any(cursor_of(row)[0] != boundary for row in rows):
+                raise SourceError(f"{model}: source page is outside the expected keyset second.")
+            yield rows, cursor_of(rows[-1])
+
+    def id_pages(self, model, fields, domain, limit, after=0):
+        while True:
+            rows = self.search(model, fields, domain + [["id", ">", after]], "id asc", limit)
+            ids = [row["id"] for row in rows]
+            if ids != sorted(set(ids)) or (ids and ids[0] <= after):
+                raise SourceError(f"{model}: source ID keyset did not advance.")
+            if rows:
+                yield rows
+                after = ids[-1]
             if len(rows) < limit:
                 return
+
+    def snapshot(self, model, fields, cutoff, limit):
+        return self.id_pages(model, fields, [["write_date", "<", stamp(cutoff)]], limit)
 
     def inventory(self, model, limit):
         after = 0
