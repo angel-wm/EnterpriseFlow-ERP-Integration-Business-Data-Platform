@@ -24,4 +24,4 @@ Use phase-based, solo Kanban work tracking; no mandatory Scrum or harness. Prefe
 
 ## Release closure
 
-The [regional history validation](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) records the reconciled 24 months for [EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65). The [portfolio release](docs/release.md) is published in private GitHub. The owner approved and closed [Phase 8](https://angel231995.atlassian.net/browse/EFLOW-9) on 2026-12-05. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) records the approval.
+The [regional history validation](docs/validation/phase-8.md#regional-profiles-and-sidebar-layout) records the reconciled 24 months for [EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65). The [portfolio release](docs/release.md) is available on GitHub. The owner approved and closed [Phase 8](https://angel231995.atlassian.net/browse/EFLOW-9) on 2026-12-05. [EFLOW-54](https://angel231995.atlassian.net/browse/EFLOW-54) records the approval.

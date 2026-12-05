@@ -1,6 +1,6 @@
 # EnterpriseFlow portfolio release
 
-EnterpriseFlow traces a synthetic distributor's operations from Odoo through API extraction, PostgreSQL, dbt and Power BI. The owner approved the private portfolio release on 2026-12-05. The release includes the [validated 24-month regional history](validation/phase-8.md#regional-profiles-and-sidebar-layout) and the [five-page dashboard gallery](../bi/README.md#portfolio-report-pages). [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29) records publication.
+EnterpriseFlow traces a synthetic distributor's operations from Odoo through API extraction, PostgreSQL, dbt and Power BI. The owner approved the portfolio release on 2026-12-05. The release includes the [validated 24-month regional history](validation/phase-8.md#regional-profiles-and-sidebar-layout) and the [five-page dashboard gallery](../bi/README.md#portfolio-report-pages). [EFLOW-29](https://angel231995.atlassian.net/browse/EFLOW-29) records the initial private publication.
 
 ## Reproduce the pilot
 

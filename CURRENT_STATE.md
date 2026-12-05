@@ -2,7 +2,7 @@
 
 ## Status
 
-- Project: Portfolio release approved and published privately.
+- Project: Portfolio release approved and published on GitHub.
 - Active phase: None.
 - Last completed phase: Phase 8 ([EFLOW-9](https://angel231995.atlassian.net/browse/EFLOW-9)), approved by the owner on 2026-12-05.
 - Bootstrap: [EFLOW-55](https://angel231995.atlassian.net/browse/EFLOW-55) closed after repository, tool inventory and MCP checks.
