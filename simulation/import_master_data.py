@@ -44,6 +44,44 @@ def validate(fixture):
         raise ValueError("The supplier price must be positive USD cents.")
 
 
+def fixture_upserter(env, module, loaded, changes, *, verify_only):
+    data = env["ir.model.data"]
+
+    def upsert(key, model_name, values, domain, *, minimum_fields=()):
+        model = env[model_name].with_context(active_test=False, tracking_disable=True)
+        external = data.search([("module", "=", module), ("name", "=", key)])
+        if external and external.model != model_name:
+            raise ValueError(f"External ID {key} belongs to a different model.")
+        record = model.browse(external.res_id).exists() if external else model.browse()
+        if external and not record:
+            raise ValueError(f"External ID {key} points to a missing record.")
+        candidates = model.search(domain)
+        if candidates - record:
+            raise ValueError(f"Unmanaged or duplicate business key for {key}.")
+        if record:
+            differences = {}
+            for name, value in values.items():
+                current = record[name].id if model._fields[name].type == "many2one" else record[name]
+                differs = current < value if name in minimum_fields else current != value
+                if differs:
+                    differences[name] = value
+            if differences and verify_only:
+                raise ValueError(f"ERP values differ from the fixture for {key}: {', '.join(differences)}.")
+            if differences:
+                record.write(differences)
+            changes["updated" if differences else "unchanged"] += 1
+        else:
+            if verify_only:
+                raise ValueError(f"Missing ERP record for {key}.")
+            record = model.create(values)
+            data.create({"module": module, "name": key, "model": model_name, "res_id": record.id})
+            changes["created"] += 1
+        loaded[key] = record
+        return record
+
+    return upsert
+
+
 def import_fixture(env, fixture, *, verify_only=False):
     validate(fixture)
     company = env.ref("base.main_company")
@@ -55,38 +93,7 @@ def import_fixture(env, fixture, *, verify_only=False):
     data = env["ir.model.data"]
     changes = Counter()
     loaded = {}
-
-    def upsert(key, model_name, values, domain):
-        model = env[model_name].with_context(active_test=False, tracking_disable=True)
-        external = data.search([("module", "=", "enterpriseflow_pilot"), ("name", "=", key)])
-        if external and external.model != model_name:
-            raise ValueError(f"External ID {key} belongs to a different model.")
-        record = model.browse(external.res_id).exists() if external else model.browse()
-        if external and not record:
-            raise ValueError(f"External ID {key} points to a missing record.")
-        candidates = model.search(domain)
-        if candidates - record:
-            raise ValueError(f"Unmanaged or duplicate business key for {key}.")
-        if record:
-            differences = {
-                name: value
-                for name, value in values.items()
-                if (record[name].id if model._fields[name].type == "many2one" else record[name]) != value
-            }
-            if differences and verify_only:
-                raise ValueError(f"ERP values differ from the fixture for {key}: {', '.join(differences)}.")
-            if differences:
-                record.write(differences)
-            changes["updated" if differences else "unchanged"] += 1
-        else:
-            if verify_only:
-                raise ValueError(f"Missing ERP record for {key}.")
-            record = model.create(values)
-            data.create({"module": "enterpriseflow_pilot", "name": key, "model": model_name, "res_id": record.id})
-            changes["created"] += 1
-        loaded[key] = record
-        return record
-
+    upsert = fixture_upserter(env, "enterpriseflow_pilot", loaded, changes, verify_only=verify_only)
     unit = env.ref(fixture["unit_xmlid"])
     category = fixture["category"]
     category_record = upsert(category["id"], "product.category", {"name": category["name"]},
@@ -97,7 +104,7 @@ def import_fixture(env, fixture, *, verify_only=False):
             "is_company": True, "company_id": company.id, "country_id": company.country_id.id,
             "supplier_rank": int(partner["role"] == "supplier"),
             "customer_rank": int(partner["role"] == "customer"),
-        }, [("ref", "=", partner["ref"])])
+        }, [("ref", "=", partner["ref"])], minimum_fields=("supplier_rank", "customer_rank"))
 
     for warehouse in fixture["warehouses"]:
         key, code = warehouse["id"], warehouse["code"]

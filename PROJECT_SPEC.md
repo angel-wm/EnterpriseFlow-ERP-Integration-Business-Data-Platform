@@ -38,6 +38,14 @@ Proposed history: 24 months of operations, targeting several hundred thousand re
 
 Use Faker for synthetic identities and addresses, NumPy and deterministic seeded Python business rules for demand, seasonality, customer segments, delays, cancellations, returns and stock constraints. Start with a small deterministic dataset and scale gradually. Learn and validate manual Odoo workflows before automation; generate operational transactions using supported Odoo business interfaces and workflow methods rather than direct SQL writes. Validate relationships, dates, balances and replay behavior; record seeds and counts.
 
+### Phase 8 portfolio dataset
+
+[EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65) expands the pilot for the portfolio release. The implementation targets are 6 warehouses (one central and five regional), 600 customers, 60 suppliers, 25 categories and 1,500 products. Vary product availability by warehouse, supplier coverage and customer demand. Preserve the original pilot as a regression baseline.
+
+Generate a representative month in a separate Odoo environment with activity in all six warehouses. Use repeat customer orders, supplier receipts, internal transfers, deliveries, returns and posted financial documents. Verify replay, dates, document links, stock by product and warehouse, and posted USD totals against the warehouse and Power BI.
+
+The portfolio release uses 24 months of synthetic operations. Rotate activity across customers and products and carry reconciled stock forward between months. Include supplier shortfills, partial dispatches and linked returns. Keep original order quantities, close the unfulfilled balances on the simulated partial pickings and invoice the quantities actually received or delivered. Review all five report pages with the full history before publishing the editable project and five matching screenshots to the private repository.
+
 ## Constraints and exclusions
 
 - Use synthetic data only; no real customer data or secrets in Git or Jira.

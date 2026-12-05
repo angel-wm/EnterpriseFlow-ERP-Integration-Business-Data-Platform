@@ -23,6 +23,12 @@
 
 D-001 corresponds to [EFLOW-34](https://angel231995.atlassian.net/browse/EFLOW-34). D-002–D-006 are reflected in [environment](docs/environment.md). D-008 records acceptance of the [EFLOW-10](https://angel231995.atlassian.net/browse/EFLOW-10) scope. D-009 records [EFLOW-35](https://angel231995.atlassian.net/browse/EFLOW-35).
 
+## Portfolio scope — 2026-12-04
+
+**D-017 — Start the synthetic-history expansion within Phase 8.** Keep the accepted pilot as the regression baseline and build the portfolio dataset in an isolated environment. Use the [portfolio targets and acceptance checks](PROJECT_SPEC.md#phase-8-portfolio-dataset) for [EFLOW-65](https://angel231995.atlassian.net/browse/EFLOW-65). Select the history window after the representative-month benchmark. Publish the editable Power BI project and one current screenshot per page in the private GitHub repository after owner review.
+
+**D-018 — Confirm 24 months for the portfolio release.** Use the representative-month benchmark to size and verify load batches. [EFLOW-68](https://angel231995.atlassian.net/browse/EFLOW-68) tracks generation and reconciliation of the 24-month history and the final dashboard review.
+
 ## Technical candidates and constraints
 
 - Trial Odoo Community 19 with PostgreSQL 18.7 in Phase 1. Use a separate PostgreSQL instance for the warehouse. The [source evidence and runtime checks](ARCHITECTURE.md#eflow-31-feasibility-evidence) determine whether to pin the pair.
