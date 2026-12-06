@@ -2,7 +2,7 @@
 
 [Ver versión en español](README.es.md)
 
-[![CI status on main](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush)
+[![CI status on main](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush) [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](docs/release.md#reproduce-the-pilot)
 
 EnterpriseFlow traces a synthetic distribution workflow from Odoo purchasing and fulfillment to a PostgreSQL analytical warehouse and Power BI.
 
