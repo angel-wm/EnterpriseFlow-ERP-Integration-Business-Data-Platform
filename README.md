@@ -2,6 +2,8 @@
 
 [Ver versión en español](README.es.md)
 
+[![CI status on main](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush)
+
 EnterpriseFlow traces a synthetic distribution workflow from Odoo purchasing and fulfillment to a PostgreSQL analytical warehouse and Power BI.
 
 **Status.** The owner approved the Phase 8 portfolio release on 2026-12-05 after the 24-month synthetic history reconciled across Odoo, PostgreSQL, dbt and Power BI. See the [five report pages](bi/README.md#portfolio-report-pages), [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md).

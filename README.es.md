@@ -2,6 +2,8 @@
 
 [English](README.md) · **Español**
 
+[![Estado de la integración continua en main](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/angel-wm/EnterpriseFlow-ERP-Integration-Business-Data-Platform/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush)
+
 EnterpriseFlow sigue las operaciones de una distribuidora ficticia, desde las compras y las entregas en Odoo hasta el almacén analítico en PostgreSQL y los informes de Power BI.
 
 **Estado.** El propietario aprobó la entrega de la fase 8 el 5 de diciembre de 2026, tras conciliar los 24 meses de datos sintéticos entre Odoo, PostgreSQL, dbt y Power BI. Consulta las [cinco páginas del informe](bi/README.md#portfolio-report-pages), la [guía de entrega](docs/release.md) y los [resultados de la validación](docs/validation/phase-8.md).
