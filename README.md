@@ -41,3 +41,10 @@ To reproduce the pilot, start with the [clean-clone guide](docs/release.md#repro
 This project adopts [AI Repository Context](https://github.com/angel-wm/ai-repository-context) v0.1 for progressive context loading and [Repository Documentation Readability](https://github.com/angel-wm/repository-documentation-readability) for presentation. Both are maintained by angel-wm. The readability skill is installed locally under `.agents/skills/repository-documentation-readability/`.
 
 The owner explicitly declined Codex Harness; it is not installed. See [decisions](DECISIONS.md).
+
+## License
+
+Original EnterpriseFlow material is available under the [MIT License](LICENSE), subject to the component notices below.
+
+- The Odoo purchase justification addon uses [LGPL-3.0](odoo/addons/enterpriseflow_purchase_control/LICENSE-NOTICE.md).
+- The imported documentation readability skill and AI Repository Context convention retain their CC0 1.0 terms. See the [upstream references](AGENTS.md#documentation).

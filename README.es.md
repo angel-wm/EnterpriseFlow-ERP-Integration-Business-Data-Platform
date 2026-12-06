@@ -40,3 +40,10 @@ Para reproducir el piloto, sigue la [guía para un clon limpio](docs/release.md#
 El proyecto usa [AI Repository Context](https://github.com/angel-wm/ai-repository-context) v0.1 para organizar la lectura progresiva y [Repository Documentation Readability](https://github.com/angel-wm/repository-documentation-readability) para presentar la documentación. Ambos proyectos son mantenidos por angel-wm. La skill de documentación está instalada en `.agents/skills/repository-documentation-readability/`.
 
 El propietario decidió prescindir de Codex Harness. Consulta las [decisiones del proyecto](DECISIONS.md).
+
+## Licencia
+
+El material original de EnterpriseFlow se distribuye bajo la [licencia MIT](LICENSE), con las condiciones específicas que se indican a continuación.
+
+- El módulo de Odoo para la justificación de compras usa [LGPL-3.0](odoo/addons/enterpriseflow_purchase_control/LICENSE-NOTICE.md).
+- La skill de legibilidad y la convención AI Repository Context conservan sus condiciones CC0 1.0. Consulta las [referencias de origen](AGENTS.md#documentation).
