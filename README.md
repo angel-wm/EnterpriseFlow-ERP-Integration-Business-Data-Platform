@@ -6,7 +6,7 @@
 
 EnterpriseFlow traces a synthetic distribution workflow from Odoo purchasing and fulfillment to a PostgreSQL analytical warehouse and Power BI.
 
-**Status.** The owner approved the Phase 8 portfolio release on 2026-12-05 after the 24-month synthetic history reconciled across Odoo, PostgreSQL, dbt and Power BI. See the [five report pages](bi/README.md#portfolio-report-pages), [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md).
+**Status: Complete and published.** The owner approved the Phase 8 portfolio release on 2026-12-05 after the 24-month synthetic history reconciled across Odoo, PostgreSQL, dbt and Power BI. See the [five report pages](bi/README.md#portfolio-report-pages), [release guide](docs/release.md) and [validation results](docs/validation/phase-8.md).
 
 ## Portfolio history
 
