@@ -6,7 +6,7 @@
 
 EnterpriseFlow sigue las operaciones de una distribuidora ficticia, desde las compras y las entregas en Odoo hasta el almacén analítico en PostgreSQL y los informes de Power BI.
 
-**Estado.** El propietario aprobó la entrega de la fase 8 el 5 de diciembre de 2026, tras conciliar los 24 meses de datos sintéticos entre Odoo, PostgreSQL, dbt y Power BI. Consulta las [cinco páginas del informe](bi/README.md#portfolio-report-pages), la [guía de entrega](docs/release.md) y los [resultados de la validación](docs/validation/phase-8.md).
+**Estado: terminado y publicado.** El propietario aprobó la entrega de la fase 8 el 5 de diciembre de 2026, tras conciliar los 24 meses de datos sintéticos entre Odoo, PostgreSQL, dbt y Power BI. Consulta las [cinco páginas del informe](bi/README.md#portfolio-report-pages), la [guía de entrega](docs/release.md) y los [resultados de la validación](docs/validation/phase-8.md).
 
 ## Historial del portafolio
 
