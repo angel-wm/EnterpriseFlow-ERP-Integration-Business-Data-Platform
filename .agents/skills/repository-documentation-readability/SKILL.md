@@ -1,58 +1,26 @@
 ---
 name: repository-documentation-readability
-description: Apply clear, reader-centered, mobile-friendly presentation guidance when creating, rewriting, reviewing, or restructuring repository documentation such as READMEs, guides, runbooks, architecture notes, troubleshooting, and Markdown diagrams. Preserve project-native semantics, specifications, and required structures.
+description: Apply RDR (Repository Documentation Readability) for repository documentation requests including "apply RDR", "aplica RDR" and "implementa RDR". Use for writing, reviewing or restructuring READMEs, guides, runbooks, architecture notes and Markdown diagrams. Skip code-only tasks.
 ---
 
-# Repository Documentation Readability
-
-Use this skill for repository-documentation work. Do not invoke it for code-only tasks that do not create or modify documentation.
+# Repository Documentation Readability (RDR)
 
 ## Default operating rules
 
-Apply these without loading additional references unless the task needs more depth.
+1. **Preserve technical meaning.** Respect project specifications, schemas, identifiers, required structures and authoritative sources.
+2. **Ground claims in evidence.** Check relevant code, configuration, tests or documentation before describing behavior. Distinguish implemented behavior from plans, illustrative examples and unverified claims. Avoid exposing credentials.
+3. **Identify the reader's goal.** Separate learning, completing a task, looking up facts and understanding why. Surface prerequisites, limitations and expected outcomes before they matter.
+4. **Make the smallest useful change.** Preserve effective language, voice, terminology and formatting. Leave content unchanged when it already serves the reader.
+5. **Choose the simplest useful format.** Use prose for reasoning, lists for steps, tables for comparisons, fenced blocks for literals and trees for paths. Use Mermaid only when relationships are easier to follow visually. Keep essential meaning readable in plain text.
+6. **Keep navigation short.** Start READMEs with purpose and a path to first use. Link to deeper material at its source. Use descriptive headings and links that scan well on mobile and desktop.
+7. **Organize recovery by symptom.** Connect each symptom to a likely cause, a specific action and a way to verify recovery.
+8. **For reviews, report findings by impact.** Give the location, reader consequence and smallest effective correction. Separate defects from optional suggestions. For review-only requests, leave files untouched. If nothing warrants a change, say so.
 
-1. **Preserve technical truth first.** Never change required semantics, schemas, contracts, identifiers, fields, or project-native structures merely to make documentation look simpler.
-2. **Identify reader intent.** Decide whether the section primarily teaches by doing, helps complete a task, provides reference facts, or explains why something works. Separate modes when mixing them would make the document harder to use.
-3. **Expose context early.** When relevant, make audience, prerequisites, limitations, and expected outcomes visible before the reader depends on them.
-4. **Use the simplest useful representation.**
-   - explanation or rationale → short prose;
-   - comparison or reference → Markdown table;
-   - ordered procedure → numbered list;
-   - literal code, commands, config, logs → fenced code block;
-   - filesystem structure → text tree;
-   - branching, relationships, states, or interactions → Mermaid only when it reduces reader effort.
-5. **Use progressive disclosure.** Start with orientation and the smallest useful path, then expose concepts, edge cases, evidence, and deep reference progressively.
-6. **Keep the documentation set usable.** Prefer content that is discoverable, directly linkable, cumulative, clear about its scope, and not maintained redundantly in multiple places.
-7. **Keep source text authoritative.** Essential meaning must remain understandable without Mermaid rendering, color, screenshots, or platform-specific visual features.
-8. **Write for scanning.** Use descriptive headings, short paragraphs, stable terminology, descriptive links, parallel lists, and direct language that works on mobile and desktop.
-9. **Treat examples as technical claims.** Check commands, links, outputs, and compatibility statements when practical. Label illustrative output when it is not from a real run.
-10. **Keep READMEs as entry points.** A reader should quickly learn what the project is, why it matters, whether it is relevant, how to start, and where deeper material lives. Move exhaustive detail out when it obscures the entry path.
-11. **Structure troubleshooting around recovery.** Prefer symptom → likely cause → resolution → verification.
-12. **Avoid decorative complexity.** Do not add diagrams, tables, badges, headings, or duplicated explanations unless they materially improve comprehension.
+## Reference loading
 
-## Reference-loading policy
+Use the rules above for routine tasks. For detailed reviews, start with the checklist and follow relevant sections. For complex rewrites or trade-offs, use the map below to select sections of [the guide](references/GUIDE.md).
 
-The compact rules above are the normal path. Load supporting material only when it changes the quality of the answer.
-
-Read **targeted sections** of `references/GUIDE.md` when the task involves:
-
-- a substantial README or documentation rewrite;
-- choosing between competing representations;
-- complex Mermaid, accessibility, mobile-readability, or renderer-portability concerns;
-- troubleshooting design;
-- documentation-set organization or duplication;
-- ambiguous conflicts between readability and a required contract;
-- a detailed review against the guide.
-
-Use the heading names in the full guide to retrieve only the relevant section whenever possible.
-
-Read **all of `references/GUIDE.md`** only for:
-
-- a comprehensive documentation audit;
-- a broad redesign of a repository's documentation system;
-- an explicit request to apply or verify the complete guide.
-
-Read `references/before-after.md` only when examples would materially help, such as when demonstrating a transformation or deciding how to refactor a difficult section.
+Read the entire guide only for an explicit request or an audit or redesign requiring full coverage. Consult [worked examples](references/before-after.md) only when a transformation would clarify a decision.
 
 ## Useful reference map
 
@@ -64,18 +32,13 @@ Read `references/before-after.md` only when examples would materially help, such
 | Architecture or flow explanation | Mermaid diagrams; Accessibility and visual independence; Avoid duplication |
 | Mobile/readability cleanup | Prose; Headings and navigation; Mobile and desktop balance |
 | Terminology, links, Markdown portability | Micro-style and Markdown portability |
-| Full review | Review checklist; then only the sections implicated by findings |
+| Detailed review | Review checklist, then relevant sections |
 | Questions about borrowed practices | Influences and boundaries |
 
 ## Completion check
 
-Before finishing, verify that:
+Check the affected content in proportion to the change.
 
-- technical meaning and required project structures are preserved;
-- the reader's likely intent and next action are clear;
-- the representation is simpler than the information it explains;
-- essential meaning survives plain Markdown;
-- examples and links were checked when practical;
-- no unnecessary duplication or visual complexity was introduced.
-
-The bundled references provide full coverage for complex cases. Do not read them merely because they exist.
+- Preserve technical meaning, required structures and a clear next action.
+- Verify relevant claims, commands, paths, links and expected results where practical. Label illustrative output and report material verification gaps.
+- Remove unnecessary edits, repetition and visual complexity. Confirm essential information survives plain Markdown.

@@ -1,5 +1,4 @@
-<!-- Bundled examples for the repository-documentation-readability skill.
-The root examples/before-after.md in the source repository is canonical. Keep this bundled copy synchronized before publishing a release. -->
+<!-- Generated from examples/before-after.md by scripts/validate.py --sync. -->
 
 # Before and after: repository documentation readability
 
@@ -108,33 +107,22 @@ The branch is simple enough to explain in one sentence. If troubleshooting later
 
 ### Before
 
-> If the worker does not start, first make sure Redis is running because sometimes the connection string is wrong or the service has not started, and you can also check the logs, and if you changed the environment file you might need to restart the terminal, and the worker should eventually print ready when everything is correct.
-
-The paragraph mixes several possible causes, actions, and an expected result without telling the reader what to check first.
+> If Data Relay exits with status 2, accepted rows are already written and rejected rows appear in `reports/rejected.csv`. Check the source values against the rejection reasons, fix the source CSV and rerun the import. Status 0 means all rows passed. If the report is missing, check the working directory used for the import and look for the report there.
 
 ### After
 
-#### Worker does not start
+#### Data Relay exits with status 2
 
-| Symptom | Likely cause | Resolution | Verify |
+Accepted rows are already in the warehouse. Repeating the import is safe for unchanged `vendor_id + recorded_at` keys.
+
+| Symptom | Likely cause | Action | Verify |
 | --- | --- | --- | --- |
-| Worker exits with a Redis connection error | Redis is not running | Start the configured Redis service | Retry the worker; the Redis connection error is gone |
-| Worker connects to the wrong host | `REDIS_URL` is incorrect | Correct `REDIS_URL` in the environment | Print or inspect the active configuration, then retry |
-| Environment changes are ignored | The current shell still has old values | Reload the environment or open a new shell | Start the worker and confirm it uses the updated value |
-
-If none of these paths matches the observed failure, inspect the startup logs before changing additional configuration.
-
-A healthy worker prints:
-
-```text
-ready
-```
+| The report lists rejected rows | Invalid source values | Correct the source CSV using the reasons in `reports/rejected.csv` and rerun the import | Status `0` means all rows passed |
+| The report appears to be missing | You are looking in a different directory | Locate the working directory used for the import | Open `reports/rejected.csv` relative to that directory |
 
 ### Why the after version is easier to use
 
-The reader can match an observable symptom to a likely cause, perform one targeted action, and verify whether recovery occurred.
-
-The table also separates known troubleshooting paths from open-ended diagnostics instead of presenting every possibility as equally likely.
+Readers can tell what was saved before retrying and choose a recovery step based on whether they can find the report.
 
 ## What these examples demonstrate
 

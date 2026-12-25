@@ -1,9 +1,8 @@
-<!-- Bundled reference for the repository-documentation-readability skill.
-The root GUIDE.md in the source repository is canonical. Keep this bundled copy synchronized before publishing a release. -->
+<!-- Generated from GUIDE.md by scripts/validate.py --sync. -->
 
 # Repository Documentation Readability Guide
 
-Guide version: **0.2**
+Guide version: **0.3**
 
 ## Purpose
 
@@ -693,7 +692,7 @@ Do not place essential meaning only in Mermaid, a platform-specific extension, c
 
 ## Worked examples
 
-The guide includes three fictional before/after transformations in [before-after.md](before-after.md):
+The guide includes three fictional before/after transformations in [examples/before-after.md](before-after.md):
 
 - a dense README section rewritten into a clearer explanation, procedure, and compact reference table;
 - an overengineered Mermaid flow simplified into a numbered procedure, keeping visual structure only where it adds information;
@@ -703,7 +702,11 @@ Use the examples to understand the reasoning behind the transformations, not as 
 
 ## Review checklist
 
-Before considering a README or documentation refactor complete, check:
+Preserve effective language, voice and conventions. Leave content unchanged when it already serves the reader. Report defects separately from optional improvements, in order of impact. Give the location, reader consequence and smallest effective correction.
+
+Check claims against relevant source files, configuration, tests or documentation. Separate implemented behavior from plans and examples. Report material verification gaps and avoid exposing credentials.
+
+Apply the relevant checks to the affected content.
 
 - [ ] Is the reader's primary intent clear: learn, complete a task, look up facts, or understand?
 - [ ] Can the reader understand the purpose quickly?
